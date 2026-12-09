@@ -43,23 +43,18 @@ fint <- left_join(fint, distinct(gw, roi, p_int), by = "roi")
 stopifnot(nrow(fint) == 6, max(abs(fint$p_chk - fint$p_int)) < 1e-8, length(unique(fint$df2)) == 1)
 t2 <- sq %>% mutate(v = rs(median_pr, pct_sig)) %>% select(roi, adj, v) %>%
   pivot_wider(names_from = adj, values_from = v) %>%
-  left_join(select(fint, roi, F, p_int), by = "roi") %>%
-  left_join(gw %>% filter(grepl("^Within", what)) %>%
-              mutate(g = sub("Within ", "", what), v = paste0(fr(r, 2), " [", fr(lo, 2), ", ", fr(hi, 2), "]")) %>%
-              select(roi, g, v) %>% pivot_wider(names_from = g, values_from = v), by = "roi")
+  left_join(select(fint, roi, F, p_int), by = "roi")
+# Within-group columns dropped 2026-12-09 (low powered; within-group fits are shown in Supplementary Figure S9).
 stopifnot(nrow(t2) == 6, !anyNA(t2))
 t2 <- t2 %>% transmute(`Region of interest` = roi, `No clinical adjustment (N = 186)` = none, `Diagnostic group (N = 186)` = group,
                        `CBCL internalizing (N = 186)` = cbcl_int,
-                       !!paste0("Stress × group, F(", fint$df1[1], ", ", fint$df2[1], ") (p)") := paste0(sprintf("%.2f", F), " (", fp(p_int), ")"),
-                       `Within control (n = 59)` = Control, `Within anxiety (n = 69)` = Anxiety, `Within depression (n = 59)` = Depression)
-t2_note <- paste0("Two samples: columns 2-4 use the 186 participants with a CBCL score, so all three clinical adjustments are compared on the same people; columns 5-8 use the full analytic sample (N = 187). ",
+                       !!paste0("Stress × group, F(", fint$df1[1], ", ", fint$df2[1], ") (p)") := paste0(sprintf("%.2f", F), " (", fp(p_int), ")"))
+t2_note <- paste0("Two samples: columns 2-4 use the 186 participants with a CBCL score, so all three clinical adjustments are compared on the same people; column 5 uses the full analytic sample (N = 187). ",
   "Columns 2-4: median partial r between stress and volume (% of specifications with p < .05) across the 96 primary ",
   "specifications per region of interest (head size × optional covariates × stress scaling), ",
   "with no clinical covariate, with diagnostic group (control, anxiety, depression), or with CBCL internalizing (parent report, raw score). ",
-  "Stress × group: 2-df F test of the interaction in the reference specification (eTIV covariate; age, sex, puberty, CAT12, race, parental education; raw stress), N = 187. ",
-  "Within-group columns: partial r [95% CI] in the reference specification fitted within each group, stress standardized within group; ",
-  "shown to two decimals because the intervals are wide.")
-writeLines(c("Table 2. Stress-volume associations and clinical status", "", kable(t2, format = "pipe", align = c("l", rep("r", 7))), "", t2_note),
+  "Stress × group: 2-df F test of the interaction in the reference specification (eTIV covariate; age, sex, puberty, CAT12, race, parental education; raw stress), N = 187.")
+writeLines(c("Table 2. Stress-volume associations and clinical status", "", kable(t2, format = "pipe", align = c("l", rep("r", 4))), "", t2_note),
            file.path(man, "table2.md"))
 
 # ------------------------------------------------------------------ supplementary tables
