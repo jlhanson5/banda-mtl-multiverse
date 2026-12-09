@@ -4,7 +4,7 @@
 
 Parnika Sivakumar & Jamie Hanson
 
-Per-specification results for every model in the primary multiverse (576 specifications per region; estimate, standard error, partial *r* with 95% CI, *p* and the options at each decision node) are in the project's GitHub repository ([GitHub link]): `TableS_full_multiverse_common_sample.csv` (N = 187) and `TableS_full_multiverse_available_case.csv` (each model fitted to everyone with data for its variables).
+Per-specification results for every model in the primary multiverse (576 specifications per region; estimate, standard error, partial *r* with 95% CI, *p* and the options at each decision node) are in the project's GitHub repository (https://github.com/jlhanson5/banda-mtl-multiverse): `TableS_full_multiverse_common_sample.csv` (N = 187) and `TableS_full_multiverse_available_case.csv` (each model fitted to everyone with data for its variables).
 
 ## Contents
 
