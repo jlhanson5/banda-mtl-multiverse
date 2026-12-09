@@ -1,0 +1,3 @@
+"region","max_abs_diff_pr","median_diff_pr","n_p05_differs","n_fdr_differs","n_maxT_differs","max_fmi"
+"Amygdala",0.026751594930808,0.000411457130727606,4,4,2,0.00117206282844125
+"Hippocampus",0.0357615631496815,-0.00435437243561503,12,5,4,0.00174483779997964

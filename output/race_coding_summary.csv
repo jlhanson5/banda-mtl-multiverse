@@ -1,0 +1,13 @@
+"sample","region","coding","n","median_pr","pct_sig","max_abs_diff_pr_vs_three","n_sig_verdict_differs"
+"common","Amygdala","binary","180",-0.136997549058225,43.4027777777778,0.0327279565061633,19
+"common","Amygdala","three","187",-0.14680543763222,50,0,0
+"common","Amygdala","detailed","187",-0.151202802009115,51.7361111111111,0.0226226194162736,13
+"common","Hippocampus","binary","180",-0.12538595515185,18.4027777777778,0.0302647526704663,47
+"common","Hippocampus","three","187",-0.135254178621976,34.7222222222222,0,0
+"common","Hippocampus","detailed","187",-0.132801830757896,28.8194444444444,0.028074730287218,29
+"known_race","Amygdala","binary","180",-0.136997549058225,43.4027777777778,0,0
+"known_race","Amygdala","three","180",-0.136997549058225,43.4027777777778,0,0
+"known_race","Amygdala","detailed","180",-0.138863867934016,45.4861111111111,0.0230319227629511,18
+"known_race","Hippocampus","binary","180",-0.12538595515185,18.4027777777778,0,0
+"known_race","Hippocampus","three","180",-0.12538595515185,18.4027777777778,0,0
+"known_race","Hippocampus","detailed","180",-0.119583805207009,12.5,0.0286540315797082,25

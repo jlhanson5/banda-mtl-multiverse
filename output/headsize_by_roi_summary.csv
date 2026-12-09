@@ -1,0 +1,37 @@
+"region","roi","hd","n","med","lo","hi","pct"
+"Amygdala","Left amygdala","No adjustment",32,-0.174975778681494,-0.222012777456686,-0.140134420048845,75
+"Amygdala","Left amygdala","eTIV (covariate)",32,-0.180713329919374,-0.210934533763192,-0.16351233989878,100
+"Amygdala","Left amygdala","Proportion of eTIV",32,-0.157410968976151,-0.165895005753917,-0.137646702893046,75
+"Amygdala","Left amygdala","Residual on eTIV",32,-0.177457920810417,-0.204732637844177,-0.165118286574059,100
+"Amygdala","Left amygdala","Brain volume (covariate)",32,-0.210004393305039,-0.232837756348786,-0.198341099232717,100
+"Amygdala","Left amygdala","Grey matter (covariate)",32,-0.200032303204816,-0.217759933909377,-0.193342448262363,100
+"Amygdala","Right amygdala","No adjustment",32,-0.0817239046673601,-0.148771023286315,-0.0333972485765204,6.25
+"Amygdala","Right amygdala","eTIV (covariate)",32,-0.0837566184740886,-0.130125040914454,-0.0447382713003601,0
+"Amygdala","Right amygdala","Proportion of eTIV",32,-0.0664416347676515,-0.0883605492581659,-0.0459220877708137,0
+"Amygdala","Right amygdala","Residual on eTIV",32,-0.0804699412642932,-0.120864337382272,-0.0468163130832314,0
+"Amygdala","Right amygdala","Brain volume (covariate)",32,-0.107767265696872,-0.148962609606345,-0.0695377295682922,12.5
+"Amygdala","Right amygdala","Grey matter (covariate)",32,-0.0999929242024497,-0.133385019147896,-0.0680154423726112,0
+"Amygdala","Total amygdala","No adjustment",32,-0.138006816786302,-0.19936080178429,-0.0954377665248402,50
+"Amygdala","Total amygdala","eTIV (covariate)",32,-0.144808623159556,-0.187066641073145,-0.117126500104845,50
+"Amygdala","Total amygdala","Proportion of eTIV",32,-0.11858998967857,-0.135014373890986,-0.110115733705784,0
+"Amygdala","Total amygdala","Residual on eTIV",32,-0.141091758178541,-0.17821993642751,-0.118293919625535,50
+"Amygdala","Total amygdala","Brain volume (covariate)",32,-0.178202816461027,-0.213076627420784,-0.151935732261325,100
+"Amygdala","Total amygdala","Grey matter (covariate)",32,-0.16828154042324,-0.195538674562026,-0.148274771492578,100
+"Hippocampus","Left hippocampus","No adjustment",32,-0.111640935275024,-0.147763374095155,-0.085829664770305,12.5
+"Hippocampus","Left hippocampus","eTIV (covariate)",32,-0.111992069184669,-0.13103059372859,-0.101900806460949,0
+"Hippocampus","Left hippocampus","Proportion of eTIV",32,-0.0857791125329086,-0.115036824984543,-0.0501129988219801,0
+"Hippocampus","Left hippocampus","Residual on eTIV",32,-0.112940426552046,-0.127213426143748,-0.0958463993467834,0
+"Hippocampus","Left hippocampus","Brain volume (covariate)",32,-0.138155952751707,-0.152764555883507,-0.118333292703704,18.75
+"Hippocampus","Left hippocampus","Grey matter (covariate)",32,-0.133409622691009,-0.154899060961422,-0.106471162375178,12.5
+"Hippocampus","Right hippocampus","No adjustment",32,-0.143345437429586,-0.180974004890643,-0.11217856261688,50
+"Hippocampus","Right hippocampus","eTIV (covariate)",32,-0.1476141376655,-0.166390426938552,-0.129425276526175,56.25
+"Hippocampus","Right hippocampus","Proportion of eTIV",32,-0.109079985671474,-0.136473711429348,-0.0845079383783324,0
+"Hippocampus","Right hippocampus","Residual on eTIV",32,-0.145631661594862,-0.160031544810799,-0.130686775848422,46.875
+"Hippocampus","Right hippocampus","Brain volume (covariate)",32,-0.174912975046165,-0.185553407696484,-0.159389213253258,100
+"Hippocampus","Right hippocampus","Grey matter (covariate)",32,-0.1687097572415,-0.185663930641355,-0.154350999315162,100
+"Hippocampus","Total hippocampus","No adjustment",32,-0.135291526617038,-0.173999650462373,-0.105463763006466,46.875
+"Hippocampus","Total hippocampus","eTIV (covariate)",32,-0.141312360750301,-0.159513049825394,-0.124493047725968,25
+"Hippocampus","Total hippocampus","Proportion of eTIV",32,-0.103115264350311,-0.130906436765442,-0.0713007163977754,0
+"Hippocampus","Total hippocampus","Residual on eTIV",32,-0.138836969610349,-0.15400636697694,-0.125589324079258,18.75
+"Hippocampus","Total hippocampus","Brain volume (covariate)",32,-0.168257212654413,-0.181686053892468,-0.153879704511822,100
+"Hippocampus","Total hippocampus","Grey matter (covariate)",32,-0.164411910113165,-0.184922720845169,-0.142163080349699,87.5

@@ -1,0 +1,22 @@
+data_all N = 203; data_common N = 182
+FWL fits match lm() for all 2304 specifications.
+
+== Permutation test (B = 2000 )
+       region median_pr n_sig_neg n_neg n_specs null_median_pr_95 p_median_pr
+1    Amygdala    -0.119       360  1138    1152   -0.128 to 0.131      0.0315
+2 Hippocampus    -0.111       150  1152    1152   -0.135 to 0.128      0.0595
+  null_n_sig_neg_95 p_n_sig_neg null_n_neg_95 p_n_neg
+1               162       0.022          1152   0.141
+2               204       0.063          1152   0.136
+
+== Variance in partial r explained by each decision node (%)
+                    node Amygdala Hippocampus
+1 ROI (left/right/total) 66.17705    23.42920
+2       Head-size method 10.40713    24.77008
+3                  CAT12  0.07349     0.08875
+4                   Race  0.00167     0.07225
+5     Parental education  1.05644     1.47934
+6                Puberty  0.32089     2.85610
+7       Diagnostic group  8.26530     0.00082
+8       Stress transform  6.81195    32.78670
+9           Interactions  6.88606    14.51676

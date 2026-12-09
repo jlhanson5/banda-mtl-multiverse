@@ -1,0 +1,8 @@
+data/
+figures_review/
+.DS_Store
+~$*
+*.tmp
+.Rhistory
+.Rproj.user/
+__pycache__/

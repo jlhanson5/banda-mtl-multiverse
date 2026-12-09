@@ -1,0 +1,5 @@
+"region","analysis","n_specs","median_diff","min_p","pct_p_lt_05","pct_p_lt_05_with_group"
+"Amygdala","with handedness (LI)",192,-0.104521790978558,0.0325584012965294,22.9166666666667,45.8333333333333
+"Amygdala","without handedness",192,-0.103892365899451,0.0344731335981918,18.75,37.5
+"Hippocampus","with handedness (LI)",192,0.0298708179524564,0.32703819995995,0,0
+"Hippocampus","without handedness",192,0.0300208721192126,0.325913986992499,0,0

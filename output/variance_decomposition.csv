@@ -1,0 +1,17 @@
+"region","node","pct_variance"
+"Amygdala","ROI (left/right/total)",64.6099602945854
+"Amygdala","Head-size method",11.5338946691643
+"Amygdala","CAT12",0.036125167296263
+"Amygdala","Race",0.00111391097062383
+"Amygdala","Parental education",1.09780154745134
+"Amygdala","Diagnostic group",14.7372924904915
+"Amygdala","Stress transform",0.341320157848709
+"Amygdala","Interactions",7.64249176219194
+"Hippocampus","ROI (left/right/total)",24.7842043543652
+"Hippocampus","Head-size method",47.7424270855862
+"Hippocampus","CAT12",0.159522444322494
+"Hippocampus","Race",0.0954116989126502
+"Hippocampus","Parental education",2.31278848604327
+"Hippocampus","Diagnostic group",0.00343591457402378
+"Hippocampus","Stress transform",3.21136452738227
+"Hippocampus","Interactions",21.690845488814

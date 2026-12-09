@@ -1,0 +1,48 @@
+data_all N = 203; data_common N = 187
+== A. Robust (MM) vs OLS, common sample
+non-converged robust fits: 3 
+       region transform   n ols_median_pr rob_median_pr ols_pct_sig rob_pct_sig
+1    Amygdala       raw 287        -0.149        -0.172        50.5        57.1
+2    Amygdala  winsor95 288        -0.149        -0.180        51.7        64.9
+3 Hippocampus       raw 287        -0.132        -0.112        30.0        16.0
+4 Hippocampus  winsor95 287        -0.143        -0.123        44.6        30.0
+
+== B. Cook's D (> 4/n) on reference specs (eTIV cov + all covariates, raw)
+       region  side n_influential n_infl_top10_stress median_stress_pct_infl
+1    Amygdala  Left             9                   3                  0.647
+2    Amygdala Right            11                   1                  0.516
+3    Amygdala Total            11                   2                  0.626
+4 Hippocampus  Left            10                   0                  0.741
+5 Hippocampus Right            18                   1                  0.614
+6 Hippocampus Total            12                   1                  0.734
+  pr_all  p_all pr_drop_infl p_drop_infl max_dfbeta_stress
+1 -0.187 0.0123      -0.2071     0.00689            0.0197
+2 -0.102 0.1743      -0.0627     0.42062            0.0254
+3 -0.159 0.0335      -0.1536     0.04747            0.0221
+4 -0.105 0.1623      -0.0859     0.26798            0.0180
+5 -0.146 0.0513      -0.0816     0.30496            0.0207
+6 -0.135 0.0717      -0.0893     0.25252            0.0187
+
+== C. Trimming top stress (cutoffs: 112.8, 99.8 )
+    trim      region transform n_kept median_pr pct_sig pct_neg
+1   none    Amygdala       raw    187    -0.148   50.35     100
+2   none    Amygdala  winsor95    187    -0.149   51.74     100
+3   none Hippocampus       raw    187    -0.132   30.21     100
+4   none Hippocampus  winsor95    187    -0.143   44.79     100
+5  top10    Amygdala       raw    168    -0.115   14.24     100
+6  top10    Amygdala  winsor95    168    -0.113   11.81     100
+7  top10 Hippocampus       raw    168    -0.109    6.60     100
+8  top10 Hippocampus  winsor95    168    -0.102    4.17     100
+9   top5    Amygdala       raw    177    -0.115   15.62     100
+10  top5    Amygdala  winsor95    177    -0.116   14.93     100
+11  top5 Hippocampus       raw    177    -0.115    5.90     100
+12  top5 Hippocampus  winsor95    177    -0.115    9.38     100
+
+== D. Non-linearity test (natural spline 3 df vs linear), reference specs
+       region  side nonlinearity_F nonlinearity_p
+1    Amygdala  Left         0.0114          0.989
+2    Amygdala Right         0.0734          0.929
+3    Amygdala Total         0.0302          0.970
+4 Hippocampus  Left         0.5951          0.553
+5 Hippocampus Right         0.2308          0.794
+6 Hippocampus Total         0.3057          0.737

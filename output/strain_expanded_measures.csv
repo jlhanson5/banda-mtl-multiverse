@@ -1,0 +1,37 @@
+"var","label","family","metric","pct_nonzero","r_total_severity"
+"stressth","Total","Core","Severity",100,1
+"evntth","Acute","Core","Severity",99.4652406417112,0.904702862845472
+"diffth","Chronic","Core","Severity",96.2566844919786,0.975312849242554
+"stressct","Total","Core","Count",100,0.934912292334426
+"evntct","Acute","Core","Count",99.4652406417112,0.812787985533836
+"diffct","Chronic","Core","Count",96.2566844919786,0.938782637959141
+"dhallth","Housing","Life domain","Severity",43.8502673796791,0.642662631530312
+"deallth","Education","Life domain","Severity",98.3957219251337,0.899192396945414
+"dtallth","Treatment/health","Life domain","Severity",82.8877005347594,0.762924471137744
+"dmallth","Marital/partner","Life domain","Severity",59.8930481283422,0.572599367801557
+"dfallth","Financial","Life domain","Severity",51.3368983957219,0.648819758894335
+"dlallth","Legal/crime","Life domain","Severity",30.4812834224599,0.509290401827881
+"doallth","Other relationships","Life domain","Severity",79.6791443850267,0.878402492649783
+"dgallth","Guardian/parent relationships","Life domain","Severity",64.7058823529412,0.472092711756044
+"ddallth","Death","Life domain","Severity",37.9679144385027,0.519374321622893
+"dxallth","Life-threatening situations","Life domain","Severity",56.6844919786096,0.702168566052776
+"dhallct","Housing","Life domain","Count",43.8502673796791,0.561630260020816
+"deallct","Education","Life domain","Count",98.3957219251337,0.736563704722532
+"dtallct","Treatment/health","Life domain","Count",82.8877005347594,0.628592194258139
+"dmallct","Marital/partner","Life domain","Count",59.8930481283422,0.504095488623133
+"dfallct","Financial","Life domain","Count",51.3368983957219,0.501536428783954
+"dlallct","Legal/crime","Life domain","Count",30.4812834224599,0.395677267339041
+"doallct","Other relationships","Life domain","Count",79.6791443850267,0.788739791216564
+"dgallct","Guardian/parent relationships","Life domain","Count",64.7058823529412,0.40860939692665
+"ddallct","Death","Life domain","Count",37.9679144385027,0.512866125677192
+"dxallct","Life-threatening situations","Life domain","Count",56.6844919786096,0.652828638914364
+"ciallth","Interpersonal loss","Characteristic","Severity",95.1871657754011,0.815164828717956
+"cdallth","Physical danger","Characteristic","Severity",73.7967914438503,0.796055004219716
+"challth","Humiliation","Characteristic","Severity",91.9786096256685,0.878221419046545
+"ceallth","Entrapment","Characteristic","Severity",92.5133689839572,0.904515076833037
+"crallth","Role change/reversal","Characteristic","Severity",88.7700534759358,0.873837898490993
+"ciallct","Interpersonal loss","Characteristic","Count",95.1871657754011,0.739502303434325
+"cdallct","Physical danger","Characteristic","Count",73.7967914438503,0.722409365965814
+"challct","Humiliation","Characteristic","Count",91.9786096256685,0.713789765864194
+"ceallct","Entrapment","Characteristic","Count",92.5133689839572,0.858849441538085
+"crallct","Role change/reversal","Characteristic","Count",88.7700534759358,0.764923525795517

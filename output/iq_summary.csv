@@ -1,0 +1,17 @@
+"region","side","analysis","n","n_specs","median_pr","pct_sig","max_abs_diff_pr_vs_primary","n_sig_verdict_differs"
+"Amygdala","All","without IQ (primary)",187,576,-0.148609605427174,51.0416666666667,0,0
+"Amygdala","All","with IQ",187,576,-0.14504348021826,49.6527777777778,0.0092936885782352,8
+"Amygdala","Left","without IQ (primary)",187,192,-0.193067270198154,91.6666666666667,0,0
+"Amygdala","Left","with IQ",187,192,-0.191967740062029,90.625,0.00741672551737815,2
+"Amygdala","Right","without IQ (primary)",187,192,-0.0832016642441953,3.125,0,0
+"Amygdala","Right","with IQ",187,192,-0.0806742271151262,0,0.0092936885782352,6
+"Amygdala","Total","without IQ (primary)",187,192,-0.155811178970507,58.3333333333333,0,0
+"Amygdala","Total","with IQ",187,192,-0.153969027117364,58.3333333333333,0.00887063529625454,0
+"Hippocampus","All","without IQ (primary)",187,576,-0.13648406859019,37.5,0,0
+"Hippocampus","All","with IQ",187,576,-0.130635123073274,30.7291666666667,0.0142824523089597,39
+"Hippocampus","Left","without IQ (primary)",187,192,-0.115658581102265,7.29166666666667,0,0
+"Hippocampus","Left","with IQ",187,192,-0.108553398959921,2.08333333333333,0.0142824523089597,10
+"Hippocampus","Right","without IQ (primary)",187,192,-0.153137192875181,58.8541666666667,0,0
+"Hippocampus","Right","with IQ",187,192,-0.146757118174757,52.0833333333333,0.00999690859026778,13
+"Hippocampus","Total","without IQ (primary)",187,192,-0.144425508103398,46.3541666666667,0,0
+"Hippocampus","Total","with IQ",187,192,-0.13798364459738,38.0208333333333,0.0125711431883709,16

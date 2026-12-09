@@ -1,0 +1,5 @@
+"pair","value"
+"housing severity ~ other stress (r)",0.560065465178454
+"housing count ~ other stress (r)",0.490155702020572
+"any housing ~ parental educ <= some college (phi)",0.0822126465025245
+"housing severity ~ diagnostic group (Kruskal-Wallis p)",7.91263113983169e-05

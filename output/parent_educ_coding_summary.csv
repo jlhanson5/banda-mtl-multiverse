@@ -1,0 +1,5 @@
+"region","coding","n","median_pr","pct_sig","max_abs_diff_pr_vs_three","n_sig_verdict_differs"
+"Amygdala","three",187,-0.141648512906062,48.2638888888889,0,0
+"Amygdala","binary",187,-0.153374104088815,52.0833333333333,0.0155100586389711,11
+"Hippocampus","three",187,-0.133018393842086,30.9027777777778,0,0
+"Hippocampus","binary",187,-0.139646825871343,41.3194444444444,0.0184477802658746,30

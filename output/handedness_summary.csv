@@ -1,0 +1,19 @@
+"region","side","analysis","n","n_specs","median_pr","pct_sig"
+"Amygdala","Left","without handedness",187,192,-0.193067270198154,91.6666666666667
+"Amygdala","Left","with handedness (LI)",187,192,-0.192103355477861,90.1041666666667
+"Amygdala","Left","right/mixed writers only",166,192,-0.15963512954663,53.6458333333333
+"Amygdala","Right","without handedness",187,192,-0.0832016642441953,3.125
+"Amygdala","Right","with handedness (LI)",187,192,-0.0805088076098404,3.64583333333333
+"Amygdala","Right","right/mixed writers only",166,192,-0.0862163973357795,0
+"Amygdala","Total","without handedness",187,192,-0.155811178970507,58.3333333333333
+"Amygdala","Total","with handedness (LI)",187,192,-0.153779387046285,56.7708333333333
+"Amygdala","Total","right/mixed writers only",166,192,-0.136629860772992,29.1666666666667
+"Hippocampus","Left","without handedness",187,192,-0.115658581102265,7.29166666666667
+"Hippocampus","Left","with handedness (LI)",187,192,-0.11599717791904,7.29166666666667
+"Hippocampus","Left","right/mixed writers only",166,192,-0.116123021446796,3.125
+"Hippocampus","Right","without handedness",187,192,-0.153137192875181,58.8541666666667
+"Hippocampus","Right","with handedness (LI)",187,192,-0.153018907865166,57.8125
+"Hippocampus","Right","right/mixed writers only",166,192,-0.158866825226256,54.1666666666667
+"Hippocampus","Total","without handedness",187,192,-0.144425508103398,46.3541666666667
+"Hippocampus","Total","with handedness (LI)",187,192,-0.144584960901487,45.8333333333333
+"Hippocampus","Total","right/mixed writers only",166,192,-0.14730765166441,40.625

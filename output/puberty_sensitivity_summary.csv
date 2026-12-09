@@ -1,0 +1,13 @@
+"region","side","puberty_adj","n","n_specs","median_pr","pct_sig","max_abs_diff_pr_vs_primary","n_sig_verdict_differs"
+"Amygdala","Left","with puberty (primary)",187,192,-0.193067270198154,91.6666666666667,0,0
+"Amygdala","Left","without puberty",187,192,-0.186154359989944,90.1041666666667,0.0107912419966802,3
+"Amygdala","Right","with puberty (primary)",187,192,-0.0832016642441953,3.125,0,0
+"Amygdala","Right","without puberty",187,192,-0.0779900269298731,0,0.0101789037331074,6
+"Amygdala","Total","with puberty (primary)",187,192,-0.155811178970507,58.3333333333333,0,0
+"Amygdala","Total","without puberty",187,192,-0.150263189657017,55.2083333333333,0.0120891285143675,6
+"Hippocampus","Left","with puberty (primary)",187,192,-0.115658581102265,7.29166666666667,0,0
+"Hippocampus","Left","without puberty",187,192,-0.11146397867277,3.125,0.0109538502582224,8
+"Hippocampus","Right","with puberty (primary)",187,192,-0.153137192875181,58.8541666666667,0,0
+"Hippocampus","Right","without puberty",187,192,-0.144126522630849,46.3541666666667,0.015111866494816,24
+"Hippocampus","Total","with puberty (primary)",187,192,-0.144425508103398,46.3541666666667,0,0
+"Hippocampus","Total","without puberty",187,192,-0.136721885038694,33.3333333333333,0.0144580554996848,25

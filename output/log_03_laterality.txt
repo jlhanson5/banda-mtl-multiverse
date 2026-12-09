@@ -1,0 +1,19 @@
+data_all N = 203; data_common N = 189
+Difference-score betas equal beta_L - beta_R for all 1152 specs.
+
+== Hemisphere difference (beta_L - beta_R) across specifications
+       region n_specs median_beta_L median_beta_R median_diff       diff_range
+1    Amygdala     576        -0.176       -0.0806     -0.0977 -0.148 to -0.049
+2 Hippocampus     576        -0.106       -0.1517      0.0417    0.02 to 0.099
+   min_p pct_p_lt_05
+1 0.0296        14.6
+2 0.0993         0.0
+
+ Amygdala mixed model (eTIV + all covariates): stress x hemi = 0.052 , t = 1.09 
+
+ Hippocampus mixed model (eTIV + all covariates): stress x hemi = -0.024 , t = -0.58 
+Warning messages:
+1: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+2: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 

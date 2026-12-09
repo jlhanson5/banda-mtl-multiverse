@@ -1,0 +1,118 @@
+data_all N = 203; data_common N = 189
+
+== Head-size fork variance: between vs within families (%)
+       region between_families_pct within_families_pct
+1    Amygdala                 75.8                24.2
+2 Hippocampus                 62.3                37.7
+          fork      region                      level median_pr pct_sig
+1         side    Amygdala                       Left   -0.1809   83.33
+2         side    Amygdala                      Right   -0.0832    2.26
+3         side    Amygdala                      Total   -0.1511   53.65
+4         side Hippocampus                       Left   -0.1110    8.68
+5         side Hippocampus                      Right   -0.1564   64.76
+6         side Hippocampus                      Total   -0.1434   46.01
+7  head_family    Amygdala               Brain tissue   -0.1668   64.06
+8  head_family    Amygdala None / intracranial (eTIV)   -0.1293   37.59
+9  head_family Hippocampus               Brain tissue   -0.1595   66.67
+10 head_family Hippocampus None / intracranial (eTIV)   -0.1249   26.39
+11        head    Amygdala            BrainSegVol_cov   -0.1684   62.50
+12        head    Amygdala           TotalGrayVol_cov   -0.1652   65.62
+13        head    Amygdala                   eTIV_cov   -0.1358   45.83
+14        head    Amygdala                       none   -0.1367   42.71
+15        head    Amygdala                 proportion   -0.1164   18.06
+16        head    Amygdala                   residual   -0.1364   43.75
+17        head Hippocampus            BrainSegVol_cov   -0.1595   66.67
+18        head Hippocampus           TotalGrayVol_cov   -0.1592   66.67
+19        head Hippocampus                   eTIV_cov   -0.1357   35.76
+20        head Hippocampus                       none   -0.1289   33.33
+21        head Hippocampus                 proportion   -0.1003    2.78
+22        head Hippocampus                   residual   -0.1351   33.68
+23       cat12    Amygdala                      FALSE   -0.1396   47.22
+24       cat12    Amygdala                       TRUE   -0.1384   45.60
+25       cat12 Hippocampus                      FALSE   -0.1353   39.00
+26       cat12 Hippocampus                       TRUE   -0.1371   40.62
+27        race    Amygdala                      FALSE   -0.1410   47.80
+28        race    Amygdala                       TRUE   -0.1380   45.02
+29        race Hippocampus                      FALSE   -0.1373   40.51
+30        race Hippocampus                       TRUE   -0.1356   39.12
+31 parent_educ    Amygdala                      FALSE   -0.1422   49.19
+32 parent_educ    Amygdala                       TRUE   -0.1350   43.63
+33 parent_educ Hippocampus                      FALSE   -0.1394   44.56
+34 parent_educ Hippocampus                       TRUE   -0.1326   35.07
+35     puberty    Amygdala                      FALSE   -0.1359   44.79
+36     puberty    Amygdala                       TRUE   -0.1418   48.03
+37     puberty Hippocampus                      FALSE   -0.1308   32.18
+38     puberty Hippocampus                       TRUE   -0.1437   47.45
+39    clinical    Amygdala                      FALSE   -0.1622   58.45
+40    clinical    Amygdala                       TRUE   -0.1255   34.38
+41    clinical Hippocampus                      FALSE   -0.1406   45.14
+42    clinical Hippocampus                       TRUE   -0.1336   34.49
+43   transform    Amygdala                        log   -0.1321   36.81
+44   transform    Amygdala                        raw   -0.1475   50.35
+45   transform    Amygdala                   winsor95   -0.1472   52.08
+46   transform Hippocampus                        log   -0.1127   23.78
+47   transform Hippocampus                        raw   -0.1378   41.49
+48   transform Hippocampus                   winsor95   -0.1494   54.17
+     sample      region n_specs median_pr min_pr   max_pr median_b pct_neg
+1 available    Amygdala    1728    -0.140 -0.234 -0.02232   -0.135     100
+2 available Hippocampus    1728    -0.133 -0.217 -0.00941   -0.131     100
+3    common    Amygdala    1728    -0.139 -0.232 -0.02751   -0.136     100
+4    common Hippocampus    1728    -0.136 -0.203 -0.01118   -0.134     100
+  pct_sig n_range
+1    47.2 189-197
+2    38.2 189-197
+3    46.4 189-189
+4    39.8 189-189
+      sample      region  side n_specs median_pr min_pr   max_pr median_b
+1  available    Amygdala  Left     576   -0.1790 -0.234 -0.10875  -0.1733
+2  available    Amygdala Right     576   -0.0831 -0.170 -0.02232  -0.0809
+3  available    Amygdala Total     576   -0.1496 -0.216 -0.07626  -0.1357
+4  available Hippocampus  Left     576   -0.1056 -0.175 -0.00941  -0.1012
+5  available Hippocampus Right     576   -0.1521 -0.217 -0.07118  -0.1495
+6  available Hippocampus Total     576   -0.1396 -0.210 -0.04456  -0.1338
+7     common    Amygdala  Left     576   -0.1809 -0.232 -0.10876  -0.1756
+8     common    Amygdala Right     576   -0.0832 -0.155 -0.02751  -0.0806
+9     common    Amygdala Total     576   -0.1511 -0.213 -0.08097  -0.1368
+10    common Hippocampus  Left     576   -0.1110 -0.164 -0.01118  -0.1060
+11    common Hippocampus Right     576   -0.1564 -0.203 -0.07487  -0.1517
+12    common Hippocampus Total     576   -0.1434 -0.199 -0.04664  -0.1358
+   pct_neg pct_sig n_range
+1      100   83.16 189-197
+2      100    4.51 189-197
+3      100   53.82 189-197
+4      100    9.72 189-197
+5      100   61.98 189-197
+6      100   42.88 189-197
+7      100   83.33 189-189
+8      100    2.26 189-189
+9      100   53.65 189-189
+10     100    8.68 189-189
+11     100   64.76 189-189
+12     100   46.01 189-189
+        region             head n_specs median_pr min_pr  max_pr median_b
+1     Amygdala  BrainSegVol_cov     288    -0.168 -0.232 -0.0649   -0.136
+2     Amygdala TotalGrayVol_cov     288    -0.165 -0.217 -0.0650   -0.136
+3     Amygdala         eTIV_cov     288    -0.136 -0.212 -0.0422   -0.124
+4     Amygdala             none     288    -0.137 -0.221 -0.0275   -0.137
+5     Amygdala       proportion     288    -0.116 -0.170 -0.0457   -0.128
+6     Amygdala         residual     288    -0.136 -0.206 -0.0443   -0.159
+7  Hippocampus  BrainSegVol_cov     288    -0.160 -0.203 -0.0714   -0.136
+8  Hippocampus TotalGrayVol_cov     288    -0.159 -0.203 -0.0694   -0.134
+9  Hippocampus         eTIV_cov     288    -0.136 -0.184 -0.0558   -0.127
+10 Hippocampus             none     288    -0.129 -0.195 -0.0460   -0.134
+11 Hippocampus       proportion     288    -0.100 -0.153 -0.0112   -0.110
+12 Hippocampus         residual     288    -0.135 -0.178 -0.0564   -0.151
+   pct_neg pct_sig n_range
+1      100   62.50 189-189
+2      100   65.62 189-189
+3      100   45.83 189-189
+4      100   42.71 189-189
+5      100   18.06 189-189
+6      100   43.75 189-189
+7      100   66.67 189-189
+8      100   66.67 189-189
+9      100   35.76 189-189
+10     100   33.33 189-189
+11     100    2.78 189-189
+12     100   33.68 189-189
+Done. Outputs in _revision/output
