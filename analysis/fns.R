@@ -18,7 +18,7 @@ grid <- expand_grid(
   race        = c(FALSE, TRUE),
   parent_educ = c(FALSE, TRUE),
   # Puberty always adjusted (Jamie, 2026-12-02; R3); puberty-free results
-  # are a supplementary sensitivity analysis (09_puberty_sensitivity.R)
+  # are a supplementary sensitivity analysis (08_puberty_sensitivity.R)
   puberty     = TRUE,
   clinical    = c(FALSE, TRUE),         # diagnostic group (R1.8, R2.7)
   # Stress as-is or winsorized at the 95th percentile (Jamie, 2026-12-02:

@@ -1,5 +1,5 @@
-# strain_expanded_figs.R — figure functions shared by 20_strain_expanded.R (N = 187)
-# and 32_strain_expanded_imputed.R (N = 197, imputed puberty). Needs dplyr + ggplot2 + patchwork.
+# strain_expanded_figs.R — figure functions shared by 19_strain_expanded.R (N = 187)
+# and 26_strain_expanded_imputed.R (N = 197, imputed puberty). Needs dplyr + ggplot2 + patchwork.
 #   res: one row per score x ROI with label, family, metric, region, side, partial_r,
 #        pr_ci_low, pr_ci_high, p, p_fdr
 #   meas: the 36 scores (var, label, family, metric)
@@ -95,7 +95,7 @@ strain_curve <- function(res, null_curve, perm_overall,
           strip.background = element_rect(fill = "grey95"))
 }
 
-# All 216 models as a dot plot (moved from 20_strain_expanded.R so it can be redrawn from the CSVs).
+# All 216 models as a dot plot (moved from 19_strain_expanded.R so it can be redrawn from the CSVs).
 strain_dotplot <- function(res, meas, title = "Expanded STRAIN analysis: 36 scores × 3 ROIs per region",
                            sub = "Covariates fixed: age, sex, puberty, eTIV. N = 187. FDR across 108 models per region.") {
   ord <- meas %>% filter(metric == "Severity") %>% pull(label) %>% unique()

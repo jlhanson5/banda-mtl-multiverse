@@ -1,7 +1,7 @@
-# build_supplement.py — builds the revised Supplementary Material docx. Run from the repository root, after 64_tables.R.
+# build_supplement.py — builds the revised Supplementary Material docx. Run from the repository root, after 38_tables.R.
 # Jamie's rulings, 2026-12-09: format "Clean new docx (Recommended)"; numbering "Keep topic order (Recommended)";
 # contents "Contents list (Recommended)" + "Note on full results (Recommended)".
-# Inputs: supplement/supplement_tables_revised.md (Tables S1-S18, 64_tables.R); figure captions from the
+# Inputs: supplement/supplement_tables_revised.md (Tables S1-S18, 38_tables.R); figure captions from the
 # "## Supplementary figures" section of supplement/figure_captions.md; locked PNGs checked against supplement/LOCKED_figures.csv.
 # Output: supplement/Supplementary_Material.docx (portrait front matter and figures, landscape tables).
 import csv, hashlib, re, subprocess, sys, zipfile, shutil, struct

@@ -1,6 +1,6 @@
 # Supplementary tables (revised, 2026-12-04) — IMAG-26-0806
 
-Built by _revision/analysis/64_tables.R from _revision/output/. Numbers S1-S18 are provisional; final numbers follow first citation in the text. supplement_tables_map.csv maps each table to the provisional letters it replaces.
+Built by analysis/38_tables.R from output/. Numbers S1-S18 are provisional; final numbers follow first citation in the text. supplement_tables_map.csv maps each table to the provisional letters it replaces.
 
 ## Table S1. Primary multiverse: summary and permutation test
 

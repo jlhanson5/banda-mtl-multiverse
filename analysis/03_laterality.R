@@ -98,5 +98,5 @@ p <- ggplot(pd, aes(rank, diff_beta, colour = p < .05)) +
        y = "β left − β right (95% CI)",
        title = "Formal test of hemisphere differences in the stress association") +
   theme_bw(base_size = 11) + theme(legend.position = "top")
-# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 39_supplement_figs.R; disabled here so a re-run cannot overwrite it.
+# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
 if (FALSE) ggsave(file.path(out_dir, "laterality_differences.png"), p, width = 9, height = 5, dpi = 300)

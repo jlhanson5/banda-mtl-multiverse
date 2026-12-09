@@ -8,8 +8,9 @@ The analysis fits every defensible combination of analytic choices (stress measu
 
 | Folder | Contents |
 |---|---|
-| `analysis/` | All analysis scripts, numbered in run order. `00_data.R` builds the analytic sample; `fns.R` holds shared functions. |
-| `analysis/variants/` | Figure-design explorations kept for the record. The final figures do not depend on them. |
+| `analysis/` | The analysis scripts, `01` to `38`, numbered in run order. `00_data.R` builds the analytic sample; `fns.R` and `strain_expanded_figs.R` hold shared functions that other scripts source. |
+| `analysis/variants/` | Figure-design explorations (prefixed `v`), kept for the record. The final figures do not depend on them. |
+| `analysis/retired/` | `supplement_tables.R`, replaced by `38_tables.R`. It stops on purpose. |
 | `checks/` | Side checks (head-size methods, hemisphere splits, agreement with the submitted results). |
 | `tools/` | Python builders for the table and supplement Word files. |
 | `output/` | Model-level results (CSV), logs and figure PNGs written by `analysis/`. |
@@ -44,7 +45,7 @@ Run every script from the repository root, in numeric order:
 source("analysis/01_core_multiverse.R")
 ```
 
-Each script sources `analysis/00_data.R` and `analysis/fns.R` itself. `analysis/06_supplement_tables.R` is retired and stops on purpose; `64_tables.R` writes the tables now. The permutation scripts take several hours on one core.
+Each script sources `analysis/00_data.R` and `analysis/fns.R` itself. The permutation scripts take several hours on one core.
 
 To build the Word files after the R scripts:
 

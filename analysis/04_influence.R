@@ -126,7 +126,7 @@ p <- ggplot(pts, aes(stress, adj_vol)) +
        title = "Stress and volume: linear fit (red), loess (dashed), stress quintile means (blue)",
        subtitle = "Reference specification: eTIV covariate + age, sex, CAT12, race, parental education, puberty") +
   theme_bw(base_size = 10)
-# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 39_supplement_figs.R; disabled here so a re-run cannot overwrite it.
+# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
 if (FALSE) ggsave(file.path(out_dir, "influence_shape.png"), p, width = 10, height = 6.5, dpi = 300)
 
 writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo_influence.txt"))

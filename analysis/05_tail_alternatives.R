@@ -76,7 +76,7 @@ p <- ggplot(res %>% mutate(stress_version = factor(stress_version, levels = rev(
   labs(x = "Partial r (stress, volume) across 288 specifications", y = NULL,
        title = "Handling the high-stress tail without dropping participants (N = 187)") +
   theme_bw(base_size = 11)
-# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 39_supplement_figs.R; disabled here so a re-run cannot overwrite it.
+# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
 if (FALSE) ggsave(file.path(out_dir, "tail_alternatives.png"), p, width = 9, height = 5, dpi = 300)
 
 # --- Leave-one-out on reference specifications -------------------------------
