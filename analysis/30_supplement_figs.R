@@ -6,9 +6,9 @@
 # 08 refits only the 6 reference specifications (seconds); 09 and 14 are drawn from saved CSVs.
 # Run from the project root.
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(robustbase); library(splines); library(ggplot2); library(patchwork) })
-o <- "output"; rd <- function(f) read.csv(file.path(o, f))
+source("analysis/helpers/paths.R"); rd <- function(f) read.csv(out_path(f))
 reg_col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230")
 tint <- function(col, k = 5) grDevices::colorRampPalette(c("white", col))(10)[k]
 f3 <- function(x) sub("^(-?)0\\.", "\\1.", sprintf("%.2f", x))
@@ -64,7 +64,7 @@ g8 <- ggplot(pts, aes(stress, adj_vol)) +
                          "Coloured line = linear fit; dashed = loess; large points = stress-quintile means (±1 SE).\n",
                          "*Influential = Cook's distance > 4/n; that refit drops them. Robust = MM-estimation (robustbase::lmrob).")) +
   th + theme(strip.text.y = element_text(angle = 0), panel.spacing = unit(.8, "lines"))
-ggsave(file.path(o, "influence_shape.png"), g8, width = 10, height = 7, dpi = 300, bg = "white")
+ggsave(out_path("influence_shape.png"), g8, width = 10, height = 7, dpi = 300, bg = "white")
 
 # ---- 09: tail alternatives as a % significant profile (Jamie, 2026-12-03: "change to that line graph that I
 # thought we picked (L_tail_08_pct_sig_profile.png)", "make all the colors match (red or orange)") ----------
@@ -88,7 +88,7 @@ g9 <- ggplot(m9, aes(x, pct, group = side, colour = region)) +
        title = "Does the result depend on how the high-stress tail is handled?",
        subtitle = "Share of specifications (head size × covariates × diagnostic group) with p < .05, by way of scaling stress and ROI. N = 187.\nShaded = raw stress (the reference).") +
   th + theme(legend.position = "top", strip.text = element_text(face = "bold", size = 10.5))
-ggsave(file.path(o, "tail_alternatives.png"), g9, width = 9, height = 6.2, dpi = 300, bg = "white")
+ggsave(out_path("tail_alternatives.png"), g9, width = 9, height = 6.2, dpi = 300, bg = "white")
 
 # ---- 14: STRAIN curve with score tiles ------------------------------------------------------
 res <- rd("strain_expanded_results.csv"); nc <- rd("strain_expanded_null_curve.csv"); po <- rd("strain_expanded_permutation.csv")
@@ -134,7 +134,7 @@ g14 <- wrap_plots(pl[c(1, 3, 2, 4)], ncol = 2, heights = c(2, 1.9)) + plot_annot
                     "Full colour = survives FDR (q < .05, 108 models per region); pale = p < .05 only; grey = p ≥ .05. Dashed = observed median.\n",
                     "Grey band = 95% of ranked curves from 2,000 joint permutations. Below: which STRAIN score each model uses (core, then life domains, then characteristics)."),
   theme = th)
-ggsave(file.path(o, "strain_expanded_curve.png"), g14, width = 11, height = 8, dpi = 300, bg = "white")
+ggsave(out_path("strain_expanded_curve.png"), g14, width = 11, height = 8, dpi = 300, bg = "white")
 # ---- 07: laterality in region colours (was blue/red); non-significant = pale region tint, not grey
 # (Jamie, 2026-12-03: "make all the colors match (red or orange)") ---------------------------------------
 lt <- rd("laterality_tests.csv") %>% group_by(region) %>% arrange(diff_beta, .by_group = TRUE) %>%
@@ -153,5 +153,5 @@ g7 <- ggplot(lt, aes(rank, diff_beta)) +
        title = "Do left and right differ in their association with stress?",
        subtitle = "Each point: one head-size × covariate specification; the hemisphere × stress test (left minus right volume regressed on stress). N = 187.\nFull colour = left and right differ at p < .05; pale = p ≥ .05. Negative = stronger association on the left.") +
   th
-ggsave(file.path(o, "laterality_differences.png"), g7, width = 9, height = 5, dpi = 300, bg = "white")
+ggsave(out_path("laterality_differences.png"), g7, width = 9, height = 5, dpi = 300, bg = "white")
 cat("39 done\n")

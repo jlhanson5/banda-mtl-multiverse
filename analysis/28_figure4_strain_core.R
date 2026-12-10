@@ -5,9 +5,9 @@
 # about max T": the ring marks FDR q < .05 (across all 108 expanded models per region) only.
 # Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(ggplot2) })
-o <- "output"
+source("analysis/helpers/paths.R")
 reg_col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230")
-cr <- read.csv(file.path(o, "strain_expanded_results.csv")) %>% filter(family == "Core") %>% mutate(
+cr <- read.csv(out_path("strain_expanded_results.csv")) %>% filter(family == "Core") %>% mutate(
   type = factor(label, c("Total", "Acute", "Chronic")), metric = factor(metric, c("Count", "Severity")),
   side = factor(side, c("Left", "Right", "Total")), region = factor(region, names(reg_col)),
   sig = p < .05, corr = p_fdr < .05, key = ifelse(sig, as.character(region), "ns"),
@@ -35,5 +35,5 @@ g <- ggplot(cr, aes(partial_r, score)) +
         plot.title = element_text(face = "bold", size = 11.5), plot.subtitle = element_text(size = 9, colour = "grey30"),
         strip.text = element_text(face = "bold", size = 9.5), strip.text.y = element_text(angle = 0),
         panel.spacing = unit(.9, "lines"))
-ggsave(file.path(o, "figure4_strain_core_forest.png"), g, width = 9, height = 6, dpi = 300, bg = "white")
-cat("Wrote", file.path(o, "figure4_strain_core_forest.png"), "\n")
+ggsave(out_path("figure4_strain_core_forest.png"), g, width = 9, height = 6, dpi = 300, bg = "white")
+cat("Wrote", out_path("figure4_strain_core_forest.png"), "\n")

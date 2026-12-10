@@ -14,8 +14,8 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
-out_dir <- "output"
+source("analysis/helpers/fns.R")
+source("analysis/helpers/paths.R")
 suppressPackageStartupMessages(library(ggplot2))
 
 lab <- c(stressth = "Total severity (primary)", stressct = "Total count",
@@ -34,8 +34,8 @@ cm <- cor(d[, names(lab)])
 cs <- cor(d[, names(lab)], method = "spearman")
 cmat <- cm; cmat[upper.tri(cmat)] <- cs[upper.tri(cs)]   # lower = Pearson, upper = Spearman
 dimnames(cmat) <- list(unname(lab), unname(lab))
-write.csv(desc, file.path(out_dir, "strain_descriptives.csv"), row.names = FALSE)
-write.csv(round(cmat, 2), file.path(out_dir, "strain_correlations.csv"))
+write.csv(desc, out_path("strain_descriptives.csv"), row.names = FALSE)
+write.csv(round(cmat, 2), out_path("strain_correlations.csv"))
 print(desc, n = Inf); print(round(cmat, 2))
 
 # --- Multiverse for each score ---------------------------------------------------
@@ -43,7 +43,7 @@ specs <- grid %>% filter(primary)
 res <- map_dfr(names(lab), function(v) specs %>% split(.$spec_id) %>%
   map_dfr(function(s) fit_spec(s, d, stress_var = v)) %>%
   left_join(specs, by = "spec_id") %>% mutate(score = v))
-write.csv(res %>% select(-formula), file.path(out_dir, "strain_secondary_results.csv"),
+write.csv(res %>% select(-formula), out_path("strain_secondary_results.csv"),
           row.names = FALSE)
 
 sumf <- function(x) summarise(x, n = max(n), n_specs = n(), median_pr = median(partial_r),
@@ -55,7 +55,7 @@ summ <- bind_rows(
   mutate(label = lab[score], side = factor(side, c("All", "Left", "Right", "Total")),
          score = factor(score, names(lab))) %>%
   arrange(region, side, score) %>% select(region, side, label, everything(), -score)
-write.csv(summ, file.path(out_dir, "strain_secondary_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("strain_secondary_summary.csv"), row.names = FALSE)
 print(as.data.frame(summ %>% filter(side == "All")), digits = 3)
 
 # --- Figure: distribution of partial r per score, by ROI -------------------------
@@ -68,4 +68,4 @@ pl <- res %>% mutate(label = factor(lab[score], rev(unname(lab))),
   labs(x = "Partial r (stress, volume) across 192 specifications per ROI", y = NULL,
        title = paste0("Secondary analysis: alternative STRAIN scores (N = ", nrow(d), ")")) +
   theme_bw(base_size = 10)
-ggsave(file.path(out_dir, "strain_secondary.png"), pl, width = 9, height = 5.5, dpi = 300)
+ggsave(out_path("strain_secondary.png"), pl, width = 9, height = 5.5, dpi = 300)

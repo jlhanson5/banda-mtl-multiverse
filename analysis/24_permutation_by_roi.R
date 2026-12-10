@@ -6,10 +6,10 @@
 # envelope. Check: the region-level stats must reproduce permutation_null_stats.csv.
 # Run from the project root.
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages(library(parallel))
 RNGkind("L'Ecuyer-CMRG"); set.seed(20261202)
-B <- 2000; n_cores <- max(1, detectCores() - 1); out_dir <- "output"
+B <- 2000; n_cores <- max(1, detectCores() - 1); source("analysis/helpers/paths.R")
 prim_grid <- grid %>% filter(primary); n <- nrow(data_common)
 
 pre <- prim_grid %>% split(.$spec_id) %>% map(function(s) {
@@ -44,7 +44,7 @@ res <- mclapply(seq_len(B), perm_one, mc.cores = n_cores, mc.set.seed = TRUE)
 reg <- bind_rows(map(res, "reg")); roi <- bind_rows(map(res, "roi"))
 
 # Check against 02's saved null
-old <- read.csv(file.path(out_dir, "permutation_null_stats.csv"))
+old <- read.csv(out_path("permutation_null_stats.csv"))
 chk <- inner_join(reg, old, by = c("region", "perm"), suffix = c("", ".old"))
 same <- nrow(chk) == nrow(old) && max(abs(chk$median_pr - chk$median_pr.old)) < 1e-12 &&
   all(chk$n_sig_neg == chk$n_sig_neg.old)
@@ -63,7 +63,7 @@ roi_p <- o %>% left_join(roi, by = c("region", "side"), suffix = c("", ".null"))
 env <- bind_rows(map(res, "curve")) %>% group_by(region, side, rank) %>%
   summarise(lo = quantile(partial_r, .025), mid = median(partial_r), hi = quantile(partial_r, .975), .groups = "drop")
 
-write.csv(roi_p, file.path(out_dir, "permutation_by_roi_summary.csv"), row.names = FALSE)
-write.csv(roi, file.path(out_dir, "permutation_by_roi_null.csv"), row.names = FALSE)
-write.csv(env, file.path(out_dir, "permutation_by_roi_curve.csv"), row.names = FALSE)
+write.csv(roi_p, out_path("permutation_by_roi_summary.csv"), row.names = FALSE)
+write.csv(roi, out_path("permutation_by_roi_null.csv"), row.names = FALSE)
+write.csv(env, out_path("permutation_by_roi_curve.csv"), row.names = FALSE)
 print(as.data.frame(roi_p), digits = 3)

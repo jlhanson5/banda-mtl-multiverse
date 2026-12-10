@@ -31,17 +31,16 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
 
-out_dir <- "output"
-dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+source("analysis/helpers/paths.R")
 
 res_common    <- run_multiverse(data_common, "common")
 res_available <- run_multiverse(data_all,    "available")
 res <- bind_rows(res_common, res_available)
 
-write.csv(res, file.path(out_dir, "core_multiverse_results.csv"), row.names = FALSE)
+write.csv(res, out_path("core_multiverse_results.csv"), row.names = FALSE)
 
 # --- Summaries ---------------------------------------------------------------
 summ <- function(d) d %>% summarise(
@@ -57,9 +56,9 @@ tab_region <- prim %>% group_by(sample, region) %>% summ()
 tab_roi    <- prim %>% group_by(sample, region, side) %>% summ()
 tab_head   <- res  %>% filter(sample == "common") %>% group_by(region, head) %>% summ()
 
-write.csv(tab_region, file.path(out_dir, "core_summary_by_region.csv"), row.names = FALSE)
-write.csv(tab_roi,    file.path(out_dir, "core_summary_by_roi.csv"),    row.names = FALSE)
-write.csv(tab_head,   file.path(out_dir, "core_summary_by_headsize.csv"), row.names = FALSE)
+write.csv(tab_region, out_path("core_summary_by_region.csv"), row.names = FALSE)
+write.csv(tab_roi,    out_path("core_summary_by_roi.csv"),    row.names = FALSE)
+write.csv(tab_head,   out_path("core_summary_by_headsize.csv"), row.names = FALSE)
 
 # One row per level of every fork (common sample)
 fork_cols <- c("side", "head_family", "head", "cat12", "race", "parent_educ",
@@ -68,7 +67,7 @@ tab_fork <- map_dfr(fork_cols, function(fc) prim %>%
   filter(sample == "common") %>%
   group_by(region, level = as.character(.data[[fc]])) %>% summ() %>%
   mutate(fork = fc, .before = 1))
-write.csv(tab_fork, file.path(out_dir, "core_summary_by_fork.csv"), row.names = FALSE)
+write.csv(tab_fork, out_path("core_summary_by_fork.csv"), row.names = FALSE)
 
 # Head-size fork: how much of its variance is between vs within the two families
 hs <- prim %>% filter(sample == "common") %>% group_by(region) %>%
@@ -77,7 +76,7 @@ hs <- prim %>% filter(sample == "common") %>% group_by(region) %>%
     tibble(between_families_pct = 100 * a$`Sum Sq`[1] / sum(a$`Sum Sq`[1:2]),
            within_families_pct  = 100 * a$`Sum Sq`[2] / sum(a$`Sum Sq`[1:2]))
   }) %>% ungroup()
-write.csv(hs, file.path(out_dir, "headsize_family_split.csv"), row.names = FALSE)
+write.csv(hs, out_path("headsize_family_split.csv"), row.names = FALSE)
 cat("\n== Head-size fork variance: between vs within families (%)\n"); print(as.data.frame(hs), digits = 3)
 print(as.data.frame(tab_fork %>% select(fork, region, level, median_pr, pct_sig)), digits = 3)
 
@@ -138,11 +137,11 @@ spec_curve <- function(region_name) {
           panel.grid = element_blank())
 
   p <- top / bottom + plot_layout(heights = c(2, 2.2))
-  ggsave(file.path(out_dir, paste0("core_speccurve_", tolower(region_name), ".png")),
+  ggsave(out_path(paste0("core_speccurve_", tolower(region_name), ".png")),
          p, width = 11, height = 9, dpi = 300)
   p
 }
 invisible(lapply(c("Amygdala", "Hippocampus"), spec_curve))
 
-writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo_core.txt"))
-message("Done. Outputs in ", out_dir)
+writeLines(capture.output(sessionInfo()), out_path("sessionInfo_core.txt"))
+message("Done. Outputs in output/")

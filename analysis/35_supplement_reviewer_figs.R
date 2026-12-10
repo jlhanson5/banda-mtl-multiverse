@@ -1,5 +1,5 @@
 # 35_supplement_reviewer_figs.R — owner of supplement S2, S4 and S8 (renumbered twice on Jamie's reorders, 2026-12-03; first locked as S11-S13), three figures added for reviewer points that had none.
-# Jamie, 2026-12-03, picking from variants/58: "STRAIN distribution, let's do #5 / CAT changes, let's #2 / STRAIN
+# Jamie, 2026-12-03, picking from design variants 58: "STRAIN distribution, let's do #5 / CAT changes, let's #2 / STRAIN
 # correlations, let's do #2".
 #   S8 stress_distribution.png       (W_stress_05)  R1.7 skew; R2.7 / R3 clinical composition and adversity exposure
 #   S4 cat12_change.png              (X_cat12_02)   R1.4 / R2.4 CAT12 adds little; effective multiverse smaller
@@ -7,7 +7,7 @@
 # Draws to output/, copies to supplement/, writes checksums to supplement/LOCKED_figures.csv. Run from the project root.
 suppressMessages(source("analysis/00_data.R"))
 suppressPackageStartupMessages(library(ggplot2))
-o <- "output"; sup <- "supplement"
+source("analysis/helpers/paths.R"); sup <- SUP_BUILD
 red <- "#c0392b"; ora <- "#f47230"; ink <- "grey15"; mute <- "grey40"
 gcol <- c(Control = "grey45", Anxiety = "#2f7f8f", Depression = "#6b4c9a")
 th <- theme_minimal(base_size = 11.5) + theme(panel.grid.minor = element_blank(),
@@ -37,7 +37,7 @@ figs$stress_distribution.png <- list(w = 10, h = 5.5, g =
   th + theme(legend.position = "top"))
 
 # ---------------------------------------------------------------- S4 change in partial r when CAT12 is added
-r <- read.csv(file.path(o, "core_multiverse_results.csv")) %>% filter(sample == "common", primary)
+r <- read.csv(out_path("core_multiverse_results.csv")) %>% filter(sample == "common", primary)
 k <- c("region", "side", "head", "race", "parent_educ", "clinical", "transform")
 pr <- inner_join(filter(r, !cat12) %>% select(all_of(k), r0 = partial_r, p0 = p),
                  filter(r, cat12) %>% select(all_of(k), r1 = partial_r, p1 = p), by = k)
@@ -87,8 +87,8 @@ meta <- data.frame(no = c("S8", "S4", "S2"), file = names(figs),
                               "STRAIN score intercorrelations (Pearson lower, Spearman upper)"))
 for (q in seq_len(nrow(meta))) {
   f <- meta$file[q]; z <- figs[[f]]
-  ggsave(file.path(o, f), z$g, width = z$w, height = z$h, dpi = 300, bg = "white")
-  file.copy(file.path(o, f), file.path(sup, f), overwrite = TRUE)
+  ggsave(out_path(f), z$g, width = z$w, height = z$h, dpi = 300, bg = "white")
+  file.copy(out_path(f), file.path(sup, f), overwrite = TRUE)
   sha <- sub(" .*", "", system2("shasum", c("-a", "256", shQuote(file.path(sup, f))), stdout = TRUE))
   row <- data.frame(provisional_no = meta$no[q], file = f, figure = meta$figure[q], drawn_by = "analysis/35_supplement_reviewer_figs.R",
                     sha256 = sha, locked = "2026-12-03")

@@ -6,7 +6,7 @@
 
 source("analysis/00_data.R")
 suppressPackageStartupMessages(library(ggplot2))
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 
 nd <- read.delim("data/nda_raw/ndar_subject01.txt", stringsAsFactors = FALSE)[-1, ]
 enrolled <- unique(nd$src_subject_id)
@@ -18,7 +18,7 @@ b2 <- b1[!is.na(b1$race_cat), ]                           # demographics record
 b3 <- b2[!is.na(b2$parent_educ_3level), ]                 # parental education
 b4 <- b3[!is.na(b3$puberty_mean), ]                       # T1 puberty
 stopifnot(nrow(b4) == nrow(data_common))
-n_avail_max <- max(read.csv(file.path(out_dir, "core_multiverse_results.csv")) %>%
+n_avail_max <- max(read.csv(out_path("core_multiverse_results.csv")) %>%
                      filter(sample == "available") %>% pull(n))
 
 counts <- tibble(
@@ -26,7 +26,7 @@ counts <- tibble(
            "Demographics record", "Parental education", "Pubertal stage at imaging visit"),
   n = c(s0, s1, nrow(b1), nrow(b2), nrow(b3), nrow(b4)))
 counts$excluded <- c(NA, -diff(counts$n))
-write.csv(counts, file.path(out_dir, "flow_counts.csv"), row.names = FALSE)
+write.csv(counts, out_path("flow_counts.csv"), row.names = FALSE)
 print(counts)
 
 g <- table(data_common$phenotype)
@@ -86,5 +86,5 @@ p <- ggplot() +
   theme_void(base_size = 10) +
   theme(plot.title = element_text(face = "bold", hjust = .02),
         plot.background = element_rect(fill = "white", colour = NA))
-ggsave(file.path(out_dir, "flow_diagram.png"), p, width = 7.5, height = 8.5, dpi = 300)
-message("Wrote ", file.path(out_dir, "flow_diagram.png"))
+ggsave(out_path("flow_diagram.png"), p, width = 7.5, height = 8.5, dpi = 300)
+message("Wrote ", out_path("flow_diagram.png"))

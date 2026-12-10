@@ -1,4 +1,4 @@
-# 36_supplement_group_headsize.R — owner of supplement S3 and S9 (renumbered twice on Jamie's reorders, 2026-12-03; first locked as S14-S15). Jamie, 2026-12-03, picking from variants/60:
+# 36_supplement_group_headsize.R — owner of supplement S3 and S9 (renumbered twice on Jamie's reorders, 2026-12-03; first locked as S14-S15). Jamie, 2026-12-03, picking from design variants 60:
 # "Let's do: Z_group_01, Z_head_03".
 #   S9 group_within_between.png   (Z_group_01)  R1.8, R2.7, R3: does the stress-volume association hold within diagnostic groups?
 #   S3 headsize_pct_sig.png       (Z_head_03)   R2.4, R2.5: share of specifications with p < .05 for each head-size option
@@ -6,7 +6,7 @@
 # output/headsize_by_roi_summary.csv. Copies figures to supplement/ and locks them. Run from the project root.
 suppressMessages(source("analysis/00_data.R"))
 suppressPackageStartupMessages({ library(ggplot2); library(purrr) })
-o <- "output"; sup <- "supplement"
+source("analysis/helpers/paths.R"); sup <- SUP_BUILD
 red <- "#c0392b"; ora <- "#f47230"; ink <- "grey15"; mute <- "grey40"
 rc <- c(Amygdala = red, Hippocampus = ora)
 gcol <- c(Control = "grey45", Anxiety = "#2f7f8f", Depression = "#6b4c9a")
@@ -37,7 +37,7 @@ res <- map_dfr(roi_vars, function(v) {
   }
   bind_rows(lapply(rows, function(x) as.data.frame(as.list(x)))) %>% mutate(roi = v, p_int = pint)
 }) %>% mutate(across(c(r, lo, hi, p, df), as.numeric), roi = roif(roi))
-write.csv(res, file.path(o, "group_within_between.csv"), row.names = FALSE)
+write.csv(res, out_path("group_within_between.csv"), row.names = FALSE)
 pint <- distinct(res, roi, p_int); stopifnot(nrow(pint) == 6)
 adj <- map_dfr(roi_vars, function(v) {
   dd <- mutate(d, y = as.numeric(scale(.data[[v]])))
@@ -56,7 +56,7 @@ figs$group_within_between.png <- list(w = 11, h = 7.5, g =
   th + theme(legend.position = "top"))
 
 # ---------------------------------------------------------------- S3 head-size options: % p < .05
-core <- read.csv(file.path(o, "core_multiverse_results.csv")) %>% filter(sample == "common", primary)
+core <- read.csv(out_path("core_multiverse_results.csv")) %>% filter(sample == "common", primary)
 stopifnot(nrow(core) == 1152)
 hl <- c(none = "No adjustment", eTIV_cov = "eTIV (covariate)", proportion = "Proportion of eTIV", residual = "Residual on eTIV",
         BrainSegVol_cov = "Brain volume (covariate)", TotalGrayVol_cov = "Grey matter (covariate)")
@@ -65,7 +65,7 @@ core <- core %>% mutate(hd = factor(hl[head], hl), roi = factor(paste(side, tolo
 hs <- core %>% group_by(region, roi, hd) %>% summarise(n = n(), med = median(partial_r), lo = min(partial_r), hi = max(partial_r),
                                                       pct = 100 * mean(sig), .groups = "drop")
 stopifnot(all(hs$n == 32))
-write.csv(hs, file.path(o, "headsize_by_roi_summary.csv"), row.names = FALSE)
+write.csv(hs, out_path("headsize_by_roi_summary.csv"), row.names = FALSE)
 figs$headsize_pct_sig.png <- list(w = 11, h = 6.5, g =
   ggplot(hs, aes(pct, hd, fill = region)) + geom_col(alpha = .6, width = .7) +
   geom_text(aes(label = sprintf("%.0f%%", pct)), hjust = -.15, size = 3, colour = ink) +
@@ -82,8 +82,8 @@ meta <- data.frame(no = c("S9", "S3"), file = names(figs),
                    figure = c("Stress-volume association within diagnostic groups", "% of specifications with p < .05 by head-size option"))
 for (q in seq_len(nrow(meta))) {
   f <- meta$file[q]; z <- figs[[f]]
-  ggsave(file.path(o, f), z$g, width = z$w, height = z$h, dpi = 300, bg = "white")
-  file.copy(file.path(o, f), file.path(sup, f), overwrite = TRUE)
+  ggsave(out_path(f), z$g, width = z$w, height = z$h, dpi = 300, bg = "white")
+  file.copy(out_path(f), file.path(sup, f), overwrite = TRUE)
   sha <- sub(" .*", "", system2("shasum", c("-a", "256", shQuote(file.path(sup, f))), stdout = TRUE))
   lk <- rbind(filter(lk, file != f), data.frame(provisional_no = meta$no[q], file = f, figure = meta$figure[q],
               drawn_by = "analysis/36_supplement_group_headsize.R", sha256 = sha, locked = "2026-12-03"))

@@ -17,10 +17,10 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(ggplot2); library(lme4) })
 
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 
 lat_grid <- grid %>% filter(primary, side == "Left") %>%
   mutate(right_roi = sub("Left", "Right", roi))
@@ -40,7 +40,7 @@ lat <- lat_grid %>% split(.$spec_id) %>% map_dfr(function(s) {
 })
 
 # Check: diff_beta == beta_Left - beta_Right from the core multiverse
-core <- read.csv(file.path(out_dir, "core_multiverse_results.csv")) %>%
+core <- read.csv(out_path("core_multiverse_results.csv")) %>%
   filter(sample == "common", primary)
 key  <- c("region", "head", "cat12", "race", "parent_educ", "puberty",
           "clinical", "transform")
@@ -53,7 +53,7 @@ stopifnot(nrow(chk) == nrow(lat),
 message("Difference-score betas equal beta_L - beta_R for all ", nrow(chk), " specs.")
 
 lat <- chk %>% rename(beta_left = Left, beta_right = Right)
-write.csv(lat, file.path(out_dir, "laterality_tests.csv"), row.names = FALSE)
+write.csv(lat, out_path("laterality_tests.csv"), row.names = FALSE)
 
 lat_summ <- lat %>% group_by(region) %>% summarise(
   n_specs          = n(),
@@ -63,7 +63,7 @@ lat_summ <- lat %>% group_by(region) %>% summarise(
   diff_range       = paste(round(min(diff_beta), 3), round(max(diff_beta), 3), sep = " to "),
   min_p            = min(p),
   pct_p_lt_05      = 100 * mean(p < .05), .groups = "drop")
-write.csv(lat_summ, file.path(out_dir, "laterality_summary.csv"), row.names = FALSE)
+write.csv(lat_summ, out_path("laterality_summary.csv"), row.names = FALSE)
 cat("\n== Hemisphere difference (beta_L - beta_R) across specifications\n")
 print(as.data.frame(lat_summ), digits = 3)
 
@@ -99,4 +99,4 @@ p <- ggplot(pd, aes(rank, diff_beta, colour = p < .05)) +
        title = "Formal test of hemisphere differences in the stress association") +
   theme_bw(base_size = 11) + theme(legend.position = "top")
 # LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
-if (FALSE) ggsave(file.path(out_dir, "laterality_differences.png"), p, width = 9, height = 5, dpi = 300)
+if (FALSE) ggsave(out_path("laterality_differences.png"), p, width = 9, height = 5, dpi = 300)

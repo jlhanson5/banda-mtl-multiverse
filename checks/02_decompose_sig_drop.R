@@ -7,7 +7,7 @@ for (r in c("amygdala","hippocampus")) {
       "\n submitted, no age+sex (192):", round(100*mean(old$significant[!old$include_age_sex]),1),
       "\n submitted, age+sex only (192):", round(100*mean(old$significant[old$include_age_sex]),1), "\n")
 }
-new <- read.csv("output/core_multiverse_results.csv")
+new <- read.csv("output/results/core_multiverse_results.csv")
 print(new %>% filter(head %in% c("none","eTIV_cov","BrainSegVol_cov","TotalGrayVol_cov")) %>% group_by(region, sample) %>% summarise(pct_sig=round(100*mean(significant),1), med_b=round(median(beta),3), .groups="drop"))
 dropped <- data_all %>% filter(!is.na(stressth), !src_subject_id %in% data_common$src_subject_id)
 cat("\nDropped from common sample (had stress):", nrow(dropped), "\n missing race:", sum(is.na(dropped$race_binary)), " missing parent ed:", sum(is.na(dropped$parent_educ_3level)), " missing puberty:", sum(is.na(dropped$puberty_mean)), "\n")

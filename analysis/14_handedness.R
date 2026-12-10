@@ -19,8 +19,8 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
-out_dir <- "output"
+source("analysis/helpers/fns.R")
+source("analysis/helpers/paths.R")
 
 ch <- read.delim("data/nda_raw/chaphand01.txt", stringsAsFactors = FALSE)[-1, ] %>%
   filter(visit == "T1") %>% distinct(src_subject_id, .keep_all = TRUE)
@@ -55,14 +55,14 @@ with_hand(FALSE); a0 <- fit_all(d, "without handedness")
 with_hand(TRUE);  a1 <- fit_all(d, "with handedness (LI)")
 with_hand(FALSE); a2 <- fit_all(d %>% filter(!left_writer), "right/mixed writers only")
 res <- bind_rows(a0, a1, a2)
-write.csv(res %>% select(-formula), file.path(out_dir, "handedness_results.csv"), row.names = FALSE)
+write.csv(res %>% select(-formula), out_path("handedness_results.csv"), row.names = FALSE)
 
 summ <- res %>% mutate(side = factor(side, c("Left", "Right", "Total")),
                        analysis = factor(analysis, unique(analysis))) %>%
   group_by(region, side, analysis) %>%
   summarise(n = max(n), n_specs = n(), median_pr = median(partial_r),
             pct_sig = 100 * mean(p < .05), .groups = "drop")
-write.csv(summ, file.path(out_dir, "handedness_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("handedness_summary.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)
 
 # --- B: hemisphere differences ---------------------------------------------------
@@ -82,6 +82,6 @@ lat <- bind_rows(l0, l1) %>% group_by(region, analysis) %>%
   summarise(n_specs = n(), median_diff = median(diff_beta), min_p = min(p),
             pct_p_lt_05 = 100 * mean(p < .05),
             pct_p_lt_05_with_group = 100 * mean(p[clinical] < .05), .groups = "drop")
-write.csv(lat, file.path(out_dir, "handedness_laterality.csv"), row.names = FALSE)
-write.csv(desc, file.path(out_dir, "handedness_descriptives.csv"), row.names = FALSE)
+write.csv(lat, out_path("handedness_laterality.csv"), row.names = FALSE)
+write.csv(desc, out_path("handedness_descriptives.csv"), row.names = FALSE)
 print(as.data.frame(lat), digits = 3)

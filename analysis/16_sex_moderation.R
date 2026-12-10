@@ -15,8 +15,8 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
-out_dir <- "output"
+source("analysis/helpers/fns.R")
+source("analysis/helpers/paths.R")
 d <- data_common
 cat("Girls:", sum(d$sex == "F"), " Boys:", sum(d$sex == "M"), "\n")
 
@@ -48,7 +48,7 @@ spec_covs <- base_spec_covs
 strat_w <- strat %>% pivot_wider(names_from = group, values_from = c(n, partial_r, p))
 
 res <- inter %>% left_join(strat_w, by = "spec_id")
-write.csv(res, file.path(out_dir, "sex_moderation_results.csv"), row.names = FALSE)
+write.csv(res, out_path("sex_moderation_results.csv"), row.names = FALSE)
 
 sumf <- function(x) summarise(x, n_specs = n(),
   median_beta_girls = median(beta_girls), median_beta_boys = median(beta_boys),
@@ -61,5 +61,5 @@ summ <- bind_rows(res %>% group_by(region) %>% sumf() %>% mutate(side = "All"),
                   res %>% group_by(region, side) %>% sumf()) %>%
   mutate(side = factor(side, c("All", "Left", "Right", "Total"))) %>%
   arrange(region, side) %>% select(region, side, everything())
-write.csv(summ, file.path(out_dir, "sex_moderation_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("sex_moderation_summary.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)

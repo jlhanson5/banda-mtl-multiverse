@@ -15,11 +15,11 @@
 # =============================================================================
 
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2); library(patchwork) })
-o <- "output"
+source("analysis/helpers/paths.R")
 col <- c(Amygdala = "#257de0", Hippocampus = "#f47230")
 
-core <- read.csv(file.path(o, "core_multiverse_results.csv")) %>% filter(sample == "common", primary)
-vd   <- read.csv(file.path(o, "variance_decomposition.csv"))
+core <- read.csv(out_path("core_multiverse_results.csv")) %>% filter(sample == "common", primary)
+vd   <- read.csv(out_path("variance_decomposition.csv"))
 stopifnot(nrow(core) == 1152)
 sds  <- core %>% group_by(region) %>% summarise(sd = sd(partial_r), lo = min(partial_r), hi = max(partial_r))
 
@@ -86,6 +86,6 @@ pB <- ggplot(lv, aes(y = level, colour = region)) +
         plot.subtitle = element_text(size = 8.5), panel.spacing.y = unit(.5, "lines"))
 
 fig <- pA / pB + plot_layout(heights = c(1, 2.6))
-ggsave(file.path(o, "fork_variance_figure.png"), fig, width = 8.5, height = 10.5, dpi = 300, bg = "white")
-write.csv(lv, file.path(o, "fork_variance_levels.csv"), row.names = FALSE)
-message("Wrote ", file.path(o, "fork_variance_figure.png"))
+ggsave(out_path("fork_variance_figure.png"), fig, width = 8.5, height = 10.5, dpi = 300, bg = "white")
+write.csv(lv, out_path("fork_variance_levels.csv"), row.names = FALSE)
+message("Wrote ", out_path("fork_variance_figure.png"))

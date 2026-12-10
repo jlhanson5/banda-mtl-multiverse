@@ -1,7 +1,7 @@
 # 38_tables.R — owner of main-text Table 2 and the 18 revised supplementary tables. Run from the project root.
 # Jamie, 2026-12-04, walk-through of every table ("let's walk through each one"), then "Yes, rebuild them".
 # Decisions: the authors' table decision log (not in this repository). Builds everything from output/*.csv; changes no analysis.
-# Writes output/main_tables/table2.md (+ .docx), supplement/supplement_tables_revised.md (+ .docx) and
+# Writes output/tables/table2.md (+ .docx), supplement/supplement_tables_revised.md (+ .docx) and
 # supplement/supplement_tables_map.csv (old provisional letter -> new number). Table 1 is drawn by 13_table1.R.
 # Supplementary numbers S1-S18 are provisional, in the order agreed on 2026-12-04; final numbers follow first citation.
 # 2026-12-04, Jamie: "Apply all" (full table review) -> Table 2 F and sample sizes; S1 drops % negative; S2 split columns;
@@ -9,8 +9,8 @@
 # Landscape pages: run tools/build_table_docs.py after this script (it sets landscape on every table .docx).
 # Table 2 F values are recomputed here from 00_data.R with the model 61 uses (61 owns locked figures, so it is not rerun).
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(knitr) })
-o <- "output"; sup <- "supplement"; man <- "output/main_tables"
-rd <- function(f) read.csv(file.path(o, f), check.names = FALSE)
+source("analysis/helpers/paths.R"); sup <- SUP_TABLES; man <- "output/tables"
+rd <- function(f) read.csv(out_path(f), check.names = FALSE)
 fr <- function(x, d = 3) { x <- ifelse(!is.na(x) & round(x, d) == 0, 0, x)   # no "-.00"
   ifelse(is.na(x), "", sub("^(-?)0\\.", "\\1.", sprintf(paste0("%.", d, "f"), x)) |> sub(pattern = "^-", replacement = "−")) }
 fp <- function(p) ifelse(is.na(p), "", ifelse(p < .001, "< .001", sub("^0", "", sprintf("%.3f", p))))

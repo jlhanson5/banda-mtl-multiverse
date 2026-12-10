@@ -4,7 +4,7 @@
 # Race-including specs are excluded: race is now coded with an "Unknown"
 # category (2026-12-02), so those models legitimately differ from the original.
 suppressPackageStartupMessages({library(dplyr)})
-new <- read.csv("output/core_multiverse_results.csv") %>% filter(sample=="available", !clinical, transform=="raw", !race, head %in% c("none","eTIV_cov","BrainSegVol_cov","TotalGrayVol_cov")) %>%
+new <- read.csv("output/results/core_multiverse_results.csv") %>% filter(sample=="available", !clinical, transform=="raw", !race, head %in% c("none","eTIV_cov","BrainSegVol_cov","TotalGrayVol_cov")) %>%
   mutate(icv_var = recode(head, none="none", eTIV_cov="EstimatedTotalIntraCranialVol", BrainSegVol_cov="BrainSegVol", TotalGrayVol_cov="TotalGrayVol"))
 chk <- function(file, roicol) {
   old <- read.csv(file) %>% filter(include_age_sex, !include_race) %>% rename(roi = !!roicol)

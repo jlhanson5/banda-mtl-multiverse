@@ -12,10 +12,10 @@
 # =============================================================================
 
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2) })
-o <- "output"
+source("analysis/helpers/paths.R")
 col <- c(Amygdala = "#257de0", Hippocampus = "#f47230")
-core <- read.csv(file.path(o, "core_multiverse_results.csv")) %>% filter(sample == "common", primary)
-vd   <- read.csv(file.path(o, "variance_decomposition.csv"))
+core <- read.csv(out_path("core_multiverse_results.csv")) %>% filter(sample == "common", primary)
+vd   <- read.csv(out_path("variance_decomposition.csv"))
 sds  <- core %>% group_by(region) %>% summarise(sd = sd(partial_r))
 
 fork_lab <- c("ROI (left/right/total)" = "ROI", "Head-size method" = "Head-size correction",
@@ -52,7 +52,7 @@ p1 <- ggplot(v1, aes(pct_variance, fork_r, fill = region,
        x = "% of between-specification variance in partial r", y = NULL) +
   base_theme + theme(panel.grid.major.y = element_blank(), strip.text = element_text(face = "bold", size = 10.5),
                      panel.spacing.x = unit(2, "lines"))
-ggsave(file.path(o, "fork_variance_v1_small_multiples.png"), p1, width = 9, height = 3.8, dpi = 300, bg = "white")
+ggsave(out_path("fork_variance_v1_small_multiples.png"), p1, width = 9, height = 3.8, dpi = 300, bg = "white")
 
 # --- v2: dumbbell -----------------------------------------------------------------------
 v2 <- vd %>% mutate(fork = factor(fork, rev(ord)))
@@ -71,7 +71,7 @@ p2 <- ggplot(v2, aes(pct_variance, fork)) +
        x = "% of between-specification variance in partial r", y = NULL) +
   base_theme + theme(panel.grid.major.y = element_line(colour = "grey94"), legend.position = "top",
                      legend.justification = "left")
-ggsave(file.path(o, "fork_variance_v2_dumbbell.png"), p2, width = 7.5, height = 4.2, dpi = 300, bg = "white")
+ggsave(out_path("fork_variance_v2_dumbbell.png"), p2, width = 7.5, height = 4.2, dpi = 300, bg = "white")
 
 # --- v3: 100% stacked ------------------------------------------------------------------
 grp <- c("ROI", "Head-size correction", "Diagnostic group", "Interactions among forks")
@@ -103,7 +103,7 @@ p3 <- ggplot(v3) +
                      axis.text.y = element_text(face = "bold", size = 10.5),
                      plot.margin = margin(5, 15, 5, 5)) +
   guides(fill = guide_legend(nrow = 2))
-ggsave(file.path(o, "fork_variance_v3_stacked.png"), p3, width = 8.5, height = 3.4, dpi = 300, bg = "white")
+ggsave(out_path("fork_variance_v3_stacked.png"), p3, width = 8.5, height = 3.4, dpi = 300, bg = "white")
 
 # --- v4: in units of r ------------------------------------------------------------------
 lv <- core %>% transmute(region, partial_r, ROI = side, `Head-size correction` = head,
@@ -131,6 +131,6 @@ p4 <- ggplot(lv, aes(y = fork, colour = region)) +
        x = "Median partial r across specifications using each option", y = NULL) +
   base_theme + theme(panel.grid.major.y = element_line(colour = "grey94"), legend.position = "top",
                      legend.justification = "left")
-ggsave(file.path(o, "fork_variance_v4_r_units.png"), p4, width = 7.5, height = 4.2, dpi = 300, bg = "white")
-write.csv(lv, file.path(o, "fork_variance_r_shift.csv"), row.names = FALSE)
+ggsave(out_path("fork_variance_v4_r_units.png"), p4, width = 7.5, height = 4.2, dpi = 300, bg = "white")
+write.csv(lv, out_path("fork_variance_r_shift.csv"), row.names = FALSE)
 message("Wrote fork_variance_v1-v4")

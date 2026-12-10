@@ -1,7 +1,7 @@
 # build_table_docs.py — assembles the table review documents from the owner outputs. Run from the repository root.
 # Jamie, 2026-12-04: "let's output and then review all the tables", then "Apply all" (landscape Word output).
-# Inputs: output/table1.md (13_table1.R), output/main_tables/table2.md and supplement/supplement_tables_revised.md (38_tables.R).
-# Writes output/main_tables/tables_main.{md,docx} and all_tables_review.{md,docx}: landscape pages, 9-pt table text, column widths fitted to content. Also sets landscape on 38_tables.R's supplement_tables_revised.docx and table2.docx.
+# Inputs: output/tables/table1.md (13_table1.R), output/tables/table2.md and supplement/tables/supplement_tables_revised.md (38_tables.R).
+# Writes output/tables/tables_main.{md,docx} and all_tables_review.{md,docx}: landscape pages, 9-pt table text, column widths fitted to content. Also sets landscape on 38_tables.R's supplement_tables_revised.docx and table2.docx.
 import subprocess, datetime, zipfile, shutil, re
 
 # pandoc 3.14 writes an empty <w:sectPr/>, ignoring a reference doc's page setup, so landscape is set after conversion.
@@ -69,7 +69,7 @@ def main_table(path):
 
 
 def supplement_tables():
-    lines = open("supplement/supplement_tables_revised.md", encoding="utf-8").read().split("\n")
+    lines = open("supplement/tables/supplement_tables_revised.md", encoding="utf-8").read().split("\n")
     start = next(i for i, l in enumerate(lines) if l.startswith("## Table S"))
     return [("#" + l) if l.startswith("## Table S") else l for l in lines[start:]]
 
@@ -81,14 +81,14 @@ def pandoc(md, docx):
 
 if __name__ == "__main__":     # importable for fit_table (tools/build_supplement.py)
     today = datetime.date.today().isoformat()
-    main = main_table("output/table1.md") + ["", ""] + main_table("output/main_tables/table2.md")
-    open("output/main_tables/tables_main.md", "w", encoding="utf-8").write("\n".join(["# Main-text tables", ""] + main) + "\n")
-    pandoc("output/main_tables/tables_main.md", "output/main_tables/tables_main.docx")
+    main = main_table("output/tables/table1.md") + ["", ""] + main_table("output/tables/table2.md")
+    open("output/tables/tables_main.md", "w", encoding="utf-8").write("\n".join(["# Main-text tables", ""] + main) + "\n")
+    pandoc("output/tables/tables_main.md", "output/tables/tables_main.docx")
 
     review = [f"# IMAG-26-0806 — all tables (review copy, {today})", "", "## Main text", ""] + main + \
              ["", "", "## Supplement", ""] + supplement_tables()
-    open("output/main_tables/all_tables_review.md", "w", encoding="utf-8").write("\n".join(review) + "\n")
-    pandoc("output/main_tables/all_tables_review.md", "output/main_tables/all_tables_review.docx")
-    for f in ["supplement/supplement_tables_revised.docx", "output/main_tables/table2.docx"]:   # written by 38_tables.R
+    open("output/tables/all_tables_review.md", "w", encoding="utf-8").write("\n".join(review) + "\n")
+    pandoc("output/tables/all_tables_review.md", "output/tables/all_tables_review.docx")
+    for f in ["supplement/tables/supplement_tables_revised.docx", "output/tables/table2.docx"]:   # written by 38_tables.R
         landscape(f)
-    print("Wrote output/main_tables/tables_main.{md,docx} and all_tables_review.{md,docx}")
+    print("Wrote output/tables/tables_main.{md,docx} and all_tables_review.{md,docx}")

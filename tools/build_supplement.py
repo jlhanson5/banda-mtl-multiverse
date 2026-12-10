@@ -1,11 +1,11 @@
 # build_supplement.py — builds the revised Supplementary Material docx. Run from the repository root, after 38_tables.R.
 # Jamie's rulings, 2026-12-09: format "Clean new docx (Recommended)"; numbering "Keep topic order (Recommended)";
 # contents "Contents list (Recommended)" + "Note on full results (Recommended)".
-# Inputs: supplement/supplement_tables_revised.md (Tables S1-S18, 38_tables.R); figure captions from the
-# "## Supplementary figures" section of supplement/figure_captions.md; locked PNGs checked against supplement/LOCKED_figures.csv.
+# Inputs: supplement/tables/supplement_tables_revised.md (Tables S1-S18, 38_tables.R); figure captions from the
+# "## Supplementary figures" section of supplement/build/figure_captions.md; locked PNGs checked against supplement/build/LOCKED_figures.csv.
 # Output: supplement/Supplementary_Material.docx (portrait front matter and figures, landscape tables).
-# 2026-12-10 (Jamie: "New section, append S19 (Recommended)"): Supplementary Results text from supplement/supplementary_results.md
-# (the long Results paragraphs cut from the main text) and old main-text Table 2 (output/main_tables/table2.md) appended as Table S19.
+# 2026-12-10 (Jamie: "New section, append S19 (Recommended)"): Supplementary Results text from supplement/build/supplementary_results.md
+# (the long Results paragraphs cut from the main text) and old main-text Table 2 (output/tables/table2.md) appended as Table S19.
 # Final numbers: tools/renumber_supp.py renumbers every table and figure in order of first citation.
 import csv, hashlib, re, subprocess, sys, zipfile, shutil, struct
 sys.path.insert(0, "tools")
@@ -14,19 +14,19 @@ from renumber_supp import renum
 import ms_style   # 2026-12-10: "Make the supplement's formatting the same, as the main manuscript"   # 2026-12-10: "Renumber by first citation (Recommended)"
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "supplement/Supplementary_Material.docx"
-MD = "supplement/supplement_final.md"
+MD = "supplement/build/supplement_final.md"
 TITLE = "Lifetime Stress and Amygdala and Hippocampal Volume: A Multiverse Analysis in Adolescents"
 AUTHORS = "Parnika Sivakumar & Jamie Hanson"
 
 # ---------------------------------------------------------------- tables
-tl = open("supplement/supplement_tables_revised.md", encoding="utf-8").read().split("\n")
+tl = open("supplement/tables/supplement_tables_revised.md", encoding="utf-8").read().split("\n")
 tl = tl[next(i for i, l in enumerate(tl) if l.startswith("## Table S")):]
-t2 = open("output/main_tables/table2.md", encoding="utf-8").read().strip().split("\n")
+t2 = open("output/tables/table2.md", encoding="utf-8").read().strip().split("\n")
 assert t2[0] == "Table 2. Stress-volume associations and clinical status", t2[0]
 tl += ["", "## Table S19. Stress-volume associations and clinical status (Table 2 in the submitted manuscript)"] + t2[1:]
 tables = [re.match(r"## (Table S\d+)\. (.*)", l).groups() for l in tl if l.startswith("## Table S")]
 assert [t[0] for t in tables] == [f"Table S{i}" for i in range(1, 20)], tables
-results = [renum(l) for l in open("supplement/supplementary_results.md", encoding="utf-8").read().strip().split("\n")]
+results = [renum(l) for l in open("supplement/build/supplementary_results.md", encoding="utf-8").read().strip().split("\n")]
 # renumber: split into one block per table, rewrite every citation, sort by the new number
 blocks, cur = [], None
 for l in tl:
@@ -39,7 +39,7 @@ tables = [re.match(r"## (Table S\d+)\. (.*)", l).groups() for l in tl if l.start
 assert [t[0] for t in tables] == [f"Table S{i}" for i in range(1, 20)], tables
 
 # ---------------------------------------------------------------- figures
-sm = open("supplement/figure_captions.md", encoding="utf-8").read()
+sm = open("supplement/build/figure_captions.md", encoding="utf-8").read()
 fig_md = sm[sm.index("## Supplementary figures") + len("## Supplementary figures"):]
 FIXES = [("in Table S-G", "in Supplementary Table S6"),                       # provisional letter -> final number
          ("(Moved from main-text Figure 1.)", "(Figure 1 in the submitted manuscript.)"),
@@ -51,18 +51,18 @@ assert not re.search(r"S-[A-Z]", fig_md), "provisional table letter left in a ca
 figs = re.findall(r"\*\*(Figure S(\d+))\. ([^*]+?)\*\*(.*?)\n\n!\[[^\]]*\]\(([^)]+)\)", fig_md, flags=re.S)
 assert [int(f[1]) for f in figs] == list(range(1, 16)), [f[1] for f in figs]
 
-lock = {r["provisional_no"]: r for r in csv.DictReader(open("supplement/LOCKED_figures.csv"))}
+lock = {r["provisional_no"]: r for r in csv.DictReader(open("supplement/build/LOCKED_figures.csv"))}
 fig_blocks, new_figs = [], []
 for label, n, title, caption, png in figs:
     row = lock[f"S{n}"]
     assert row["file"] == png, (n, png, row["file"])
-    assert hashlib.sha256(open(f"supplement/{png}", "rb").read()).hexdigest() == row["sha256"], f"checksum S{n}"
-    w, h = struct.unpack(">II", open(f"supplement/{png}", "rb").read()[16:24])
+    assert hashlib.sha256(open(f"supplement/build/{png}", "rb").read()).hexdigest() == row["sha256"], f"checksum S{n}"
+    w, h = struct.unpack(">II", open(f"supplement/build/{png}", "rb").read()[16:24])
     width = min(6.5, 5.8 * w / h)                                   # image at most 5.8 in tall, so caption + image fit one page
     new = renum(label); title, caption = renum(title), renum(caption)
     new_figs.append((new, int(new[8:]), title))
     fig_blocks.append((int(new[8:]), [f"## {new}. {title.rstrip('.')}", "", caption.strip(), "",
-                   f"![](supplement/{png}){{width={width:.2f}in}}", ""]))
+                   f"![](supplement/build/{png}){{width={width:.2f}in}}", ""]))
 fig_blocks = [l for _, b in sorted(fig_blocks) for l in b]
 figs = sorted(new_figs, key=lambda f: f[1])
 assert [f[1] for f in figs] == list(range(1, 16))

@@ -8,18 +8,21 @@ The analysis fits every defensible combination of analytic choices (stress measu
 
 | Folder | Contents |
 |---|---|
-| `analysis/` | The analysis scripts, `01` to `38`, numbered in run order. `00_data.R` builds the analytic sample; `fns.R` and `strain_expanded_figs.R` hold shared functions that other scripts source. |
-| `analysis/variants/` | Figure-design explorations (prefixed `v`), kept for the record. The final figures do not depend on them. |
-| `analysis/retired/` | `supplement_tables.R`, replaced by `38_tables.R`. It stops on purpose. |
-| `checks/` | Side checks (head-size methods, hemisphere splits, agreement with the submitted results). |
+| `analysis/` | The analysis scripts, `00` to `38`, numbered in run order. `00_data.R` builds the analytic sample. |
+| `analysis/helpers/` | Code that the numbered scripts source and that never runs on its own: `fns.R` (specification grid and model helpers), `strain_expanded_figs.R` (figure functions for the expanded STRAIN analysis) and `paths.R` (where each kind of output is written). |
+| `checks/` | Side checks behind statements in the paper and response letter, numbered: `01` reproduces the submitted t statistics, `02` explains the change in the share of significant specifications since submission, `03` compares the residual and covariate head-size methods, `04` gives the regions' share of the brain-tissue measures. |
 | `tools/` | Python builders for the table and supplement Word files. |
-| `output/` | Model-level results (CSV), logs and figure PNGs written by `analysis/`. |
-| `output/main_tables/` | Main-text tables (Markdown and Word). |
+| `output/results/` | Model-level results (CSV) written by `analysis/`. |
+| `output/figures/` | Figure PNGs as drawn, before copying to `figures/`. |
+| `output/tables/` | Tables 1 and 2 (CSV, Markdown and Word). |
+| `output/logs/` | Run logs and R session information. |
 | `figures/` | Final main and supplementary figures. `figures/INDEX.csv` maps each figure to the script that draws it, with a SHA-256 checksum. |
-| `supplement/` | The Supplementary Material (`Supplementary_Material.docx`), its figures, and the full multiverse results (`TableS_full_multiverse_*.csv`). `supplement_tables_map.csv` maps the final table numbers to their working names. Tables and figures are numbered in order of first citation; `tools/renumber_supp.py` holds the mapping from the build order. |
-| `submitted/` | Model-level results from the originally submitted analysis, used by `checks/verify_core_vs_original.R`. |
+| `supplement/` | The Supplementary Material (`Supplementary_Material.docx`). Tables and figures are numbered in order of first citation; `tools/renumber_supp.py` holds the mapping from the build order. |
+| `supplement/tables/` | The full multiverse results (`TableS_full_multiverse_*.csv`), the supplementary tables in Markdown and Word, and `supplement_tables_map.csv`, which maps the final table numbers to their working names. |
+| `supplement/build/` | Sources for the supplement: the Supplementary Results text, figure captions, the figure PNGs and `LOCKED_figures.csv` (their checksums). |
+| `submitted/` | Model-level results from the originally submitted analysis (384 specifications per region, stress as the outcome, sample size varying by model). They are kept for comparison and read by `checks/01_verify_core_vs_original.R` and `checks/02_decompose_sig_drop.R`. |
 
-No participant-level data are included. Two columns that named the single most influential participant and their stress score were removed from `output/influence_cooks.csv` and `output/tail_leave_one_out.csv`, and from the scripts that write them (`04_influence.R`, `05_tail_alternatives.R`), to comply with NDA data use terms.
+No participant-level data are included. Two columns that named the single most influential participant and their stress score were removed from `output/results/influence_cooks.csv` and `output/results/tail_leave_one_out.csv`, and from the scripts that write them (`04_influence.R`, `05_tail_alternatives.R`), to comply with NDA data use terms.
 
 ## Data
 
@@ -45,7 +48,7 @@ Run every script from the repository root, in numeric order:
 source("analysis/01_core_multiverse.R")
 ```
 
-Each script sources `analysis/00_data.R` and `analysis/fns.R` itself. The permutation scripts take several hours on one core.
+Each script sources `analysis/00_data.R` and the helpers it needs itself. The permutation scripts take several hours on one core.
 
 To build the Word files after the R scripts:
 

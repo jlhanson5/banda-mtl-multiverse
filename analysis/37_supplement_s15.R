@@ -1,11 +1,11 @@
 # 37_supplement_s15.R — owner of supplement S15 (figure_187_vs_197_curves.png): complete case (N = 187) vs covariates
 # imputed (N = 197). Jamie, 2026-12-04: "I think S15_figure_187_vs_197_curves needs to be revised. Why do the permutations
-# gray extend up so far? Can you remake this kind of matching [the] other figures?" -> picked "AA_s15_04" (variants/62):
+# gray extend up so far? Can you remake this kind of matching [the] other figures?" -> picked "AA_s15_04" (design variants 62):
 # observed curves on top, permutation p for each ROI's median r in a separate panel below; no null band over the curves.
-# Replaces the writer in variants/48 (retired). Writes output/, copies to supplement/ and figures/, refreshes both
+# Replaces the writer in design variants 48 (retired). Writes output/, copies to supplement/ and figures/, refreshes both
 # lock records (supplement/LOCKED_figures.csv, figures/INDEX.csv). Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2); library(patchwork) })
-o <- "output"; sup <- "supplement"; figs_dir <- "figures"; rd <- function(f) read.csv(file.path(o, f))
+source("analysis/helpers/paths.R"); sup <- SUP_BUILD; figs_dir <- "figures"; rd <- function(f) read.csv(out_path(f))
 fn <- "figure_187_vs_197_curves.png"
 acc_col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230"); sides <- c("Left", "Right", "Total")
 tint <- function(c, k) unname(vapply(c, function(x) colorRampPalette(c("white", x))(10)[k], ""))
@@ -41,8 +41,8 @@ g <- (top / bot) + plot_layout(heights = c(2.2, 1)) +
   plot_annotation(title = "Complete case (N = 187) vs covariates imputed (N = 197)",
     subtitle = "Top: line = N = 187, points = N = 197 (every 6th rank). Bottom: permutation p for each ROI's median r; dotted = .05.",
     caption = "N = 197: race, parental education and puberty imputed (m = 20), pooled by Rubin's rules.\nPermutation: stress shuffled 2,000 times (for N = 197, in every imputation); one-sided p for the median r.", theme = th)
-ggsave(file.path(o, fn), g, width = 10, height = 9, dpi = 300, bg = "white")
-file.copy(file.path(o, fn), file.path(sup, fn), overwrite = TRUE)
+ggsave(out_path(fn), g, width = 10, height = 9, dpi = 300, bg = "white")
+file.copy(out_path(fn), file.path(sup, fn), overwrite = TRUE)
 sha <- sub(" .*", "", system2("shasum", c("-a", "256", shQuote(file.path(sup, fn))), stdout = TRUE))
 lk <- read.csv(file.path(sup, "LOCKED_figures.csv")); i <- which(lk$file == fn); stopifnot(length(i) == 1)
 lk$sha256[i] <- sha; lk$drawn_by[i] <- "analysis/37_supplement_s15.R"; lk$figure[i] <- "N = 187 vs 197 curves (line vs points) with permutation p panel"; lk$locked[i] <- "2026-12-04"

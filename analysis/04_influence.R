@@ -17,13 +17,13 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(robustbase); library(splines); library(ggplot2) })
 
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 pr <- function(t, df) t / sqrt(t^2 + df)
 
-ols <- read.csv(file.path(out_dir, "core_multiverse_results.csv")) %>%
+ols <- read.csv(out_path("core_multiverse_results.csv")) %>%
   filter(sample == "common")
 
 # --- A. Robust regression across the multiverse ------------------------------
@@ -38,7 +38,7 @@ rob <- grid %>% split(.$spec_id) %>% map_dfr(function(s) {
          rob_pr = pr(ct[[3]], fit$df.residual), converged = fit$converged)
 }) %>% left_join(ols %>% select(spec_id, region, side, transform, clinical, head,
                                 beta, partial_r, p), by = "spec_id")
-write.csv(rob, file.path(out_dir, "influence_robust_regression.csv"), row.names = FALSE)
+write.csv(rob, out_path("influence_robust_regression.csv"), row.names = FALSE)
 
 cat("== A. Robust (MM) vs OLS, common sample\n")
 cat("non-converged robust fits:", sum(!rob$converged, na.rm = TRUE) + sum(is.na(rob$converged)), "\n")
@@ -70,7 +70,7 @@ cook <- ref %>% split(.$spec_id) %>% map_dfr(function(s) {
          max_dfbeta_stress = max(abs(dfbeta(fit)[, "x_z"])))
          # Public copy: the ID and stress score of the most influential participant are not written (NDA data use terms).
 })
-write.csv(cook, file.path(out_dir, "influence_cooks.csv"), row.names = FALSE)
+write.csv(cook, out_path("influence_cooks.csv"), row.names = FALSE)
 cat("\n== B. Cook's D (> 4/n) on reference specs (eTIV cov + all covariates, raw)\n")
 print(as.data.frame(cook), digits = 3)
 
@@ -85,7 +85,7 @@ trim_summ <- bind_rows(ols %>% mutate(trim = "none"), trim_runs) %>%
   summarise(n_kept = max(n), median_pr = median(partial_r),
             pct_sig = 100 * mean(p < .05), pct_neg = 100 * mean(beta < 0),
             .groups = "drop")
-write.csv(trim_summ, file.path(out_dir, "influence_trimming.csv"), row.names = FALSE)
+write.csv(trim_summ, out_path("influence_trimming.csv"), row.names = FALSE)
 cat("\n== C. Trimming top stress (cutoffs:",
     paste(round(quantile(data_common$stressth, c(.95, .90)), 1), collapse = ", "), ")\n")
 print(as.data.frame(trim_summ), digits = 3)
@@ -105,7 +105,7 @@ shape <- ref %>% split(.$spec_id) %>% map_dfr(function(s) {
 })
 cat("\n== D. Non-linearity test (natural spline 3 df vs linear), reference specs\n")
 print(as.data.frame(shape %>% select(-pts)), digits = 3)
-write.csv(shape %>% select(-pts), file.path(out_dir, "influence_shape.csv"), row.names = FALSE)
+write.csv(shape %>% select(-pts), out_path("influence_shape.csv"), row.names = FALSE)
 
 pts <- shape %>% select(region, side, pts) %>% unnest(pts)
 qbins <- pts %>% group_by(region, side) %>%
@@ -127,6 +127,6 @@ p <- ggplot(pts, aes(stress, adj_vol)) +
        subtitle = "Reference specification: eTIV covariate + age, sex, CAT12, race, parental education, puberty") +
   theme_bw(base_size = 10)
 # LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
-if (FALSE) ggsave(file.path(out_dir, "influence_shape.png"), p, width = 10, height = 6.5, dpi = 300)
+if (FALSE) ggsave(out_path("influence_shape.png"), p, width = 10, height = 6.5, dpi = 300)
 
-writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo_influence.txt"))
+writeLines(capture.output(sessionInfo()), out_path("sessionInfo_influence.txt"))

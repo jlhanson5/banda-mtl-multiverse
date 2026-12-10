@@ -18,9 +18,9 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(mice); library(parallel) })
-out_dir <- "output"; M <- 20; B <- 2000; n_cores <- max(1, detectCores() - 1)
+source("analysis/helpers/paths.R"); M <- 20; B <- 2000; n_cores <- max(1, detectCores() - 1)
 
 # --- Imputation (identical to 10) -------------------------------------------------------
 keep <- complete.cases(data_all[, c("stressth", "eTIV", roi_vars, fixed_covs)])
@@ -83,7 +83,7 @@ pool_all <- function(Xs) {                 # pooled t, df, p, partial r for ever
 obs <- pool_all(X2)
 
 # Check against 10's pooled results (lm + Rubin's rules per specification)
-ref <- read.csv(file.path(out_dir, "imputed_covariates_results.csv")) %>% filter(analysis == "imputed")
+ref <- read.csv(out_path("imputed_covariates_results.csv")) %>% filter(analysis == "imputed")
 chk <- tibble(spec_id = specs$spec_id, t = obs$t, pr = obs$pr, p = obs$p) %>% inner_join(ref, by = "spec_id")
 stopifnot(nrow(chk) == nrow(specs), max(abs(chk$t.x - chk$t.y)) < 1e-6,
           max(abs(chk$pr - chk$partial_r)) < 1e-6, max(abs(chk$p.x - chk$p.y)) < 1e-6)
@@ -91,7 +91,7 @@ message("Pooled FWL results reproduce 09_imputed_covariates.R for all ", nrow(ch
 
 res <- specs %>% select(-key) %>% mutate(beta = obs$beta, t = obs$t, df = obs$df, p = obs$p, fmi = obs$fmi,
   partial_r = obs$pr, df_resid = obs$df_resid, n = n, sample = "imputed")
-write.csv(res, file.path(out_dir, "primary_imputed_results.csv"), row.names = FALSE)
+write.csv(res, out_path("primary_imputed_results.csv"), row.names = FALSE)
 
 # --- Permutations ------------------------------------------------------------------------------
 st <- function(pl, by) {
@@ -119,10 +119,10 @@ ptest <- function(o, nl, by) o %>% left_join(nl, by = by, suffix = c("", ".null"
 roi_p <- ptest(obs_roi, roi, c("region", "side")); reg_p <- ptest(obs_reg, reg, "region")
 env <- bind_rows(map(perm, "curve")) %>% group_by(region, side, rank) %>%
   summarise(lo = quantile(pr, .025), mid = median(pr), hi = quantile(pr, .975), .groups = "drop")
-write.csv(roi_p, file.path(out_dir, "permutation_imputed_by_roi_summary.csv"), row.names = FALSE)
-write.csv(roi, file.path(out_dir, "permutation_imputed_by_roi_null.csv"), row.names = FALSE)
-write.csv(env, file.path(out_dir, "permutation_imputed_by_roi_curve.csv"), row.names = FALSE)
-write.csv(reg_p, file.path(out_dir, "permutation_imputed_region_summary.csv"), row.names = FALSE)
+write.csv(roi_p, out_path("permutation_imputed_by_roi_summary.csv"), row.names = FALSE)
+write.csv(roi, out_path("permutation_imputed_by_roi_null.csv"), row.names = FALSE)
+write.csv(env, out_path("permutation_imputed_by_roi_curve.csv"), row.names = FALSE)
+write.csv(reg_p, out_path("permutation_imputed_region_summary.csv"), row.names = FALSE)
 print(as.data.frame(reg_p), digits = 3); print(as.data.frame(roi_p), digits = 3)
 
 # --- Figures (same function as main Figures 1-2) ----------------------------------------------
@@ -137,7 +137,7 @@ res <- res %>% mutate(pr_ci_low = tanh(atanh(partial_r) - qnorm(.975) / sqrt(df_
 # main Figures 1-2 (55); this block is retired so it cannot overwrite the locked supplement figures.
 if (FALSE) for (rg in c("Amygdala", "Hippocampus")) {
   f <- speccurve_perm(rg, dat = res, ci = "lines", pfx = "permutation_imputed_by_roi", title_sfx = " (N = 197, imputed covariates)", cap = cap_mi)
-  ggsave(file.path(out_dir, paste0("figure_speccurve_perm_", tolower(rg), "_imputed.png")), f,
+  ggsave(out_path(paste0("figure_speccurve_perm_", tolower(rg), "_imputed.png")), f,
          width = 12.5, height = 8.6, dpi = 300, bg = "white")
 }
 cat("done\n")

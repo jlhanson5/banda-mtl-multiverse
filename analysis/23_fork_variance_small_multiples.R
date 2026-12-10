@@ -14,11 +14,11 @@
 # =============================================================================
 
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2) })
-o <- "output"
+source("analysis/helpers/paths.R")
 col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230")   # Jamie, 2026-12-03: match Figures 1-2 (amygdala red, hippocampus orange)
-vd  <- read.csv(file.path(o, "variance_decomposition.csv"))
-sft <- read.csv(file.path(o, "fork_variance_r_shift.csv"))          # from 23
-core <- read.csv(file.path(o, "core_multiverse_results.csv")) %>% filter(sample == "common", primary)
+vd  <- read.csv(out_path("variance_decomposition.csv"))
+sft <- read.csv(out_path("fork_variance_r_shift.csv"))          # from 23
+core <- read.csv(out_path("core_multiverse_results.csv")) %>% filter(sample == "common", primary)
 sds <- core %>% group_by(region) %>% summarise(sd = sd(partial_r))
 
 fork_lab <- c("ROI (left/right/total)" = "ROI", "Head-size method" = "Head-size correction",
@@ -44,7 +44,7 @@ th <- theme_minimal(base_size = 10) +
         strip.text = element_text(face = "bold", size = 10.5), panel.spacing.x = unit(1.5, "lines"))
 xsc <- scale_x_continuous(limits = c(0, 78), breaks = seq(0, 75, 25), labels = function(x) paste0(x, "%"),
                           expand = expansion(mult = c(0, .02)))
-save <- function(p, f, h = 3.8) ggsave(file.path(o, f), p, width = 9, height = h, dpi = 300, bg = "white")
+save <- function(p, f, h = 3.8) ggsave(out_path(f), p, width = 9, height = h, dpi = 300, bg = "white")
 
 # --- sm1: bars --------------------------------------------------------------------------
 p1 <- ggplot(d, aes(pct_variance, fork, fill = region, alpha = inter)) +
@@ -120,4 +120,4 @@ p5 <- ggplot(d5, aes(pct_variance, fork, fill = region, alpha = inter)) +
 save(p5, "fork_variance_sm5_grouped.png", h = 4.4)
 message("Wrote fork_variance_sm1-sm5")
 # Jamie, 2026-12-03: "01_fork_variance_sm3_track.png is the next figure" -> main-text Figure 3
-file.copy(file.path(o, "fork_variance_sm3_track.png"), file.path(o, "figure3_fork_variance.png"), overwrite = TRUE)
+file.copy(out_path("fork_variance_sm3_track.png"), out_path("figure3_fork_variance.png"), overwrite = TRUE)

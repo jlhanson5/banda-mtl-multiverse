@@ -18,8 +18,8 @@
 
 source("analysis/00_data.R")
 suppressPackageStartupMessages({ library(ggplot2); library(mice); library(parallel) })
-source("analysis/strain_expanded_figs.R")
-out_dir <- "output"; M <- 20; B <- 2000; n_cores <- max(1, detectCores() - 1)
+source("analysis/helpers/strain_expanded_figs.R")
+source("analysis/helpers/paths.R"); M <- 20; B <- 2000; n_cores <- max(1, detectCores() - 1)
 
 # --- Sample and imputation (identical to 09_imputed_covariates.R) -------------------
 keep <- complete.cases(data_all[, c("stressth", "eTIV", roi_vars, fixed_covs)])
@@ -39,7 +39,7 @@ stopifnot(nrow(d0) == 197, sum(is.na(d0$puberty_mean)) == 3,
 # --- The 36 scores (as in 20) ----------------------------------------------------------
 s <- read.delim("data/nda_raw/strain01.txt", stringsAsFactors = FALSE)[-1, ] %>%
   filter(visit == "T1") %>% distinct(src_subject_id, .keep_all = TRUE)
-meas <- read.csv(file.path(out_dir, "strain_expanded_measures.csv")) %>% select(var, label, family, metric)
+meas <- read.csv(out_path("strain_expanded_measures.csv")) %>% select(var, label, family, metric)
 s[meas$var] <- lapply(s[meas$var], function(x) suppressWarnings(as.numeric(x)))
 d <- d0 %>% select(-any_of(setdiff(meas$var, "stressth"))) %>%
   left_join(s[, c("src_subject_id", setdiff(meas$var, "stressth"))], by = "src_subject_id")
@@ -126,13 +126,13 @@ perm_overall <- obs_st %>% select(-max_abs_t) %>%
 null_max <- split(perm_st$max_abs_t, perm_st$region)
 res <- res %>% mutate(p_maxT = map2_dbl(t, region, ~ (1 + sum(null_max[[.y]] >= abs(.x))) / (1 + B)))
 
-write.csv(res, file.path(out_dir, "strain_expanded_imputed_results.csv"), row.names = FALSE)
-write.csv(perm_overall, file.path(out_dir, "strain_expanded_imputed_permutation.csv"), row.names = FALSE)
-write.csv(null_curve, file.path(out_dir, "strain_expanded_imputed_null_curve.csv"), row.names = FALSE)
+write.csv(res, out_path("strain_expanded_imputed_results.csv"), row.names = FALSE)
+write.csv(perm_overall, out_path("strain_expanded_imputed_permutation.csv"), row.names = FALSE)
+write.csv(null_curve, out_path("strain_expanded_imputed_null_curve.csv"), row.names = FALSE)
 
 # --- Comparison with N = 187 ---------------------------------------------------------------
-cc <- read.csv(file.path(out_dir, "strain_expanded_results.csv"))
-ccp <- read.csv(file.path(out_dir, "strain_expanded_permutation.csv"))
+cc <- read.csv(out_path("strain_expanded_results.csv"))
+ccp <- read.csv(out_path("strain_expanded_permutation.csv"))
 cmp_models <- res %>% select(var, roi, region, pr_mi = partial_r, p_mi = p, fdr_mi = p_fdr, maxT_mi = p_maxT) %>%
   inner_join(cc %>% select(var, roi, pr_cc = partial_r, p_cc = p, fdr_cc = p_fdr, maxT_cc = p_maxT), by = c("var", "roi"))
 stopifnot(nrow(cmp_models) == 216)
@@ -146,19 +146,19 @@ agree <- cmp_models %>% group_by(region) %>% summarise(
   max_abs_diff_pr = max(abs(pr_mi - pr_cc)), median_diff_pr = median(pr_mi - pr_cc),
   n_p05_differs = sum((p_mi < .05) != (p_cc < .05)), n_fdr_differs = sum((fdr_mi < .05) != (fdr_cc < .05)),
   n_maxT_differs = sum((maxT_mi < .05) != (maxT_cc < .05)), max_fmi = max(res$fmi[res$region == first(region)]))
-write.csv(comparison, file.path(out_dir, "strain_expanded_imputed_comparison.csv"), row.names = FALSE)
-write.csv(agree, file.path(out_dir, "strain_expanded_imputed_agreement.csv"), row.names = FALSE)
+write.csv(comparison, out_path("strain_expanded_imputed_comparison.csv"), row.names = FALSE)
+write.csv(agree, out_path("strain_expanded_imputed_agreement.csv"), row.names = FALSE)
 print(as.data.frame(comparison), digits = 3); print(as.data.frame(agree), digits = 3)
 cat("\nmax-T survivors at N = 197:\n")
 print(res %>% filter(p_maxT < .05) %>% arrange(region, p_maxT) %>%
         select(region, label, metric, side, partial_r, p, p_fdr, p_maxT) %>% as.data.frame(), digits = 3)
 
 # --- Figures (same functions as the N = 187 figures) ------------------------------------------
-ggsave(file.path(out_dir, "strain_expanded_imputed_heatmap.png"),
+ggsave(out_path("strain_expanded_imputed_heatmap.png"),
        strain_heatmap(res, meas, title = "Expanded STRAIN analysis at N = 197 (puberty imputed): every score x ROI",
                       sub = "Cell = pooled partial r (age, sex, puberty, eTIV); puberty imputed for 3 participants (m = 20)."),
        width = 8, height = 10, dpi = 300)
-ggsave(file.path(out_dir, "strain_expanded_imputed_curve.png"),
+ggsave(out_path("strain_expanded_imputed_curve.png"),
        strain_curve(res, null_curve, perm_overall,
                     title = "Expanded STRAIN analysis at N = 197 (puberty imputed): ranked results vs. chance"),
        width = 9, height = 5.2, dpi = 300)

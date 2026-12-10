@@ -13,9 +13,9 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(sandwich); library(ggplot2); library(patchwork) })
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 
 skew <- function(e) mean((e - mean(e))^3) / sd(e)^3
 exkurt <- function(e) mean((e - mean(e))^4) / sd(e)^4 - 3
@@ -42,7 +42,7 @@ diag_spec <- function(s, df) {
 specs <- grid %>% filter(primary)
 res <- specs %>% split(.$spec_id) %>% map_dfr(function(s) diag_spec(s, data_common)) %>%
   left_join(specs, by = "spec_id")
-write.csv(res, file.path(out_dir, "residual_diagnostics_results.csv"), row.names = FALSE)
+write.csv(res, out_path("residual_diagnostics_results.csv"), row.names = FALSE)
 
 summ <- res %>% mutate(side = factor(side, c("Left", "Right", "Total"))) %>%
   group_by(region, side, transform) %>%
@@ -54,7 +54,7 @@ summ <- res %>% mutate(side = factor(side, c("Left", "Right", "Total"))) %>%
             pct_sig_ols = 100 * mean(p_ols < .05), pct_sig_hc3 = 100 * mean(p_hc3 < .05),
             n_verdict_differs = sum((p_ols < .05) != (p_hc3 < .05)),
             .groups = "drop")
-write.csv(summ, file.path(out_dir, "residual_diagnostics_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("residual_diagnostics_summary.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)
 
 # --- Plots for the reference specifications (raw stress) -----------------------
@@ -73,4 +73,4 @@ p2 <- ggplot(pd, aes(stress, resid)) + geom_point(size = .7, alpha = .6) +
   facet_wrap(~ roi, nrow = 2) +
   labs(x = "STRAIN lifetime stressor severity (raw)", y = "Standardized residual",
        title = "B. Residuals vs stress (spread should be even across stress)") + theme_bw(base_size = 10)
-ggsave(file.path(out_dir, "residual_diagnostics.png"), p1 / p2, width = 9, height = 9, dpi = 300)
+ggsave(out_path("residual_diagnostics.png"), p1 / p2, width = 9, height = 9, dpi = 300)

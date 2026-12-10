@@ -2,11 +2,11 @@
 # Jamie, 2026-12-03: "I don't see how things don't overlap. Anyway to produce 10 variations of figures where a reader
 # won't think the spec curve estimates are overlapping with the permutations" -> "The 1st one is promising" (side by
 # side) -> "for the amydgala, 7, but with bottom element that shows the specifications of a model" -> "Yes, both".
-# Design (variants/54, version 11): per ROI, the observed curve | what 2,000 shuffles of stress give at each rank (same
+# Design (design variants 54, version 11): per ROI, the observed curve | what 2,000 shuffles of stress give at each rank (same
 # y-axis) | the 2,000 shuffled medians; the model-choice tiles under each observed curve. Observed and null never share
 # a panel. Needs 01 (core results) and 27 (per-ROI permutation outputs). Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(purrr); library(ggplot2); library(patchwork) })
-o <- "output"; rd <- function(f) read.csv(file.path(o, f))
+source("analysis/helpers/paths.R"); rd <- function(f) read.csv(out_path(f))
 acc_col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230"); sides <- c("Left", "Right", "Total")
 pf <- function(p) ifelse(p < .001, "p < .001", paste0("p = ", sub("^0", "", sprintf("%.3f", p))))
 rf <- function(r) sub("^(-?)0", "\\1", sprintf("%.2f", r))
@@ -72,10 +72,10 @@ fig12 <- function(reg, dat = core, pfx = "permutation_by_roi", title_sfx = "",
 
 if (sys.nframe() == 0) {   # run directly: draw main Figures 1-2 (sourcing, as 56 does, draws nothing)
 for (reg in c("Amygdala", "Hippocampus")) {
-  f <- file.path(o, paste0("figure_speccurve_perm_", tolower(reg), ".png"))
+  f <- out_path(paste0("figure_speccurve_perm_", tolower(reg), ".png"))
   ggsave(f, fig12(reg), width = 13.5, height = 8.9, dpi = 300, bg = "white"); cat("Wrote", f, "\n")
 }
-file.copy(file.path(o, "figure_speccurve_perm_amygdala.png"), file.path(o, "figure1_speccurve_amygdala.png"), overwrite = TRUE)
-file.copy(file.path(o, "figure_speccurve_perm_hippocampus.png"), file.path(o, "figure2_speccurve_hippocampus.png"), overwrite = TRUE)
+file.copy(out_path("figure_speccurve_perm_amygdala.png"), out_path("figure1_speccurve_amygdala.png"), overwrite = TRUE)
+file.copy(out_path("figure_speccurve_perm_hippocampus.png"), out_path("figure2_speccurve_hippocampus.png"), overwrite = TRUE)
 cat("Main text: Figure 1 = amygdala, Figure 2 = hippocampus\n")
 }

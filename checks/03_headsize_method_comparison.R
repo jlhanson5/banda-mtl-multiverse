@@ -7,7 +7,7 @@
 # Run from the project root.
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 
 d0 <- data_common
 cat("r(stress, eTIV) =", round(cor(d0$stressth, d0$eTIV), 3),
@@ -42,7 +42,7 @@ res <- methods %>% pmap_dfr(function(measure, approach) {
            partial_r = r[["t"]] / sqrt(r[["t"]]^2 + r[["df"]]))
   })
 })
-write.csv(res, "output/headsize_method_comparison.csv", row.names = FALSE)
+write.csv(res, "output/results/headsize_method_comparison.csv", row.names = FALSE)
 
 summ <- function(x) x %>% summarise(n = n(), median_beta = median(beta),
                                      median_partial_r = median(partial_r),

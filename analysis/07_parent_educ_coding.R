@@ -9,8 +9,8 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
-out_dir <- "output"
+source("analysis/helpers/fns.R")
+source("analysis/helpers/paths.R")
 
 pe_specs <- grid %>% filter(primary, parent_educ)
 codings <- list(
@@ -24,7 +24,7 @@ res <- imap_dfr(codings, function(d, coding) {
     map_dfr(function(s) fit_spec(s, d)) %>%
     left_join(pe_specs, by = "spec_id") %>% mutate(coding = coding)
 })
-write.csv(res, file.path(out_dir, "parent_educ_coding_results.csv"), row.names = FALSE)
+write.csv(res, out_path("parent_educ_coding_results.csv"), row.names = FALSE)
 
 ref <- res %>% filter(coding == "three") %>% transmute(spec_id, pr3 = partial_r, sig3 = p < .05)
 summ <- res %>% left_join(ref, by = "spec_id") %>%
@@ -33,5 +33,5 @@ summ <- res %>% left_join(ref, by = "spec_id") %>%
             max_abs_diff_pr_vs_three = max(abs(partial_r - pr3)),
             n_sig_verdict_differs = sum((p < .05) != sig3), .groups = "drop") %>%
   arrange(region, desc(coding))
-write.csv(summ, file.path(out_dir, "parent_educ_coding_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("parent_educ_coding_summary.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)

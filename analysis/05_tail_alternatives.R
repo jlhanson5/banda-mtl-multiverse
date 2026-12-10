@@ -18,10 +18,10 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages(library(ggplot2))
 
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 alts <- c("raw", "log", "winsor95", "winsor90", "rankit", "tertile", "quintile", "top20")
 
 base <- grid %>% filter(transform == "raw")
@@ -31,10 +31,10 @@ res <- map_dfr(alts, function(tr) {
     left_join(base %>% select(-transform), by = "spec_id") %>%
     mutate(stress_version = tr)
 })
-write.csv(res, file.path(out_dir, "tail_alternatives_results.csv"), row.names = FALSE)
+write.csv(res, out_path("tail_alternatives_results.csv"), row.names = FALSE)
 
 # Sanity: raw and log reproduce the core multiverse exactly
-core <- read.csv(file.path(out_dir, "core_multiverse_results.csv")) %>%
+core <- read.csv(out_path("core_multiverse_results.csv")) %>%
   filter(sample == "common") %>% select(roi, head, cat12, race, parent_educ,
                                         puberty, clinical, transform, partial_r)
 chk <- res %>% filter(stress_version %in% c("raw", "winsor95")) %>%
@@ -56,7 +56,7 @@ summ <- res %>% group_by(region, stress_version) %>% summarise(
   .groups = "drop") %>%
   mutate(stress_version = factor(stress_version, levels = alts, labels = lab[alts])) %>%
   arrange(region, stress_version)
-write.csv(summ, file.path(out_dir, "tail_alternatives_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("tail_alternatives_summary.csv"), row.names = FALSE)
 cat("\n== Tail-handling alternatives, all N = 187 (288 specs per region each)\n")
 print(as.data.frame(summ), digits = 3)
 
@@ -77,7 +77,7 @@ p <- ggplot(res %>% mutate(stress_version = factor(stress_version, levels = rev(
        title = "Handling the high-stress tail without dropping participants (N = 187)") +
   theme_bw(base_size = 11)
 # LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
-if (FALSE) ggsave(file.path(out_dir, "tail_alternatives.png"), p, width = 9, height = 5, dpi = 300)
+if (FALSE) ggsave(out_path("tail_alternatives.png"), p, width = 9, height = 5, dpi = 300)
 
 # --- Leave-one-out on reference specifications -------------------------------
 ref <- grid %>% filter(head == "eTIV_cov", cat12, race, parent_educ, puberty,
@@ -96,7 +96,7 @@ loo <- ref %>% split(.$spec_id) %>% map_dfr(function(s) {
                                    sum(drops$p < .05))
          # Public copy: the ID and stress score of the most influential participant are not written (NDA data use terms).
 })
-write.csv(loo, file.path(out_dir, "tail_leave_one_out.csv"), row.names = FALSE)
+write.csv(loo, out_path("tail_leave_one_out.csv"), row.names = FALSE)
 cat("\n== Leave-one-out, reference specs (eTIV cov + all covariates, raw stress)\n")
 cat("   n_single_drops_flip_sig = how many single deletions flip the p < .05 verdict\n")
 print(as.data.frame(loo), digits = 3)

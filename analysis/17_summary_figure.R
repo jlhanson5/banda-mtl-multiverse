@@ -10,8 +10,8 @@
 
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2);
   library(patchwork) })
-o <- "output"
-rd <- function(f) read.csv(file.path(o, f))
+source("analysis/helpers/paths.R")
+rd <- function(f) read.csv(out_path(f))
 col <- c(Amygdala = "#257de0", Hippocampus = "#f47230")
 
 core <- rd("core_multiverse_results.csv") %>% filter(sample == "common")
@@ -99,8 +99,8 @@ pB <- ggplot(pB_dat, aes(m, check, colour = region)) +
         plot.subtitle = element_text(size = 8.5))
 
 fig <- free(pA) / pB + plot_layout(heights = c(1, 1.5))
-ggsave(file.path(o, "summary_figure.png"), fig, width = 8.5, height = 10, dpi = 300, bg = "white")
-message("Wrote ", file.path(o, "summary_figure.png"))
+ggsave(out_path("summary_figure.png"), fig, width = 8.5, height = 10, dpi = 300, bg = "white")
+message("Wrote ", out_path("summary_figure.png"))
 
 # --- Figure 1: panel A alone ----------------------------------------------------------
 # Jamie, 2026-12-03: "I think 02_summary_figure.png will be the first figure, but only the top panel"
@@ -108,4 +108,4 @@ fig1 <- pA + labs(title = "Stress and volume across 576 specifications per regio
   scale_x_continuous(breaks = seq(-.2, 0, .1), minor_breaks = NULL) +
   theme(panel.spacing.x = unit(2.5, "lines"))
 # Renamed 2026-12-03: no longer Figure 1 (spec curves took Figures 1-2); number open.
-ggsave(file.path(o, "summary_top_panel_specifications.png"), fig1, width = 8.5, height = 4.2, dpi = 300, bg = "white")
+ggsave(out_path("summary_top_panel_specifications.png"), fig1, width = 8.5, height = 4.2, dpi = 300, bg = "white")

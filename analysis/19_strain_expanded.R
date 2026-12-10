@@ -33,7 +33,7 @@
 
 source("analysis/00_data.R")
 suppressPackageStartupMessages({ library(ggplot2) })
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 
 s <- read.delim("data/nda_raw/strain01.txt", stringsAsFactors = FALSE)[-1, ] %>%
   filter(visit == "T1") %>% distinct(src_subject_id, .keep_all = TRUE)
@@ -127,7 +127,7 @@ null_curve <- map_dfr(unique(reg_of), function(g) {
   tibble(region = g, rank = seq_len(nrow(m)), lo = apply(m, 1, quantile, .025),
          mid = apply(m, 1, median), hi = apply(m, 1, quantile, .975))
 })
-write.csv(null_curve, file.path(out_dir, "strain_expanded_null_curve.csv"), row.names = FALSE)
+write.csv(null_curve, out_path("strain_expanded_null_curve.csv"), row.names = FALSE)
 
 perm_overall <- obs_st %>% select(-max_abs_t) %>%
   left_join(perm_st, by = "region", suffix = c("", ".null")) %>%
@@ -141,13 +141,13 @@ perm_overall <- obs_st %>% select(-max_abs_t) %>%
             p_n_fdr = (1 + sum(n_fdr.null >= n_fdr)) / (1 + B),
             max_abs_t_crit_95 = quantile(max_abs_t, .95), .groups = "drop") %>%
   relocate(n_models, .after = region)
-write.csv(perm_overall, file.path(out_dir, "strain_expanded_permutation.csv"), row.names = FALSE)
+write.csv(perm_overall, out_path("strain_expanded_permutation.csv"), row.names = FALSE)
 cat("\n== Permutation tests (B =", B, ")\n"); print(as.data.frame(perm_overall), digits = 3)
 
-write.csv(perm_st, file.path(out_dir, "strain_expanded_permutation_null.csv"), row.names = FALSE)
+write.csv(perm_st, out_path("strain_expanded_permutation_null.csv"), row.names = FALSE)
 null_max <- split(perm_st$max_abs_t, perm_st$region)
 res <- res %>% mutate(p_maxT = map2_dbl(t, region, ~ (1 + sum(null_max[[.y]] >= abs(.x))) / (1 + B)))
-write.csv(res, file.path(out_dir, "strain_expanded_results.csv"), row.names = FALSE)
+write.csv(res, out_path("strain_expanded_results.csv"), row.names = FALSE)
 cat("\nModels with max-T p < .05:\n")
 print(res %>% filter(p_maxT < .05) %>% arrange(region, p_maxT) %>%
         select(region, label, metric, side, partial_r, p, p_fdr, p_maxT) %>% as.data.frame(), digits = 3)
@@ -157,17 +157,17 @@ summ <- res %>% group_by(region, family, metric) %>%
             max_pr = max(partial_r), pct_neg = 100 * mean(partial_r < 0),
             pct_p_lt_05 = 100 * mean(p < .05), pct_fdr_lt_05 = 100 * mean(p_fdr < .05),
             n_maxT_lt_05 = sum(p_maxT < .05), .groups = "drop")
-write.csv(summ, file.path(out_dir, "strain_expanded_summary.csv"), row.names = FALSE)
-write.csv(meas, file.path(out_dir, "strain_expanded_measures.csv"), row.names = FALSE)
+write.csv(summ, out_path("strain_expanded_summary.csv"), row.names = FALSE)
+write.csv(meas, out_path("strain_expanded_measures.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)
 cat("\nOverall:\n"); print(res %>% group_by(region) %>% summarise(
   n = n(), median_pr = median(partial_r), pct_neg = 100 * mean(partial_r < 0),
   pct_p = 100 * mean(p < .05), pct_fdr = 100 * mean(p_fdr < .05)))
 
 # --- Figure (function in strain_expanded_figs.R; FDR only, Jamie 2026-12-03) ----------------
-source("analysis/strain_expanded_figs.R")
+source("analysis/helpers/strain_expanded_figs.R")
 pl <- strain_dotplot(res, meas)
-ggsave(file.path(out_dir, "strain_expanded.png"), pl, width = 10, height = 7.5, dpi = 300)
+ggsave(out_path("strain_expanded.png"), pl, width = 10, height = 7.5, dpi = 300)
 
 # --- Figure: permutation nulls -------------------------------------------------------
 lab_stat <- c(median_pr = "Median partial r\n(lower = stronger)",
@@ -198,14 +198,14 @@ pn <- ggplot(nl, aes(value)) +
                          "108 models per region.")) +
   theme_bw(base_size = 9) +
   theme(panel.grid.minor = element_blank(), strip.background = element_rect(fill = "grey95"))
-ggsave(file.path(out_dir, "strain_expanded_permutation.png"), pn, width = 9, height = 5, dpi = 300)
+ggsave(out_path("strain_expanded_permutation.png"), pn, width = 9, height = 5, dpi = 300)
 
 # --- Figures: ranked curve with CIs, and heatmap (functions in strain_expanded_figs.R) ---
-source("analysis/strain_expanded_figs.R")
-ggsave(file.path(out_dir, "strain_expanded_curve.png"), strain_curve(res, null_curve, perm_overall),
+source("analysis/helpers/strain_expanded_figs.R")
+ggsave(out_path("strain_expanded_curve.png"), strain_curve(res, null_curve, perm_overall),
        width = 9, height = 5.2, dpi = 300)
 # LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 29_strain_figs_redraw.R; disabled here so a re-run cannot overwrite it.
-if (FALSE) ggsave(file.path(out_dir, "strain_expanded_heatmap.png"),
+if (FALSE) ggsave(out_path("strain_expanded_heatmap.png"),
        strain_heatmap(res, meas, sub = "Cell = partial r (age, sex, puberty, eTIV). N = 187."),
        width = 8, height = 10, dpi = 300)
 # Jamie, 2026-12-03: heatmap chosen for the main text ("Heatmap (12)"), then "split this one into core (for the

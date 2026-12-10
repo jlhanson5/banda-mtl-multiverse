@@ -3,7 +3,7 @@
 # Jamie, 2026-12-03: "do the 187 v. 197 comparisons for each ROI, as a new figure".
 # Drawn from saved CSVs (no refitting, no permutations). Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(ggplot2) })
-o <- "output"; rd <- function(f) read.csv(file.path(o, f))
+source("analysis/helpers/paths.R"); rd <- function(f) read.csv(out_path(f))
 reg_col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230")
 f2 <- function(x) sub("^(-?)0\\.", "\\1.", sprintf("%.2f", x))
 fp <- function(p) ifelse(p < .001, "< .001", paste0("= ", sub("^0", "", sprintf("%.3f", p))))
@@ -58,6 +58,6 @@ g <- ggplot(d, aes(r187, r197)) +
         plot.subtitle = element_text(size = 9, colour = "grey30"), strip.text = element_text(face = "bold", size = 10),
         strip.text.y = element_text(angle = 0), legend.position = "bottom", panel.spacing = unit(.8, "lines")) +
   guides(colour = guide_legend(nrow = 1, override.aes = list(size = 2.2, alpha = 1)))
-ggsave(file.path(o, "figure_187_vs_197_by_roi.png"), g, width = 10, height = 7.6, dpi = 300, bg = "white")
+ggsave(out_path("figure_187_vs_197_by_roi.png"), g, width = 10, height = 7.6, dpi = 300, bg = "white")
 print(as.data.frame(select(lab, region, side, flip, maxd, starts_with("median"), starts_with("n_sig"))), digits = 3)
 cat("40 done\n")

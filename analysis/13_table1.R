@@ -12,7 +12,7 @@
 
 source("analysis/00_data.R")
 suppressPackageStartupMessages({ library(readr); library(knitr) })
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 D <- "data/"
 
 eth <- read_tsv(paste0(D, "demographics02_edited.txt"), show_col_types = FALSE) %>%
@@ -141,10 +141,10 @@ note <- paste0(
   n_dep_none, " had none rated (adjustment disorder is not recorded in the shared data) and ", n_dep_miss, " had no usable rating; ",
   n_anx_dep, " in the anxiety group had a current depressive disorder. ",
   "Race is shown in full; models code race as White, non-White or unknown.")
-write.csv(tab, file.path(out_dir, "table1.csv"), row.names = FALSE)
+write.csv(tab, out_path("table1.csv"), row.names = FALSE)
 md <- c("Table 1. Characteristics of the analytic sample, overall and by diagnostic group", "",
         kable(tab, format = "pipe", align = c("l", rep("c", 5))), "", note)
-writeLines(md, file.path(out_dir, "table1.md"))
+writeLines(md, out_path("table1.md"))
 if (nzchar(Sys.which("pandoc")))
-  system2("pandoc", c(file.path(out_dir, "table1.md"), "-o", file.path(out_dir, "table1.docx")))
+  system2("pandoc", c(out_path("table1.md"), "-o", out_path("table1.docx")))
 cat(md, sep = "\n")

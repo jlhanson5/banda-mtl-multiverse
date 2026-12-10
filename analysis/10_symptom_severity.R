@@ -17,8 +17,8 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
-out_dir <- "output"
+source("analysis/helpers/fns.R")
+source("analysis/helpers/paths.R")
 F <- "data/nda_raw/"
 
 get_t1 <- function(file, var, resp = NULL) {
@@ -51,7 +51,7 @@ res <- specs %>% split(.$spec_id) %>%
   map_dfr(function(s) fit_spec(s, d)) %>%
   left_join(specs, by = "spec_id") %>%
   mutate(adj = factor(adj, levels_adj))
-write.csv(res %>% select(-formula), file.path(out_dir, "symptom_severity_results.csv"),
+write.csv(res %>% select(-formula), out_path("symptom_severity_results.csv"),
           row.names = FALSE)
 
 summ <- res %>% mutate(side = factor(side, c("Left", "Right", "Total"))) %>%
@@ -66,5 +66,5 @@ summ_region <- res %>% group_by(region, adj) %>%
   mutate(side = "All")
 out <- bind_rows(summ_region, summ %>% mutate(side = as.character(side))) %>%
   select(region, side, adj, everything())
-write.csv(out, file.path(out_dir, "symptom_severity_summary.csv"), row.names = FALSE)
+write.csv(out, out_path("symptom_severity_summary.csv"), row.names = FALSE)
 print(as.data.frame(out), digits = 3)

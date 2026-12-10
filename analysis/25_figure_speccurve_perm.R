@@ -5,7 +5,7 @@
 # Jamie said "Not yet"). Needs 01 (core results) and 27 (per-ROI permutation outputs).
 # Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(purrr); library(ggplot2); library(patchwork) })
-o <- "output"; rd <- function(f) read.csv(file.path(o, f))
+source("analysis/helpers/paths.R"); rd <- function(f) read.csv(out_path(f))
 red <- "#c0392b"
 # Jamie, 2026-12-03: "the colors can all be coordinated" -> picked "A = one colour per figure (amygdala all red,
 # hippocampus all orange)" ... "maybe make the permutation line dashed" (observed median line dashed; the
@@ -118,17 +118,17 @@ speccurve_perm <- function(reg, dat = core, pfx = "permutation_by_roi", title_sf
 # 33_figures_1_2.R; this block is retired so it cannot overwrite them. speccurve_perm() stays for 33 and 38.
 if (FALSE && sys.nframe() == 0) {   # (retired) run directly: draw the main-text figures
 f <- speccurve_perm("Amygdala", ci = "lines")   # Jamie, 2026-12-03: "Use the lines version"
-ggsave(file.path(o, "figure_speccurve_perm_amygdala.png"), f, width = 12.5, height = 8.6, dpi = 300, bg = "white")
-cat("Wrote", file.path(o, "figure_speccurve_perm_amygdala.png"), "\n")
+ggsave(out_path("figure_speccurve_perm_amygdala.png"), f, width = 12.5, height = 8.6, dpi = 300, bg = "white")
+cat("Wrote", out_path("figure_speccurve_perm_amygdala.png"), "\n")
 # Hippocampus: Jamie, 2026-12-03: "do it for the hippocampus, but make different colors from the amygdala"
 # (since superseded: one colour per figure, amygdala red, hippocampus orange; see the note at the top).
 f <- speccurve_perm("Hippocampus", ci = "lines")   # Jamie, 2026-12-03: "Use the lines version"
-ggsave(file.path(o, "figure_speccurve_perm_hippocampus.png"), f, width = 12.5, height = 8.6, dpi = 300, bg = "white")
-cat("Wrote", file.path(o, "figure_speccurve_perm_hippocampus.png"), "\n")
+ggsave(out_path("figure_speccurve_perm_hippocampus.png"), f, width = 12.5, height = 8.6, dpi = 300, bg = "white")
+cat("Wrote", out_path("figure_speccurve_perm_hippocampus.png"), "\n")
 # Jamie, 2026-12-03: "Commit those as the main first two figures" -> first two results figures:
 # Figure 3 = amygdala, Figure 4 = hippocampus (Figures 1-2 stay the decision-node diagrams).
 # Then: "Actually, put the decision-node diagrams in the supplement" -> Figure 1 = amygdala, Figure 2 = hippocampus.
-file.copy(file.path(o, "figure_speccurve_perm_amygdala.png"), file.path(o, "figure1_speccurve_amygdala.png"), overwrite = TRUE)
-file.copy(file.path(o, "figure_speccurve_perm_hippocampus.png"), file.path(o, "figure2_speccurve_hippocampus.png"), overwrite = TRUE)
+file.copy(out_path("figure_speccurve_perm_amygdala.png"), out_path("figure1_speccurve_amygdala.png"), overwrite = TRUE)
+file.copy(out_path("figure_speccurve_perm_hippocampus.png"), out_path("figure2_speccurve_hippocampus.png"), overwrite = TRUE)
 cat("Main text: Figure 1 = amygdala, Figure 2 = hippocampus\n")
 }

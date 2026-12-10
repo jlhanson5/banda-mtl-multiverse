@@ -18,7 +18,7 @@
 
 source("analysis/00_data.R")
 suppressPackageStartupMessages({ library(robustbase) })
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 
 s <- read.delim("data/nda_raw/strain01.txt", stringsAsFactors = FALSE)[-1, ] %>%
   filter(visit == "T1") %>% distinct(src_subject_id, .keep_all = TRUE)
@@ -56,8 +56,8 @@ cors <- tibble(
   value = c(cor(d$dhallth, d$other_stress), cor(d$dhallct, d$other_stress),
             cor(d$dhallct > 0, d$parent_educ_3level != "4-yr or higher"),
             kruskal.test(dhallth ~ phenotype, d)$p.value))
-write.csv(desc, file.path(out_dir, "housing_descriptives.csv"), row.names = FALSE)
-write.csv(cors, file.path(out_dir, "housing_correlates.csv"), row.names = FALSE)
+write.csv(desc, out_path("housing_descriptives.csv"), row.names = FALSE)
+write.csv(cors, out_path("housing_correlates.csv"), row.names = FALSE)
 print(desc); print(cors)
 
 # --- Model checks --------------------------------------------------------------------
@@ -95,7 +95,7 @@ res <- map_dfr(names(metric_var), function(mt) {
 }) %>% mutate(region = ifelse(grepl("Amygdala", roi), "Amygdala", "Hippocampus"),
               side = sub("\\..*", "", roi)) %>%
   arrange(metric, check, region, side)
-write.csv(res, file.path(out_dir, "housing_check_results.csv"), row.names = FALSE)
+write.csv(res, out_path("housing_check_results.csv"), row.names = FALSE)
 
 wide <- res %>% mutate(cell = sprintf("%.2f%s", partial_r, ifelse(p < .05, "*", ""))) %>%
   select(metric, check, roi, cell) %>%
@@ -103,7 +103,7 @@ wide <- res %>% mutate(cell = sprintf("%.2f%s", partial_r, ifelse(p < .05, "*", 
   pivot_wider(names_from = roi, values_from = cell)
 nmap <- res %>% group_by(metric, check) %>% summarise(n = paste(unique(range(n)), collapse = "-"), .groups = "drop")
 wide <- wide %>% left_join(nmap, by = c("metric", "check")) %>% relocate(n, .after = check)
-write.csv(wide, file.path(out_dir, "housing_check_summary.csv"), row.names = FALSE)
+write.csv(wide, out_path("housing_check_summary.csv"), row.names = FALSE)
 print(as.data.frame(wide))
 
 # --- Figure: housing severity vs volume, by group -------------------------------------
@@ -128,4 +128,4 @@ fig <- ggplot(pd, aes(housing, vol_resid)) +
        subtitle = paste0("Points jittered horizontally. Blue point at 0 = mean of the unexposed (95% CI);\n",
                          "blue line = linear fit among the exposed only (n = 82).")) +
   theme_bw(base_size = 9.5) + theme(legend.position = "top", panel.grid.minor = element_blank())
-ggsave(file.path(out_dir, "housing_check.png"), fig, width = 8, height = 4.2, dpi = 300)
+ggsave(out_path("housing_check.png"), fig, width = 8, height = 4.2, dpi = 300)

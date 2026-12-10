@@ -18,9 +18,9 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(mice); library(parallel) })
-out_dir <- "output"
+source("analysis/helpers/paths.R")
 M <- 20
 n_cores <- max(1, detectCores() - 1)
 
@@ -70,7 +70,7 @@ cc <- bind_rows(mclapply(split(specs, specs$spec_id),
                          function(s) fit_spec(s, data_common), mc.cores = n_cores)) %>%
   left_join(specs, by = "spec_id") %>% mutate(analysis = "complete case")
 res <- bind_rows(cc, mi)
-write.csv(res %>% select(-formula), file.path(out_dir, "imputed_covariates_results.csv"),
+write.csv(res %>% select(-formula), out_path("imputed_covariates_results.csv"),
           row.names = FALSE)
 
 ref <- cc %>% transmute(spec_id, pr_cc = partial_r, sig_cc = p < .05)
@@ -84,7 +84,7 @@ summ <- res %>% left_join(ref, by = "spec_id") %>%
             max_fmi = if (all(is.na(fmi))) NA_real_ else max(fmi, na.rm = TRUE),
             .groups = "drop") %>%
   arrange(region, side, analysis)
-write.csv(summ, file.path(out_dir, "imputed_covariates_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("imputed_covariates_summary.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)
 print(as.data.frame(res %>% group_by(region, analysis) %>%
   summarise(n = max(n), median_pr = median(partial_r), pct_sig = 100 * mean(p < .05),

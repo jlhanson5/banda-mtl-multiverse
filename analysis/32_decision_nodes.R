@@ -1,13 +1,13 @@
 # 32_decision_nodes.R — supplementary decision-node diagrams S10 (primary multiverse) and S11 (secondary analysis).
-# Jamie, 2026-12-03: "Draw them"; then, from the style rounds (variants/50, 51): "Let's go with 03 B. Network with
+# Jamie, 2026-12-03: "Draw them"; then, from the style rounds (design variants 50, 51): "Let's go with 03 B. Network with
 # curves (refined 10): node-coloured links, dots, labels above — plain ... but maybe track the multiplying amounts
 # more?" -> network of every option joined to every option at the next node, no highlighted path, with the running
 # number of specifications under each node. Nodes are read from the fns.R grid and checked against the saved results,
 # so the diagrams cannot drift from the analysis. Run from the project root.
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages(library(ggplot2))
-o <- "output"; rd <- function(f) read.csv(file.path(o, f))
+source("analysis/helpers/paths.R"); rd <- function(f) read.csv(out_path(f))
 
 # ---- checks: the grid and the saved results agree with the diagrams -----------------------------
 pg <- filter(grid, primary)
@@ -57,11 +57,11 @@ g1 <- net_fig(P7, "Decision nodes of the primary multiverse",
   "Every option is joined to every option at the next node; any route from left to right is one specification. Numbers below: specifications so far.",
   "Age, sex and puberty are in every model · effect = partial r for stress · amygdala and hippocampus analysed separately (1,152 in all) · N = 187",
   "per region")
-ggsave(file.path(o, "decision_nodes_primary.png"), g1, width = 12, height = 6.4, dpi = 300, bg = "white")
+ggsave(out_path("decision_nodes_primary.png"), g1, width = 12, height = 6.4, dpi = 300, bg = "white")
 
 g2 <- net_fig(c(list(S6), P7), "Decision nodes of the secondary analysis",
   "Each of six STRAIN scores replaces total severity in every primary specification. Numbers below: specifications so far.",
   "Scores are nested (total = acute + chronic), so the six are not independent tests · same participants and model as the primary analysis · N = 187",
   "per region")
-ggsave(file.path(o, "decision_nodes_secondary.png"), g2, width = 13.5, height = 6.6, dpi = 300, bg = "white")
+ggsave(out_path("decision_nodes_secondary.png"), g2, width = 13.5, height = 6.6, dpi = 300, bg = "white")
 cat("49 done\n")

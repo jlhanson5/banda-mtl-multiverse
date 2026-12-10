@@ -11,8 +11,8 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
-out_dir <- "output"
+source("analysis/helpers/fns.R")
+source("analysis/helpers/paths.R")
 
 iq <- read.delim("data/nda_raw/wasi201.txt", stringsAsFactors = FALSE)[-1, ] %>%
   filter(respondent == "Child", visit == "T1") %>%
@@ -35,7 +35,7 @@ spec_covs <- base_spec_covs;                                   r0 <- fit_all("wi
 spec_covs <- function(s) c(base_spec_covs(s), "iq_sumT");      r1 <- fit_all("with IQ")
 spec_covs <- base_spec_covs
 res <- bind_rows(r0, r1)
-write.csv(res %>% select(-formula), file.path(out_dir, "iq_results.csv"), row.names = FALSE)
+write.csv(res %>% select(-formula), out_path("iq_results.csv"), row.names = FALSE)
 
 ref <- r0 %>% transmute(spec_id, pr0 = partial_r, sig0 = p < .05)
 summ <- bind_rows(
@@ -49,6 +49,6 @@ summ <- bind_rows(
             n_sig_verdict_differs = sum((p < .05) != sig0), .groups = "drop") %>%
   mutate(side = factor(side, c("All", "Left", "Right", "Total"))) %>%
   arrange(region, side, desc(analysis))
-write.csv(summ, file.path(out_dir, "iq_summary.csv"), row.names = FALSE)
-write.csv(desc, file.path(out_dir, "iq_descriptives.csv"), row.names = FALSE)
+write.csv(summ, out_path("iq_summary.csv"), row.names = FALSE)
+write.csv(desc, out_path("iq_descriptives.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)

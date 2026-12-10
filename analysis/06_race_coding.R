@@ -10,8 +10,8 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
-out_dir <- "output"
+source("analysis/helpers/fns.R")
+source("analysis/helpers/paths.R")
 
 recode_race <- function(df, coding) {
   df$race_cat <- switch(coding,
@@ -34,7 +34,7 @@ res <- imap_dfr(samples, function(df, sname) {
       mutate(coding = coding, sample = sname)
   })
 })
-write.csv(res, file.path(out_dir, "race_coding_results.csv"), row.names = FALSE)
+write.csv(res, out_path("race_coding_results.csv"), row.names = FALSE)
 
 ref3 <- res %>% filter(coding == "three") %>% transmute(sample, spec_id, pr3 = partial_r, sig3 = p < .05)
 summ <- res %>% left_join(ref3, by = c("sample", "spec_id")) %>%
@@ -45,5 +45,5 @@ summ <- res %>% left_join(ref3, by = c("sample", "spec_id")) %>%
             n_sig_verdict_differs = sum((p < .05) != sig3), .groups = "drop") %>%
   mutate(coding = factor(coding, levels = c("binary", "three", "detailed"))) %>%
   arrange(sample, region, coding)
-write.csv(summ, file.path(out_dir, "race_coding_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("race_coding_summary.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)

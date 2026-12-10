@@ -7,8 +7,8 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
-out_dir <- "output"
+source("analysis/helpers/fns.R")
+source("analysis/helpers/paths.R")
 
 specs <- grid %>% filter(primary)
 fit_all <- function(g, label) g %>% split(.$spec_id) %>%
@@ -16,7 +16,7 @@ fit_all <- function(g, label) g %>% split(.$spec_id) %>%
   left_join(g, by = "spec_id") %>% mutate(puberty_adj = label)
 res <- bind_rows(fit_all(specs, "with puberty (primary)"),
                  fit_all(specs %>% mutate(puberty = FALSE), "without puberty"))
-write.csv(res, file.path(out_dir, "puberty_sensitivity_results.csv"), row.names = FALSE)
+write.csv(res, out_path("puberty_sensitivity_results.csv"), row.names = FALSE)
 
 ref <- res %>% filter(puberty_adj == "with puberty (primary)") %>%
   transmute(spec_id, pr_in = partial_r, sig_in = p < .05)
@@ -28,5 +28,5 @@ summ <- res %>% left_join(ref, by = "spec_id") %>%
             n_sig_verdict_differs = sum((p < .05) != sig_in), .groups = "drop") %>%
   mutate(side = factor(side, c("Left", "Right", "Total"))) %>%
   arrange(region, side, puberty_adj)
-write.csv(summ, file.path(out_dir, "puberty_sensitivity_summary.csv"), row.names = FALSE)
+write.csv(summ, out_path("puberty_sensitivity_summary.csv"), row.names = FALSE)
 print(as.data.frame(summ), digits = 3)

@@ -26,15 +26,14 @@
 # =============================================================================
 
 source("analysis/00_data.R")
-source("analysis/fns.R")
+source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
 
 suppressPackageStartupMessages(library(parallel))
 RNGkind("L'Ecuyer-CMRG"); set.seed(20261202)   # reproducible across cores
 B       <- 2000
 n_cores <- max(1, detectCores() - 1)
-out_dir <- "output"
-dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+source("analysis/helpers/paths.R")
 
 prim_grid <- grid %>% filter(primary)
 n  <- nrow(data_common)
@@ -64,7 +63,7 @@ fwl <- function(p, x) {
 stopifnot(all(map_lgl(pre, ~ identical(nrow(data_common), length(.x$x)))))
 obs <- map_dfr(pre, function(p) { r <- fwl(p, p$x); tibble(spec_id = p$spec_id, beta = r[["beta"]], t = r[["t"]], p = r[["p"]], partial_r = r[["pr"]]) }) %>%
   left_join(prim_grid, by = "spec_id")
-core <- read.csv(file.path(out_dir, "core_multiverse_results.csv")) %>%
+core <- read.csv(out_path("core_multiverse_results.csv")) %>%
   filter(sample == "common", primary)
 chk  <- inner_join(obs, core, by = "spec_id", suffix = c("", ".lm"))
 stopifnot(nrow(chk) == nrow(obs),
@@ -91,7 +90,7 @@ perm_one <- function(b) {
 }
 perm_stats <- bind_rows(mclapply(seq_len(B), perm_one, mc.cores = n_cores,
                                  mc.set.seed = TRUE))
-write.csv(perm_stats, file.path(out_dir, "permutation_null_stats.csv"), row.names = FALSE)
+write.csv(perm_stats, out_path("permutation_null_stats.csv"), row.names = FALSE)
 
 perm_p <- obs_stats %>%
   left_join(perm_stats, by = "region", suffix = c("", ".null")) %>%
@@ -105,7 +104,7 @@ perm_p <- obs_stats %>%
     p_n_neg       = (1 + sum(n_neg.null >= n_neg)) / (1 + B),
     .groups = "drop")
 
-write.csv(perm_p, file.path(out_dir, "permutation_test_summary.csv"), row.names = FALSE)
+write.csv(perm_p, out_path("permutation_test_summary.csv"), row.names = FALSE)
 cat("\n== Permutation test (B =", B, ")\n"); print(as.data.frame(perm_p), digits = 3)
 
 # Null-distribution figure
@@ -124,7 +123,7 @@ pl <- perm_stats %>%
   labs(x = NULL, y = "Permutations",
        title = paste0("Observed (red) vs. permutation null (", B, " shuffles of stress)")) +
   theme_bw(base_size = 11)
-ggsave(file.path(out_dir, "permutation_null.png"), pl, width = 9, height = 6, dpi = 300)
+ggsave(out_path("permutation_null.png"), pl, width = 9, height = 6, dpi = 300)
 
 # --- B2: variance decomposition -----------------------------------------------
 vd <- obs %>% group_by(region) %>% group_modify(function(d, k) {
@@ -138,8 +137,8 @@ vd <- obs %>% group_by(region) %>% group_modify(function(d, k) {
                        transform = "Stress transform", Residuals = "Interactions"),
          pct_variance = 100 * ss / sum(ss))
 }) %>% ungroup()
-write.csv(vd, file.path(out_dir, "variance_decomposition.csv"), row.names = FALSE)
+write.csv(vd, out_path("variance_decomposition.csv"), row.names = FALSE)
 cat("\n== Variance in partial r explained by each decision node (%)\n")
 print(as.data.frame(vd %>% pivot_wider(names_from = region, values_from = pct_variance)), digits = 3)
 
-writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo_inference.txt"))
+writeLines(capture.output(sessionInfo()), out_path("sessionInfo_inference.txt"))
