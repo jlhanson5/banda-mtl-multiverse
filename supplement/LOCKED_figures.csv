@@ -1,5 +1,5 @@
 "provisional_no","file","figure","drawn_by","sha256","locked"
-"S1","flow_diagram.png","Participant flow","analysis/18_flow_diagram.R","426517d9bf37d932e0cc64fec53787a703ce26321a0dff452b60220e2b85bdbf","2026-12-03"
+"S1","flow_diagram.png","Participant flow","analysis/18_flow_diagram.R","a39fe07e741b2196b50d08ea38225a2bb7b46399d911d6ad6efba01b3f135df6","2026-12-03"
 "S2","strain_intercorrelations.png","STRAIN score intercorrelations (Pearson lower, Spearman upper)","analysis/35_supplement_reviewer_figs.R","e79cc60ed7f7c32ee9531d181270acfa700f714119a5bd343ae36b6fefc0de7e","2026-12-03"
 "S3","headsize_pct_sig.png","% of specifications with p < .05 by head-size option","analysis/36_supplement_group_headsize.R","1203d79b23108028281d11ef03cb238b2e17e85815892f22b91666c0b5995282","2026-12-03"
 "S4","cat12_change.png","Change in partial r when CAT12 is added","analysis/35_supplement_reviewer_figs.R","ba4c201ecb91a66de266eef68c24583c64fb552afee83121c91861deb55e678f","2026-12-03"

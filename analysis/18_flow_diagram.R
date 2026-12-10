@@ -55,7 +55,7 @@ side <- tibble(
   x = c(-1.6, 1.6),
   label = c(
     sprintf("Sensitivity: available-case\neach model uses everyone with its\nvariables (N = %d to %d)", nrow(b4), n_avail_max),
-    sprintf("Sensitivity: multiple imputation\n*covariates imputed for these %d\n(N = %d; Table S-P)", nrow(b1) - nrow(b4), nrow(b1))))
+    sprintf("Sensitivity: multiple imputation\n*covariates imputed for these %d\n(N = %d; Table S14)", nrow(b1) - nrow(b4), nrow(b1))))
 
 bw <- 3.1; bh <- .62; ex <- 3.7; ew <- 2.5
 p <- ggplot() +
