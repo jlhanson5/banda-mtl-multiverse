@@ -26,11 +26,11 @@ No participant-level data are included. Two columns that named the single most i
 
 ## Data
 
-The data come from the Boston Adolescent Neuroimaging of Depression and Anxiety (BANDA) study, released through the NIMH Data Archive (NDA). Access requires an approved NDA Data Use Certification. Place the files below in `data/`, which is git-ignored.
+The data come from the Boston Adolescent Neuroimaging of Depression and Anxiety (BANDA) study, released through the NIMH Data Archive (NDA). The BANDA team released the structural images; FreeSurfer processing was run by the authors of this paper, not by the BANDA team, so the volumes used here are not part of the BANDA release. Access requires an approved NDA Data Use Certification. Place the files below in `data/`, which is git-ignored.
 
 `data/` (prepared files):
 
-- `BANDA_aseg_stats.txt` — FreeSurfer 7.1 `aseg` volumes, one row per participant
+- `BANDA_aseg_stats.txt` — FreeSurfer 7.1 `aseg` volumes, one row per participant (processed by the authors)
 - `BANDA_CAT12_Grades.csv` — CAT12 image-quality grades
 - `demographics02_edited.txt`, `ndar_subject01_edited.txt`, `strain01_edited.txt`, `tanner_sms01_edited.txt` — the NDA structures of the same names after cleaning (the NDA description row is removed, and some files are re-saved as CSV or have rows dropped)
 
