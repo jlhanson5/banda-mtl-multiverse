@@ -4,9 +4,13 @@
 # Inputs: supplement/supplement_tables_revised.md (Tables S1-S18, 38_tables.R); figure captions from the
 # "## Supplementary figures" section of supplement/figure_captions.md; locked PNGs checked against supplement/LOCKED_figures.csv.
 # Output: supplement/Supplementary_Material.docx (portrait front matter and figures, landscape tables).
+# 2026-12-10 (Jamie: "New section, append S19 (Recommended)"): Supplementary Results text from supplement/supplementary_results.md
+# (the long Results paragraphs cut from the main text) and old main-text Table 2 (output/main_tables/table2.md) appended as Table S19.
+# Final numbers: tools/renumber_supp.py renumbers every table and figure in order of first citation.
 import csv, hashlib, re, subprocess, sys, zipfile, shutil, struct
 sys.path.insert(0, "tools")
 from build_table_docs import fit_table
+from renumber_supp import renum   # 2026-12-10: "Renumber by first citation (Recommended)"
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "supplement/Supplementary_Material.docx"
 MD = "supplement/supplement_final.md"
@@ -16,8 +20,22 @@ AUTHORS = "Parnika Sivakumar & Jamie Hanson"
 # ---------------------------------------------------------------- tables
 tl = open("supplement/supplement_tables_revised.md", encoding="utf-8").read().split("\n")
 tl = tl[next(i for i, l in enumerate(tl) if l.startswith("## Table S")):]
+t2 = open("output/main_tables/table2.md", encoding="utf-8").read().strip().split("\n")
+assert t2[0] == "Table 2. Stress-volume associations and clinical status", t2[0]
+tl += ["", "## Table S19. Stress-volume associations and clinical status (Table 2 in the submitted manuscript)"] + t2[1:]
 tables = [re.match(r"## (Table S\d+)\. (.*)", l).groups() for l in tl if l.startswith("## Table S")]
-assert [t[0] for t in tables] == [f"Table S{i}" for i in range(1, 19)], tables
+assert [t[0] for t in tables] == [f"Table S{i}" for i in range(1, 20)], tables
+results = [renum(l) for l in open("supplement/supplementary_results.md", encoding="utf-8").read().strip().split("\n")]
+# renumber: split into one block per table, rewrite every citation, sort by the new number
+blocks, cur = [], None
+for l in tl:
+    if l.startswith("## Table S"):
+        cur = []; blocks.append(cur)
+    cur.append(renum(l))
+blocks.sort(key=lambda b: int(re.match(r"## Table S(\d+)\.", b[0]).group(1)))
+tl = [l for b in blocks for l in b + [""]]   # blank line keeps each heading its own paragraph
+tables = [re.match(r"## (Table S\d+)\. (.*)", l).groups() for l in tl if l.startswith("## Table S")]
+assert [t[0] for t in tables] == [f"Table S{i}" for i in range(1, 20)], tables
 
 # ---------------------------------------------------------------- figures
 sm = open("supplement/figure_captions.md", encoding="utf-8").read()
@@ -33,15 +51,20 @@ figs = re.findall(r"\*\*(Figure S(\d+))\. ([^*]+?)\*\*(.*?)\n\n!\[[^\]]*\]\(([^)
 assert [int(f[1]) for f in figs] == list(range(1, 16)), [f[1] for f in figs]
 
 lock = {r["provisional_no"]: r for r in csv.DictReader(open("supplement/LOCKED_figures.csv"))}
-fig_blocks = []
+fig_blocks, new_figs = [], []
 for label, n, title, caption, png in figs:
     row = lock[f"S{n}"]
     assert row["file"] == png, (n, png, row["file"])
     assert hashlib.sha256(open(f"supplement/{png}", "rb").read()).hexdigest() == row["sha256"], f"checksum S{n}"
     w, h = struct.unpack(">II", open(f"supplement/{png}", "rb").read()[16:24])
     width = min(6.5, 5.8 * w / h)                                   # image at most 5.8 in tall, so caption + image fit one page
-    fig_blocks += [f"## {label}. {title.rstrip('.')}", "", caption.strip(), "",
-                   f"![](supplement/{png}){{width={width:.2f}in}}", ""]
+    new = renum(label); title, caption = renum(title), renum(caption)
+    new_figs.append((new, int(new[8:]), title))
+    fig_blocks.append((int(new[8:]), [f"## {new}. {title.rstrip('.')}", "", caption.strip(), "",
+                   f"![](supplement/{png}){{width={width:.2f}in}}", ""]))
+fig_blocks = [l for _, b in sorted(fig_blocks) for l in b]
+figs = sorted(new_figs, key=lambda f: f[1])
+assert [f[1] for f in figs] == list(range(1, 16))
 
 # ---------------------------------------------------------------- assemble
 title_of = lambda s: s.rstrip(".")
@@ -50,9 +73,9 @@ md = [f"# Supplementary Material", "", f"**{TITLE}**", "", AUTHORS, "",
       "standard error, partial *r* with 95% CI, *p* and the options at each decision node) are in the project's GitHub "
       "repository (https://github.com/jlhanson5/banda-mtl-multiverse): `TableS_full_multiverse_common_sample.csv` (N = 187) and "
       "`TableS_full_multiverse_available_case.csv` (each model fitted to everyone with data for its variables).", "",
-      "## Contents", "", "**Supplementary Tables**", ""]
+      "## Contents", "", "**Supplementary Results**", "", "**Supplementary Tables**", ""]
 md += [f"{t}. {title_of(x)}  " for t, x in tables] + ["", "**Supplementary Figures**", ""]
-md += [f"{f[0]}. {title_of(f[2])}  " for f in figs] + ["", "SECTION-PORTRAIT", "",
+md += [f"{f[0]}. {title_of(f[2])}  " for f in figs] + [""] + results + ["", "SECTION-PORTRAIT", "",
        "# Supplementary Tables", ""]
 md += tl + ["", "SECTION-LANDSCAPE", "", "# Supplementary Figures", ""] + fig_blocks
 open(MD, "w", encoding="utf-8").write("\n".join(md) + "\n")
@@ -82,7 +105,9 @@ with zipfile.ZipFile(tmp) as zin, zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED
                     p = p.replace('<w:pStyle w:val="Heading2" />', '<w:pStyle w:val="Heading2" /><w:pageBreakBefore />', 1)
                 return p
             s = re.sub(r"<w:p>(?:(?!</w:p>).)*?Heading2.*?</w:p>", brk, s, flags=re.S)
-            assert s.count("<w:pageBreakBefore />") == 17 + 14, s.count("<w:pageBreakBefore />")
+            s, n = re.subn(r'(<w:pStyle w:val="Heading1" />)((?:(?!</w:p>).)*?Supplementary Results</w:t>)', r"\1<w:pageBreakBefore />\2", s, count=1, flags=re.S)
+            assert n == 1, "Supplementary Results heading"
+            assert s.count("<w:pageBreakBefore />") == 1 + 18 + 14, s.count("<w:pageBreakBefore />")
             s = re.sub(r"<w:tbl>.*?</w:tbl>", lambda m: fit_table(m.group(0)), s, flags=re.S)
             s = s.replace("<w:trPr><w:tblHeader w:val=\"on\" />", "<w:trPr><w:cantSplit /><w:tblHeader w:val=\"on\" />")   # header repeats on each page
             s = re.sub(r"<w:tr>(?!<w:trPr>)", "<w:tr><w:trPr><w:cantSplit /></w:trPr>", s)       # rows never split

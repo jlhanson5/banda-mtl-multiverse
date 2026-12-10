@@ -16,7 +16,7 @@ The analysis fits every defensible combination of analytic choices (stress measu
 | `output/` | Model-level results (CSV), logs and figure PNGs written by `analysis/`. |
 | `output/main_tables/` | Main-text tables (Markdown and Word). |
 | `figures/` | Final main and supplementary figures. `figures/INDEX.csv` maps each figure to the script that draws it, with a SHA-256 checksum. |
-| `supplement/` | The Supplementary Material (`Supplementary_Material.docx`), its figures, and the full multiverse results (`TableS_full_multiverse_*.csv`). `supplement_tables_map.csv` maps the final table numbers to their working names. |
+| `supplement/` | The Supplementary Material (`Supplementary_Material.docx`), its figures, and the full multiverse results (`TableS_full_multiverse_*.csv`). `supplement_tables_map.csv` maps the final table numbers to their working names. Tables and figures are numbered in order of first citation; `tools/renumber_supp.py` holds the mapping from the build order. |
 | `submitted/` | Model-level results from the originally submitted analysis, used by `checks/verify_core_vs_original.R`. |
 
 No participant-level data are included. Two columns that named the single most influential participant and their stress score were removed from `output/influence_cooks.csv` and `output/tail_leave_one_out.csv`, and from the scripts that write them (`04_influence.R`, `05_tail_alternatives.R`), to comply with NDA data use terms.
