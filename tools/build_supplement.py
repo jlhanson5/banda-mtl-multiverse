@@ -10,7 +10,8 @@
 import csv, hashlib, re, subprocess, sys, zipfile, shutil, struct
 sys.path.insert(0, "tools")
 from build_table_docs import fit_table
-from renumber_supp import renum   # 2026-12-10: "Renumber by first citation (Recommended)"
+from renumber_supp import renum
+import ms_style   # 2026-12-10: "Make the supplement's formatting the same, as the main manuscript"   # 2026-12-10: "Renumber by first citation (Recommended)"
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "supplement/Supplementary_Material.docx"
 MD = "supplement/supplement_final.md"
@@ -87,8 +88,10 @@ MARG = '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:hea
 PORT = f'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/>{MARG}</w:sectPr>'
 LAND = ('<w:sectPr><w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>'
         '<w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>')
-with zipfile.ZipFile(tmp) as zin, zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zout:
-    for it in zin.infolist():
+files = {}
+with zipfile.ZipFile(tmp) as zin:
+    infos = zin.infolist()
+    for it in infos:
         b = zin.read(it.filename)
         if it.filename == "word/document.xml":
             s = b.decode("utf-8")
@@ -111,7 +114,12 @@ with zipfile.ZipFile(tmp) as zin, zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED
             s = re.sub(r"<w:tbl>.*?</w:tbl>", lambda m: fit_table(m.group(0)), s, flags=re.S)
             s = s.replace("<w:trPr><w:tblHeader w:val=\"on\" />", "<w:trPr><w:cantSplit /><w:tblHeader w:val=\"on\" />")   # header repeats on each page
             s = re.sub(r"<w:tr>(?!<w:trPr>)", "<w:tr><w:trPr><w:cantSplit /></w:trPr>", s)       # rows never split
+            s = ms_style.document(s)
             b = s.encode("utf-8")
-        zout.writestr(it, b)
+        files[it.filename] = b
+files = ms_style.package(files)
+with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as zout:
+    for name, b in files.items():
+        zout.writestr(name, b)
 import os; os.remove(tmp)
 print(f"{len(tables)} tables, {len(figs)} figures (checksums verified) ->", OUT)
