@@ -25,7 +25,7 @@ g <- ggplot(cr, aes(partial_r, score)) +
   scale_colour_manual(values = pal, guide = "none") + scale_fill_manual(values = pal, guide = "none") +
   scale_x_continuous(breaks = c(-.4, -.2, 0, .2), labels = c("-.4", "-.2", "0", ".2")) +
   labs(x = "Partial r (95% CI)", y = NULL,
-       title = "Childhood stress (STRAIN core scores) and amygdala and hippocampal volume",
+       title = "Lifetime stress (STRAIN core scores) and amygdala and hippocampal volume",
        subtitle = paste0("Partial r with 95% CI, adjusted for age, sex, puberty and eTIV. N = 187. Dotted = approximate p = .05.\n",
                          "Coloured = p < .05; grey = p ≥ .05; ringed = also survives FDR (across all 108 expanded-STRAIN models per region).")) +
   theme_minimal(base_size = 10) +
