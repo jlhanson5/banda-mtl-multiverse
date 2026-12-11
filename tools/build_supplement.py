@@ -72,8 +72,8 @@ title_of = lambda s: s.rstrip(".")
 md = [f"# Supplementary Material", "", f"**{TITLE}**", "", AUTHORS, "",
       "Per-specification results for every model in the primary multiverse (576 specifications per region; estimate, "
       "standard error, partial *r* with 95% CI, *p* and the options at each decision node) are in the project's GitHub "
-      "repository (https://github.com/jlhanson5/banda-mtl-multiverse): `TableS_full_multiverse_common_sample.csv` (N = 187) and "
-      "`TableS_full_multiverse_available_case.csv` (each model fitted to everyone with data for its variables).", "",
+      "repository (https://github.com/jlhanson5/banda-mtl-multiverse): `all_specifications_N187.csv` (N = 187) and "
+      "`all_specifications_available_case.csv` (each model fitted to everyone with data for its variables).", "",
       "## Contents", "", "**Supplementary Results**", "", "**Supplementary Tables**", ""]
 md += [f"{t}. {title_of(x)}  " for t, x in tables] + ["", "**Supplementary Figures**", ""]
 md += [f"{f[0]}. {title_of(f[2])}  " for f in figs] + [""] + results + ["", "SECTION-PORTRAIT", "",

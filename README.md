@@ -6,6 +6,14 @@ The analysis fits every defensible combination of analytic choices (stress measu
 
 ## What is here
 
+**Results for every specification** are in two files at the top of the repository:
+
+- `all_specifications_N187.csv`: every model in the primary multiverse (576 specifications per region), each fitted to the same 187 participants. These are the results reported in the paper.
+- `all_specifications_available_case.csv`: the same models, each fitted to everyone with data for its variables (N = 187 to 194).
+
+Each row gives the estimate, standard error, partial r with its 95% CI, p, N and the option chosen at each decision node.
+
+
 | Folder | Contents |
 |---|---|
 | `analysis/` | The analysis scripts, `00` to `38`, numbered in run order. `00_data.R` builds the analytic sample. |
@@ -18,7 +26,7 @@ The analysis fits every defensible combination of analytic choices (stress measu
 | `output/logs/` | Run logs and R session information. |
 | `figures/` | Final main and supplementary figures. `figures/INDEX.csv` maps each figure to the script that draws it, with a SHA-256 checksum. |
 | `supplement/` | The Supplementary Material (`Supplementary_Material.docx`). Tables and figures are numbered in order of first citation; `tools/renumber_supp.py` holds the mapping from the build order. |
-| `supplement/tables/` | The full multiverse results (`TableS_full_multiverse_*.csv`), the supplementary tables in Markdown and Word, and `supplement_tables_map.csv`, which maps the final table numbers to their working names. |
+| `supplement/tables/` | The supplementary tables in Markdown and Word, and `supplement_tables_map.csv`, which maps the final table numbers to their working names. |
 | `supplement/build/` | Sources for the supplement: the Supplementary Results text, figure captions, the figure PNGs and `LOCKED_figures.csv` (their checksums). |
 | `submitted/` | Model-level results from the originally submitted analysis (384 specifications per region, stress as the outcome, sample size varying by model). They are kept for comparison and read by `checks/01_verify_core_vs_original.R` and `checks/02_decompose_sig_drop.R`. |
 
@@ -63,4 +71,4 @@ Software: R 4.6.2 with dplyr 1.2.1, tidyr 1.3.2, purrr 1.2.2, readr 2.2.0, broom
 
 ## License
 
-Code is released under the MIT License (`LICENSE`). Results, figures and the supplement (`output/`, `figures/`, `supplement/`, `submitted/`) are released under CC BY 4.0 (`LICENSE-outputs`). The BANDA data are not covered by either license and remain under NDA terms.
+Code is released under the MIT License (`LICENSE`). Results, figures and the supplement (`all_specifications_*.csv`, `output/`, `figures/`, `supplement/`, `submitted/`) are released under CC BY 4.0 (`LICENSE-outputs`). The BANDA data are not covered by either license and remain under NDA terms.
