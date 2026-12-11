@@ -74,5 +74,8 @@ for (reg in c("Amygdala", "Hippocampus")) {
 }
 file.copy(out_path("figure_speccurve_perm_amygdala.png"), out_path("figure1_speccurve_amygdala.png"), overwrite = TRUE)
 file.copy(out_path("figure_speccurve_perm_hippocampus.png"), out_path("figure2_speccurve_hippocampus.png"), overwrite = TRUE)
+# Vector PDFs of Figures 1-2 (same size as the PNGs) for journal upload
+ggsave(out_path("figure1_speccurve_amygdala.pdf"), fig12("Amygdala"), width = 13.5, height = 8.9, device = pdf_device)
+ggsave(out_path("figure2_speccurve_hippocampus.pdf"), fig12("Hippocampus"), width = 13.5, height = 8.9, device = pdf_device)
 cat("Main text: Figure 1 = amygdala, Figure 2 = hippocampus\n")
 }

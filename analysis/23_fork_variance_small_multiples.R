@@ -120,3 +120,5 @@ save(p5, "fork_variance_sm5_grouped.png", h = 4.4)
 message("Wrote fork_variance_sm1-sm5")
 # sm3 is main-text Figure 3
 file.copy(out_path("fork_variance_sm3_track.png"), out_path("figure3_fork_variance.png"), overwrite = TRUE)
+# Vector PDF of Figure 3 (same size as the PNG) for journal upload
+ggsave(out_path("figure3_fork_variance.pdf"), p3, width = 9, height = 3.8, device = pdf_device)

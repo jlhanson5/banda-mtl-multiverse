@@ -36,7 +36,7 @@ Each row gives the estimate, standard error, partial r with its 95% CI, p, N and
 | `output/figures/` | Figure PNGs as drawn, before copying to `figures/`. |
 | `output/tables/` | Table 1, and the clinical-status table that became Supplementary Table S1 (built as `table2`). |
 | `output/logs/` | Run logs and R session information. |
-| `figures/` | Final main and supplementary figures. `figures/INDEX.csv` maps each figure to the script that draws it, with a SHA-256 checksum. |
+| `figures/` | Final main and supplementary figures. Main-text Figures 1–4 are also given as vector PDFs (`figures/main/*.pdf`). `figures/INDEX.csv` maps each figure to the script that draws it, with a SHA-256 checksum of the PNG. |
 | `supplement/` | The Supplementary Material (`Supplementary_Material.docx`). Tables and figures are numbered in order of first citation. The scripts and source files use earlier, provisional numbers; `tools/renumber_supp.py` converts them when the supplement is built, and `supplement/tables/supplement_tables_map.csv` and `supplement/build/LOCKED_figures.csv` list both. |
 | `supplement/tables/` | The supplementary tables in Markdown and Word, and `supplement_tables_map.csv`, which maps the final table numbers to their working names. |
 | `supplement/build/` | Sources for the supplement: the Supplementary Results text, figure captions, the figure PNGs and `LOCKED_figures.csv` (their checksums). |

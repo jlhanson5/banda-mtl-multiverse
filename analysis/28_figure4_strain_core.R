@@ -34,4 +34,6 @@ g <- ggplot(cr, aes(partial_r, score)) +
         strip.text = element_text(face = "bold", size = 9.5), strip.text.y = element_text(angle = 0),
         panel.spacing = unit(.9, "lines"))
 ggsave(out_path("figure4_strain_core_forest.png"), g, width = 9, height = 6, dpi = 300, bg = "white")
+# Vector PDF of Figure 4 (same size as the PNG) for journal upload
+ggsave(out_path("figure4_strain_core_forest.pdf"), g, width = 9, height = 6, device = pdf_device)
 cat("Wrote", out_path("figure4_strain_core_forest.png"), "\n")
