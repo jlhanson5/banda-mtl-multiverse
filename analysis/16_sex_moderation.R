@@ -1,6 +1,6 @@
 # =============================================================================
 # 16_sex_moderation.R  —  Supplementary check: does sex moderate the
-# stress-volume association? (Jamie, 2026-12-02: sex as moderator, supplement)
+# stress-volume association? (supplement)
 # Run from the project root.
 #
 # For every primary specification (576 per region), on the common sample:

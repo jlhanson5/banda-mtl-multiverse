@@ -5,19 +5,17 @@
 #   meas: the 36 scores (var, label, family, metric)
 
 suppressPackageStartupMessages(library(patchwork))
-# Jamie, 2026-12-03: "let's not worry about max T" -> "Yes, FDR only": every figure marks BH FDR
+# Every figure marks BH FDR
 # (q < .05 across the 108 models per region) as the only correction. p_maxT stays in the CSVs.
 sig_levels <- c("FDR q < .05", "p < .05 (uncorrected)", "p ≥ .05")
 sig_cols <- c(`FDR q < .05` = "#c0392b", `p < .05 (uncorrected)` = "#eba29d", `p ≥ .05` = "grey70")
 sig_tier <- function(p, p_fdr, ...) factor(case_when(
   p_fdr < .05 ~ sig_levels[1], p < .05 ~ sig_levels[2], TRUE ~ sig_levels[3]), sig_levels)
 
-# Heatmap of all 216 models. Jamie, 2026-12-03: "make it a double line and a single line
-# instead of the thick/er boxes" -> ruled "Double = corrected, single = p < .05":
+# Heatmap of all 216 models (Supplementary Figure S6):
 # single box = p < .05 uncorrected only; double box = also survives FDR (max-T dropped).
-# Jamie, 2026-12-03 (Figure 4): ruled "Region shades" (amygdala red, hippocampus orange, darker =
-# more negative r, zero/positive grey, to match Figures 1-3), "Match title style" and "Clearer
-# correction marks" (heavier double box plus bold numbers; the single/double meaning is unchanged).
+# Region shades (amygdala red, hippocampus orange, darker = more negative r, zero/positive grey) match
+# main Figures 1, 2 and 4; the FDR double box is drawn heavier, with bold numbers.
 reg_col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230")
 r_max <- .3                                          # shade saturates at r = -.30
 shade <- function(r, region) {
@@ -65,14 +63,13 @@ strain_heatmap <- function(res, meas, title = "Expanded STRAIN analysis: every s
   g / (plot_spacer() + key + plot_spacer() + plot_layout(widths = c(1, 2.2, 1))) + plot_layout(heights = c(1, .035))
 }
 
-# Ranked curve vs permutation envelope. Jamie, 2026-12-03: "Shouldn't the partial r have
-# a confidence interval around them" -> each model's 95% CI drawn as a vertical line.
+# Ranked curve vs permutation envelope; each model's 95% CI drawn as a vertical line.
 strain_curve <- function(res, null_curve, perm_overall,
                          title = "Expanded STRAIN analysis: ranked results vs. what chance produces") {
   cv <- res %>% group_by(region) %>% arrange(partial_r, .by_group = TRUE) %>%
     mutate(rank = row_number()) %>% ungroup() %>% mutate(sig = sig_tier(p, p_fdr))
   lab_curve <- perm_overall %>% transmute(region, lab = sprintf(
-    "Observed median r = %.3f (perm p = %.3f)\n%d of 108 models p < .05 (perm p = %.3f)",
+    "Observed median r = %.3f (perm p = %.3f)\n%d of 108 models negative with p < .05 (perm p = %.3f)",
     median_pr, p_median_pr, n_sig_neg, p_n_sig_neg))
   ggplot(cv, aes(rank, partial_r)) +
     geom_ribbon(data = null_curve, aes(rank, ymin = lo, ymax = hi), inherit.aes = FALSE, fill = "grey88") +

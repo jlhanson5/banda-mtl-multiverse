@@ -1,11 +1,11 @@
 # =============================================================================
 # 04_influence.R  —  Is the stress-volume association carried by a few
-# high-stress participants? (Motivated by the log-stress fork, which weakens
-# the effect; relevant to R1.7, R2.3)
+# high-stress participants? (Motivated by the log transform of stress, which
+# weakens the effect; see 05)
 # Run from the repository root:  Rscript analysis/04_influence.R
 #
 #   A. Robust regression: every specification refit with MM-estimation
-#      (robustbase::lmrob, default 95% efficiency) and compared with OLS.
+#      (robustbase::lmrob, setting = "KS2014") and compared with OLS.
 #   B. Cook's distance on reference specifications (each ROI; eTIV covariate
 #      + all optional covariates; raw stress; no diagnostic group):
 #      who exceeds 4/n, where they sit on stress, and the refit without them.
@@ -71,7 +71,7 @@ cook <- ref %>% split(.$spec_id) %>% map_dfr(function(s) {
          # Public copy: the ID and stress score of the most influential participant are not written (NDA data use terms).
 })
 write.csv(cook, out_path("influence_cooks.csv"), row.names = FALSE)
-cat("\n== B. Cook's D (> 4/n) on reference specs (eTIV cov + all covariates, raw)\n")
+cat("\n== B. Cook's D (> 4/n) on reference specs (eTIV cov + all optional covariates except diagnostic group, raw)\n")
 print(as.data.frame(cook), digits = 3)
 
 # --- C. Trim the highest-stress participants and rerun ----------------------
@@ -126,7 +126,7 @@ p <- ggplot(pts, aes(stress, adj_vol)) +
        title = "Stress and volume: linear fit (red), loess (dashed), stress quintile means (blue)",
        subtitle = "Reference specification: eTIV covariate + age, sex, CAT12, race, parental education, puberty") +
   theme_bw(base_size = 10)
-# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
+# Disabled: the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
 if (FALSE) ggsave(out_path("influence_shape.png"), p, width = 10, height = 6.5, dpi = 300)
 
 writeLines(capture.output(sessionInfo()), out_path("sessionInfo_influence.txt"))

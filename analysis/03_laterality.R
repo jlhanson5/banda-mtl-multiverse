@@ -12,7 +12,8 @@
 # that lets covariate effects differ by hemisphere. Checked against 01 below.
 #
 # A mixed model (random intercept per participant) is also fit for the
-# principled reference specification (eTIV covariate + all covariates) as a
+# reference specification (eTIV covariate; CAT12, race, parental education,
+# age, sex, puberty; raw stress; no diagnostic group) as a
 # cross-check in the form R1 suggested.
 # =============================================================================
 
@@ -79,7 +80,7 @@ for (i in seq_len(nrow(ref))) {
     mutate(hemi = factor(hemi))
   f <- reformulate(c("x_z * hemi", L$rhs, "(1 | src_subject_id)"), response = "y_z")
   cf <- summary(lmer(f, data = long))$coefficients
-  cat("\n", s$region, "mixed model (eTIV + all covariates): stress x hemi =",
+  cat("\n", s$region, "mixed model (reference specification): stress x hemi =",
       round(cf["x_z:hemiRight", "Estimate"], 3), ", t =",
       round(cf["x_z:hemiRight", "t value"], 2), "\n")
 }
@@ -98,5 +99,5 @@ p <- ggplot(pd, aes(rank, diff_beta, colour = p < .05)) +
        y = "β left − β right (95% CI)",
        title = "Formal test of hemisphere differences in the stress association") +
   theme_bw(base_size = 11) + theme(legend.position = "top")
-# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
+# Disabled: the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
 if (FALSE) ggsave(out_path("laterality_differences.png"), p, width = 9, height = 5, dpi = 300)

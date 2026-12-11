@@ -328,7 +328,7 @@ Count and severity scores for the core summary (total, acute, chronic), 10 life 
 |Hippocampus |Housing              |Severity |Right              |−.234 [−.366, −.092] |.001   |.035  |
 |Hippocampus |Housing              |Count    |Total              |−.231 [−.364, −.089] |.002   |.035  |
 
-Benjamini-Hochberg FDR (q < .05) across the 108 models per region (36 scores × left, right, total); covariates age, sex, puberty and eTIV; N = 187. 27 amygdala and 5 hippocampal models. Figure 4 and Figure S12 show all models.
+Benjamini-Hochberg FDR (q < .05) across the 108 models per region (36 scores × left, right, total); covariates age, sex, puberty and eTIV; N = 187. 27 amygdala and 5 hippocampal models. Figure S12 shows all models; main-text Figure 4 shows the core scores.
 
 
 ## Table S17. Housing-domain stress

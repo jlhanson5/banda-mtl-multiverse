@@ -2,12 +2,9 @@
 # 13_table1.R  —  Revised Table 1: analytic sample characteristics
 # Run from the project root. Describes the common complete-case sample used in
 # every primary model (N = 187), overall and by diagnostic group, with tests of
-# group differences. Writes output/table1.{csv,md,docx}.
-# 2026-12-04, Jamie: Table 1 "should have some info about clinical groups" -> added
-# CBCL internalizing (parent report, T1) and current K-SADS diagnoses (T1).
-# 2026-12-04, Jamie: "Apply all" (table review) -> full race categories, whole-number %, section headings,
-# age to 1 decimal, K-SADS denominators and a group-rule placeholder in the note.
-# 2026-12-04, Jamie: "Look it up" -> placeholder replaced with the BANDA rule (Hubbard et al., 2020) and the counts that fit it.
+# group differences. Writes output/tables/table1.{csv,md,docx}.
+# Includes CBCL internalizing (parent report, T1) and current K-SADS diagnoses (T1).
+# The table note in the published manuscript was shortened by hand from the note written here.
 # =============================================================================
 
 source("analysis/00_data.R")
@@ -116,7 +113,7 @@ dxn <- d[, grep("^dx_", names(d))]
 den <- function(i) { n <- colSums(!is.na(dxn[i, , drop = FALSE])); if (min(n) == max(n)) min(n) else paste0(min(n), "-", max(n)) }
 dx_den <- paste0("overall ", den(TRUE), "; control ", den(d$phenotype == "Control"), ", anxiety ", den(d$phenotype == "Anxiety"),
                  ", depression ", den(d$phenotype == "Depression"))
-# BANDA group rule (Hubbard et al., 2020, NeuroImage: Clinical 27:102240, section 4.2; looked up 2026-12-04 at Jamie's request).
+# BANDA group rule (Hubbard et al., 2020, NeuroImage: Clinical 27:102240, section 4.2).
 # The shared file has no adjustment-disorder ratings (column empty), so that qualifying diagnosis cannot be checked here.
 dep <- d$phenotype == "Depression"; n_dep <- sum(dep)
 n_dep_q <- sum(dep & (d$dx_mdd %in% TRUE | d$dx_dysthymia %in% TRUE | d$dx_depnos %in% TRUE))

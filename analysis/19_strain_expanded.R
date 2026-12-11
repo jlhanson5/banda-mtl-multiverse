@@ -1,10 +1,10 @@
 # =============================================================================
-# 19_strain_expanded.R  —  Supplementary: expanded STRAIN multiverse
-# Run from the project root. Jamie, 2026-12-02: vary more of the STRAIN
-# scores with a basic, fixed covariate set; supplement only.
+# 19_strain_expanded.R  —  Supplementary: expanded STRAIN analysis
+# Run from the project root. Fits many more STRAIN scores with one basic, fixed
+# covariate set; supplement and main Figure 4.
 #
 # Stress measures (count and severity for each):
-#   core (6)            total / acute / chronic
+#   core (3)            total / acute / chronic
 #   life domains (10)   housing, education, treatment/health, marital/partner,
 #                       financial, legal/crime, other relationships,
 #                       guardian/parent relationships, death, life-threatening
@@ -12,14 +12,14 @@
 #                       entrapment, role change/reversal
 # Work (4% nonzero) and reproduction (0.5% nonzero) domains are omitted:
 # too few exposed participants in this sample to estimate an association.
-# 36 measures x 3 ROI (left / right / total) = 108 models per region.
+# (3 + 10 + 5) x count and severity = 36 measures; 36 measures x 3 ROI (left / right / total) = 108 models per region.
 #
 # Fixed covariates: age, sex, puberty, eTIV (covariate). Raw stress. Common
 # sample (N = 187). Benjamini-Hochberg FDR across the 108 models per region.
 # This is exploratory: the scores overlap heavily (most r = .5-.9 with total
 # severity), so it maps where the association sits, not independent tests.
 #
-# Permutation inference (Jamie, 2026-12-02: "Yes, add both"), B = 2,000, same
+# Permutation inference, B = 2,000, same
 # scheme as 02: each permutation shuffles participants' rows of all 36 scores
 # jointly, so the correlations among scores are kept, and refits all 108
 # models per region.
@@ -164,7 +164,7 @@ cat("\nOverall:\n"); print(res %>% group_by(region) %>% summarise(
   n = n(), median_pr = median(partial_r), pct_neg = 100 * mean(partial_r < 0),
   pct_p = 100 * mean(p < .05), pct_fdr = 100 * mean(p_fdr < .05)))
 
-# --- Figure (function in strain_expanded_figs.R; FDR only, Jamie 2026-12-03) ----------------
+# --- Figure (function in strain_expanded_figs.R; FDR only) ----------------
 source("analysis/helpers/strain_expanded_figs.R")
 pl <- strain_dotplot(res, meas)
 ggsave(out_path("strain_expanded.png"), pl, width = 10, height = 7.5, dpi = 300)
@@ -204,10 +204,9 @@ ggsave(out_path("strain_expanded_permutation.png"), pn, width = 9, height = 5, d
 source("analysis/helpers/strain_expanded_figs.R")
 ggsave(out_path("strain_expanded_curve.png"), strain_curve(res, null_curve, perm_overall),
        width = 9, height = 5.2, dpi = 300)
-# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 29_strain_figs_redraw.R; disabled here so a re-run cannot overwrite it.
+# Disabled: the supplement version of this figure is drawn by 29_strain_figs_redraw.R; disabled here so a re-run cannot overwrite it.
 if (FALSE) ggsave(out_path("strain_expanded_heatmap.png"),
        strain_heatmap(res, meas, sub = "Cell = partial r (age, sex, puberty, eTIV). N = 187."),
        width = 8, height = 10, dpi = 300)
-# Jamie, 2026-12-03: heatmap chosen for the main text ("Heatmap (12)"), then "split this one into core (for the
-# main manuscript). and then whole things for the supplement": main Figure 4 is now the core forest plot
-# (28_figure4_strain_core.R); this full heatmap is a supplementary figure (strain_expanded_heatmap.png).
+# Main Figure 4 is the core-score forest plot (28_figure4_strain_core.R); the full heatmap is Supplementary
+# Figure S6 (strain_expanded_heatmap.png, drawn by 29_strain_figs_redraw.R).

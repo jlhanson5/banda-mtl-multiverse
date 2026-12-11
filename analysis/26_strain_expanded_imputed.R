@@ -1,19 +1,18 @@
 # =============================================================================
 # 26_strain_expanded_imputed.R  —  Supplementary: expanded STRAIN at N = 197
-# Run from the project root. Jamie, 2026-12-03: "For supplement.. Do analyses with
-# N=197" -> ruled "Expanded STRAIN at N = 197".
+# Run from the project root.
 #
 # Same 36 scores x 6 ROIs and fixed covariates (age, sex, puberty, eTIV) as
 # 19_strain_expanded.R, but on everyone with stress, volumes, age and sex (N = 197).
 # The only covariate missing in this model is puberty (3 participants); it is
 # multiply imputed with the identical mice call as 09_imputed_covariates.R
-# (m = 20, same seed), so the imputed values match Table S-P.
+# (m = 20, same seed), so the imputed values match 09.
 #
 # Per model: beta and SE pooled by Rubin's rules (Barnard-Rubin df); partial r
 # pooled on the Fisher-z scale. FDR across the 108 models per region.
 # Permutations (B = 2,000): each permutation shuffles participants' rows of all 36
 # scores jointly; the same shuffle is applied in all 20 imputed datasets and the
-# t values are pooled, then the same overall statistics and max-T as in 20.
+# t values are pooled, then the same overall statistics and max-T as in 19 (max-T is computed but not reported in the paper).
 # =============================================================================
 
 source("analysis/00_data.R")
@@ -36,7 +35,7 @@ pub <- sapply(seq_len(M), function(i) complete(imp, i)$puberty_mean)   # n x M
 stopifnot(nrow(d0) == 197, sum(is.na(d0$puberty_mean)) == 3,
           all(pub[!is.na(d0$puberty_mean), ] == d0$puberty_mean[!is.na(d0$puberty_mean)]))
 
-# --- The 36 scores (as in 20) ----------------------------------------------------------
+# --- The 36 scores (as in 19) ----------------------------------------------------------
 s <- read.delim("data/nda_raw/strain01.txt", stringsAsFactors = FALSE)[-1, ] %>%
   filter(visit == "T1") %>% distinct(src_subject_id, .keep_all = TRUE)
 meas <- read.csv(out_path("strain_expanded_measures.csv")) %>% select(var, label, family, metric)

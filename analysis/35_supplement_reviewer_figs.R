@@ -1,10 +1,8 @@
-# 35_supplement_reviewer_figs.R — owner of supplement S2, S4 and S8 (renumbered twice on Jamie's reorders, 2026-12-03; first locked as S11-S13), three figures added for reviewer points that had none.
-# Jamie, 2026-12-03, picking from design variants 58: "STRAIN distribution, let's do #5 / CAT changes, let's #2 / STRAIN
-# correlations, let's do #2".
-#   S8 stress_distribution.png       (W_stress_05)  R1.7 skew; R2.7 / R3 clinical composition and adversity exposure
-#   S4 cat12_change.png              (X_cat12_02)   R1.4 / R2.4 CAT12 adds little; effective multiverse smaller
-#   S2 strain_intercorrelations.png (Y_strain_02)  how the six STRAIN scores relate (Pearson vs Spearman)
-# Draws to output/, copies to supplement/, writes checksums to supplement/LOCKED_figures.csv. Run from the project root.
+# 35_supplement_reviewer_figs.R — three supplementary figures (final number; provisional number in the lock file):
+#   S11 (prov. S8) stress_distribution.png       stress severity, raw vs winsorized, by diagnostic group
+#   S8  (prov. S4) cat12_change.png              change in partial r when CAT12 is added
+#   S5  (prov. S2) strain_intercorrelations.png how the six STRAIN scores relate (Pearson vs Spearman)
+# Draws to output/figures/, copies to supplement/build/, writes checksums to supplement/build/LOCKED_figures.csv. Run from the project root.
 suppressMessages(source("analysis/00_data.R"))
 suppressPackageStartupMessages(library(ggplot2))
 source("analysis/helpers/paths.R"); sup <- SUP_BUILD
@@ -17,7 +15,7 @@ cw <- function(x, n = 120) paste(strwrap(x, n), collapse = "\n")
 rf <- function(r) sub("^(-?)0", "\\1", sprintf("%.2f", r))
 figs <- list()
 
-# ---------------------------------------------------------------- S8 stress distribution (raw vs winsorized, by group)
+# ---------------------------------------------------------------- S11 stress distribution (raw vs winsorized, by group)
 d <- data_common %>% transmute(s = stressth, g = phenotype); stopifnot(nrow(d) == 187, !anyNA(d$s))
 w95 <- unname(quantile(d$s, .95)); ncap <- sum(d$s > w95)
 sk <- mean((d$s - mean(d$s))^3) / sd(d$s)^3
@@ -36,7 +34,7 @@ figs$stress_distribution.png <- list(w = 10, h = 5.5, g =
        caption = cw(sprintf("N = 187 (Control 59, Anxiety 69, Depression 59). Skewness %.2f. Dashed = 95th percentile (%.0f), the winsorizing cut-off. Groups differ: Kruskal-Wallis p < .001.", sk, w95), 135)) +
   th + theme(legend.position = "top"))
 
-# ---------------------------------------------------------------- S4 change in partial r when CAT12 is added
+# ---------------------------------------------------------------- S8 change in partial r when CAT12 is added
 r <- read.csv(out_path("core_multiverse_results.csv")) %>% filter(sample == "common", primary)
 k <- c("region", "side", "head", "race", "parent_educ", "clinical", "transform")
 pr <- inner_join(filter(r, !cat12) %>% select(all_of(k), r0 = partial_r, p0 = p),
@@ -55,12 +53,12 @@ figs$cat12_change.png <- list(w = 9, h = 6, g =
        caption = cw(sprintf("N = 187. Largest change in partial r: %.4f; correlation between the two sets of estimates %.3f; %d of 576 pairs change side of p = .05.",
                             st12[["max"]], st12[["cor"]], st12[["flips"]]), 115)) + th)
 
-# ---------------------------------------------------------------- S2 STRAIN intercorrelations (Pearson lower, Spearman upper)
+# ---------------------------------------------------------------- S5 STRAIN intercorrelations (Pearson lower, Spearman upper)
 sv <- c(stressth = "Total severity", evntth = "Event severity", diffth = "Difficulty severity",
         stressct = "Total count", evntct = "Event count", diffct = "Difficulty count")
 X <- data_common[names(sv)]; stopifnot(nrow(X) == 187, !anyNA(X))
 mp <- cor(X); ms <- cor(X, method = "spearman"); lo <- .7; stopifnot(min(mp, ms) > lo)
-n <- length(sv); dd <- .15; pur <- "#1c4f8c"; tea <- "#6b4423"   # blue / brown: kept clear of the group (grey, teal, purple) and region (red, orange) colours, Jamie 2026-12-03
+n <- length(sv); dd <- .15; pur <- "#1c4f8c"; tea <- "#6b4423"   # blue / brown: kept clear of the group (grey, teal, purple) and region (red, orange) colours
 ramp <- function(r, hi) colorRampPalette(c("#f6f5f8", hi))(101)[round((r - lo) / (1 - lo) * 100) + 1]
 cells <- expand.grid(i = 1:n, j = 1:n) %>%   # i = row (top to bottom), j = column; lower triangle = Pearson
   mutate(tri = ifelse(i > j, "P", ifelse(i < j, "S", "D")), r = ifelse(tri == "P", mp[cbind(i, j)], ms[cbind(i, j)]),
@@ -94,6 +92,6 @@ for (q in seq_len(nrow(meta))) {
                     sha256 = sha, locked = "2026-12-03")
   lk <- rbind(filter(lk, file != f), row); cat("Wrote", f, "\n")
 }
-lk <- lk[order(as.integer(sub("S", "", lk$provisional_no))), ]   # keep the lock file in supplement order
+lk <- lk[order(as.integer(sub("S", "", lk$provisional_no))), ]   # keep the lock file in provisional order
 write.csv(lk, file.path(sup, "LOCKED_figures.csv"), row.names = FALSE)
 cat(sprintf("S8: skew %.2f, cut %.0f, capped %d | S4: max %.4f, cor %.3f, flips %d\n", sk, w95, ncap, st12[["max"]], st12[["cor"]], st12[["flips"]]))

@@ -1,8 +1,7 @@
 # =============================================================================
 # 22_fork_variance_variants.R  —  Design variants of panel A of the fork
-# variance figure (22). Jamie, 2026-12-02: "I like How much of the variation
-# each fork causes. Can you give me a few variations of this?"
-# Run from the project root after 01-02. Writes output/fork_variance_v1-v4.png.
+# variance figure (21). Run from the project root after 01-02. Writes
+# output/figures/fork_variance_v1-v4_*.png and output/results/fork_variance_r_shift.csv (used by 23).
 #   v1  Small multiples: one sorted bar panel per region.
 #   v2  Dumbbell: both regions on one line per fork.
 #   v3  100% stacked bar per region (composition).

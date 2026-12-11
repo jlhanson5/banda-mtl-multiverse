@@ -1,5 +1,5 @@
 # =============================================================================
-# 15_iq.R  —  Supplementary check: adjusting for IQ (Jamie, 2026-12-02)
+# 15_iq.R  —  Supplementary check: adjusting for IQ
 # Run from the project root.
 #
 # IQ = WASI-II two-subtest Full Scale (FSIQ-2), youth (respondent = Child; the

@@ -5,7 +5,7 @@
 #
 # Every alternative keeps the full common sample (N = 187):
 #   raw, winsor95     the two multiverse forks (for reference)
-#   log               log(x + 1); dropped from the main multiverse (Jamie, 2026-12-02)
+#   log               log(x + 1); not a fork in the main multiverse
 #   winsor90          stress capped at the 90th percentile
 #   rankit            rank-based inverse-normal transform (no tail leverage)
 #   tertile/quintile  stress groups entered as an ordered linear trend
@@ -33,7 +33,7 @@ res <- map_dfr(alts, function(tr) {
 })
 write.csv(res, out_path("tail_alternatives_results.csv"), row.names = FALSE)
 
-# Sanity: raw and log reproduce the core multiverse exactly
+# Sanity: raw and winsor95 reproduce the core multiverse exactly
 core <- read.csv(out_path("core_multiverse_results.csv")) %>%
   filter(sample == "common") %>% select(roi, head, cat12, race, parent_educ,
                                         puberty, clinical, transform, partial_r)
@@ -76,7 +76,7 @@ p <- ggplot(res %>% mutate(stress_version = factor(stress_version, levels = rev(
   labs(x = "Partial r (stress, volume) across 288 specifications", y = NULL,
        title = "Handling the high-stress tail without dropping participants (N = 187)") +
   theme_bw(base_size = 11)
-# LOCKED 2026-12-03 (Jamie: "Lock all eight"): the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
+# Disabled: the supplement version of this figure is drawn by 30_supplement_figs.R; disabled here so a re-run cannot overwrite it.
 if (FALSE) ggsave(out_path("tail_alternatives.png"), p, width = 9, height = 5, dpi = 300)
 
 # --- Leave-one-out on reference specifications -------------------------------
@@ -97,6 +97,6 @@ loo <- ref %>% split(.$spec_id) %>% map_dfr(function(s) {
          # Public copy: the ID and stress score of the most influential participant are not written (NDA data use terms).
 })
 write.csv(loo, out_path("tail_leave_one_out.csv"), row.names = FALSE)
-cat("\n== Leave-one-out, reference specs (eTIV cov + all covariates, raw stress)\n")
+cat("\n== Leave-one-out, reference specs (eTIV cov + all optional covariates except diagnostic group, raw stress)\n")
 cat("   n_single_drops_flip_sig = how many single deletions flip the p < .05 verdict\n")
 print(as.data.frame(loo), digits = 3)

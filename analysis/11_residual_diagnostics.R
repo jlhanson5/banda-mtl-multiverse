@@ -1,6 +1,6 @@
 # =============================================================================
 # 11_residual_diagnostics.R  —  Are the model residuals well behaved?
-# Run from the project root after 01. Jamie, 2026-12-02: the skew of stress
+# Run from the project root after 01. The skew of stress
 # matters for inference only if it shows up in the residuals.
 #
 # OLS needs no distributional assumption on the predictor. Inference relies on

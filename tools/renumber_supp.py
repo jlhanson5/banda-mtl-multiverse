@@ -1,6 +1,5 @@
 # renumber_supp.py — supplementary tables and figures renumbered in order of first citation.
-# Jamie, 2026-12-10: "Renumber by first citation (Recommended)". Order = first citation in the main text
-# (Jamie's clean 2026-12-10 manuscript), then in the Supplementary Results. Old Table S15 (expanded-STRAIN
+# Order = first citation in the main text of the final manuscript, then in the Supplementary Results. Old Table S15 (expanded-STRAIN
 # scores used) goes just before the other expanded-STRAIN tables, and the main text cites it with them.
 # Old number -> new number. renum() rewrites every "Table(s)/Figure(s) S.." citation in a string in one pass.
 import re

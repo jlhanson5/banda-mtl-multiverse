@@ -1,7 +1,5 @@
-# 32_decision_nodes.R — supplementary decision-node diagrams S10 (primary multiverse) and S11 (secondary analysis).
-# Jamie, 2026-12-03: "Draw them"; then, from the style rounds (design variants 50, 51): "Let's go with 03 B. Network with
-# curves (refined 10): node-coloured links, dots, labels above — plain ... but maybe track the multiplying amounts
-# more?" -> network of every option joined to every option at the next node, no highlighted path, with the running
+# 32_decision_nodes.R — Supplementary Figures S2 (primary multiverse) and S3 (secondary analysis): decision-node
+# diagrams drawn as a network of every option joined to every option at the next node, no highlighted path, with the running
 # number of specifications under each node. Nodes are read from the fns.R grid and checked against the saved results,
 # so the diagrams cannot drift from the analysis. Run from the project root.
 source("analysis/00_data.R")
@@ -64,4 +62,4 @@ g2 <- net_fig(c(list(S6), P7), "Decision nodes of the secondary analysis",
   "Scores are nested (total = acute + chronic), so the six are not independent tests · same participants and model as the primary analysis · N = 187",
   "per region")
 ggsave(out_path("decision_nodes_secondary.png"), g2, width = 13.5, height = 6.6, dpi = 300, bg = "white")
-cat("49 done\n")
+cat("32 done\n")

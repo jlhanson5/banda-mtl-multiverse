@@ -1,7 +1,7 @@
-# 34_supplement_imputed_curves.R — owner of supplement S13-S14 (were S8-S9): specification curves at N = 197 (imputed covariates)
-# in the design of main Figures 1-2 (55). Jamie, 2026-12-03: "Yes, match them". Reads 33's saved pooled results and
-# imputed permutation outputs (33 itself is not rerun; its old figure block is retired). Copies to the supplement and
-# refreshes the S13-S14 checksums in supplement/LOCKED_figures.csv. Run from the project root.
+# 34_supplement_imputed_curves.R — Supplementary Figures S13-S14: specification curves at N = 197 (imputed covariates)
+# in the design of main Figures 1-2. Reads 27's saved pooled results and imputed permutation outputs (27 is not rerun;
+# its figure block is disabled); fig12() comes from 33. Copies to supplement/build/ and refreshes the S13-S14
+# checksums in supplement/build/LOCKED_figures.csv. Run from the project root.
 source("analysis/33_figures_1_2.R")   # fig12(); sourcing draws nothing
 sup <- SUP_BUILD
 res <- rd("primary_imputed_results.csv") %>% filter(sample == "imputed", primary)

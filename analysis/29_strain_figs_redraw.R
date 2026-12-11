@@ -1,6 +1,6 @@
 # 29_strain_figs_redraw.R — redraw every expanded-STRAIN figure from the saved CSVs (no refitting,
-# no permutations). Jamie, 2026-12-03: "Yes, FDR only" (max-T dropped from figures and text) and
-# "let's put the full STRAIN heatmap with matched colors in the supplement". Run from the project root.
+# no permutations). FDR only (max-T is not shown). The heatmap is Supplementary Figure S6.
+# Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(ggplot2) })
 source("analysis/helpers/strain_expanded_figs.R")
 source("analysis/helpers/paths.R"); rd <- function(f) read.csv(out_path(f))
@@ -21,4 +21,4 @@ for (s in c("", "_imputed")) {
 }
 ggsave(out_path("strain_expanded.png"), strain_dotplot(rd("strain_expanded_results.csv"), meas),
        width = 10, height = 7.5, dpi = 300, bg = "white")
-cat("37 done\n")
+cat("29 done\n")

@@ -1,12 +1,11 @@
 # =============================================================================
 # 10_symptom_severity.R  —  Supplementary check: clinical adjustment as a
-# three-level fork. Run from the project root. Jamie, 2026-12-02: diagnostic
+# three-level fork. Run from the project root. Diagnostic
 # group stays an in/out fork in the main multiverse; this supplement adds
 # continuous, parent-reported symptom severity as alternatives (R1.8, R2.7, R3.2).
 #
 # Levels (each crossed with the other primary forks, 288 specs per level per
-# region). Trimmed to none / group / CBCL internalizing (Jamie, 2026-12-02:
-# "just leave internalizing"):
+# region): none / group / CBCL internalizing:
 #   none        : no clinical covariate
 #   group       : diagnostic group (Control / Anxiety / Depression)
 #   cbcl_int    : CBCL internalizing raw score, parent report, T1

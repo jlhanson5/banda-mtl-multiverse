@@ -1,15 +1,13 @@
-# 25_figure_speccurve_perm.R — final spec-curve figure: one curve per ROI against its
+# 25_figure_speccurve_perm.R — earlier spec-curve design: one curve per ROI against its
 # permutation null, with the null medians drawn sideways on the same partial-r axis.
-# Jamie, 2026-12-03: picked C v5 ("That last one is cool"), then "Yes, polish it"; then picked D v1 "shaded tail" (null tail in blue).
-# Written as a function of region so the hippocampus version is one call (not made yet:
-# Jamie said "Not yet"). Needs 01 (core results) and 27 (per-ROI permutation outputs).
+# Superseded for main Figures 1-2 by 33_figures_1_2.R; speccurve_perm() is kept because
+# 27 sources it. Needs 01 (core results) and 24 (per-ROI permutation outputs).
 # Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(purrr); library(ggplot2); library(patchwork) })
 source("analysis/helpers/paths.R"); rd <- function(f) read.csv(out_path(f))
 red <- "#c0392b"
-# Jamie, 2026-12-03: "the colors can all be coordinated" -> picked "A = one colour per figure (amygdala all red,
-# hippocampus all orange)" ... "maybe make the permutation line dashed" (observed median line dashed; the
-# approximate p = .05 line becomes dotted so the two differ).
+# One colour per figure (amygdala red, hippocampus orange); observed median line dashed; the
+# approximate p = .05 line dotted.
 acc_col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230"); acc_name <- c(Amygdala = "red", Hippocampus = "orange"); sides <- c("Left", "Right", "Total")
 pf <- function(p) ifelse(p < .001, "p < .001", paste0("p = ", sub("^0", "", sprintf("%.3f", p))))
 rf <- function(r) sub("^(-?)0", "\\1", sprintf("%.2f", r))
@@ -22,10 +20,9 @@ tile_rows <- c("No head-size adjustment", "eTIV (covariate)", "Proportion of eTI
 speccurve_perm <- function(reg, dat = core, pfx = "permutation_by_roi", title_sfx = "", tiles = TRUE, sig = acc_col[[reg]], sig_nm = acc_name[[reg]], acc = acc_col[[reg]], an = acc_name[[reg]], ci = "none", fdr = "none", perm = TRUE,
                            cap = "Permutation: stress shuffled 2,000 times, each shuffle applied to every specification; one-sided p for the median.") {
   # sig = colour for p < .05 specifications; acc = colour for the observed median and the null tail
-  # fdr: "none" (locked Figures 1-2), "roi" (BH across the 192 specs of each ROI) or "region" (BH across
+  # fdr: "none" (default), "roi" (BH across the 192 specs of each ROI) or "region" (BH across
   # all 576 specs of the region). With fdr, full colour = q < .05, pale = p < .05 only, grey = p >= .05.
-  # perm = FALSE drops the permutation band and null histogram. Jamie, 2026-12-03: "can you make
-  # figures 1 and 2 with FDR and then permutation (as different version)".
+  # perm = FALSE drops the permutation band and null histogram.
   tint <- grDevices::colorRampPalette(c("white", sig))(10)[5]
   tc <- c(fdr = sig, p = if (fdr == "none") sig else tint, ns = "grey60"); tt <- replace(tc, "ns", "grey70")
   dfr <- median(dat$df_resid); r_crit <- qt(.975, dfr) / sqrt(qt(.975, dfr)^2 + dfr)
@@ -39,8 +36,7 @@ speccurve_perm <- function(reg, dat = core, pfx = "permutation_by_roi", title_sf
            tier = factor(ifelse(q < .05, "fdr", ifelse(sig, "p", "ns")), names(tc))) %>%
     left_join(env, by = c("region", "side", "rank"))
   stopifnot(nrow(a) == 576, !anyNA(a$mid), nrow(ps) == 3, nrow(nul) == 6000)
-  # ci: "none" (locked Figures 1-2), "lines" (faint 95% CI per specification) or "band" (CI as a shaded band).
-  # Jamie, 2026-12-03: "any way to have confidence intervals for each estimate... let's see"
+  # ci: "none" (default), "lines" (faint 95% CI per specification) or "band" (CI as a shaded band).
   lim <- range(c(a$partial_r, a$lo, a$hi, nul$median_pr, if (ci != "none") c(a$pr_ci_low, a$pr_ci_high))) + c(-.01, .01)
   th <- theme_minimal(base_size = 12) + theme(panel.grid.minor = element_blank(),
     plot.title = element_text(face = "bold", size = 12.5), plot.subtitle = element_text(size = 10.5, colour = "grey25"))
@@ -69,8 +65,7 @@ speccurve_perm <- function(reg, dat = core, pfx = "permutation_by_roi", title_sf
             plot.subtitle = element_text(size = 10.5, colour = "grey10", face = "bold"))
     if (!perm) g2 <- plot_spacer()
     if (!tiles) return(list(g1 + g2 + plot_layout(widths = c(4, 1))))
-    # Jamie, 2026-12-03: show each model's specification under the curve "so that you can
-    # see which models are and aren't significant, perhaps because of certain factors"
+    # tiles under the curve show each model's specification
     tl <- d %>% transmute(rank, sig = tier,
       `No head-size adjustment` = head == "none", `eTIV (covariate)` = head == "eTIV_cov",
       `Proportion of eTIV` = head == "proportion", `Residual on eTIV` = head == "residual",
@@ -114,20 +109,16 @@ speccurve_perm <- function(reg, dat = core, pfx = "permutation_by_roi", title_sf
                       if (tiles) paste0("\nBelow each curve: the choices in each specification, one column per specification in the same order", if (fdr == "none") paste0(" (", sig_nm, " = p < .05)") else "", ".") else ""),
     caption = cap, theme = th)
 }
-# Jamie, 2026-12-03: "Yes, both" (new side-by-side design for Figures 1-2) -> main figures now drawn by
-# 33_figures_1_2.R; this block is retired so it cannot overwrite them. speccurve_perm() stays for 33 and 38.
+# Main Figures 1-2 are drawn by 33_figures_1_2.R; this block is disabled so it cannot overwrite them.
+# speccurve_perm() stays for 27.
 if (FALSE && sys.nframe() == 0) {   # (retired) run directly: draw the main-text figures
-f <- speccurve_perm("Amygdala", ci = "lines")   # Jamie, 2026-12-03: "Use the lines version"
+f <- speccurve_perm("Amygdala", ci = "lines")
 ggsave(out_path("figure_speccurve_perm_amygdala.png"), f, width = 12.5, height = 8.6, dpi = 300, bg = "white")
 cat("Wrote", out_path("figure_speccurve_perm_amygdala.png"), "\n")
-# Hippocampus: Jamie, 2026-12-03: "do it for the hippocampus, but make different colors from the amygdala"
-# (since superseded: one colour per figure, amygdala red, hippocampus orange; see the note at the top).
-f <- speccurve_perm("Hippocampus", ci = "lines")   # Jamie, 2026-12-03: "Use the lines version"
+f <- speccurve_perm("Hippocampus", ci = "lines")
 ggsave(out_path("figure_speccurve_perm_hippocampus.png"), f, width = 12.5, height = 8.6, dpi = 300, bg = "white")
 cat("Wrote", out_path("figure_speccurve_perm_hippocampus.png"), "\n")
-# Jamie, 2026-12-03: "Commit those as the main first two figures" -> first two results figures:
-# Figure 3 = amygdala, Figure 4 = hippocampus (Figures 1-2 stay the decision-node diagrams).
-# Then: "Actually, put the decision-node diagrams in the supplement" -> Figure 1 = amygdala, Figure 2 = hippocampus.
+# (Disabled block: main Figures 1-2 are drawn by 33_figures_1_2.R.)
 file.copy(out_path("figure_speccurve_perm_amygdala.png"), out_path("figure1_speccurve_amygdala.png"), overwrite = TRUE)
 file.copy(out_path("figure_speccurve_perm_hippocampus.png"), out_path("figure2_speccurve_hippocampus.png"), overwrite = TRUE)
 cat("Main text: Figure 1 = amygdala, Figure 2 = hippocampus\n")

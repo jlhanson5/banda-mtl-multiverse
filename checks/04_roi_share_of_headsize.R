@@ -1,4 +1,4 @@
-# For R2.5: what fraction of BrainSegVol / TotalGrayVol do the ROIs make up?
+# Reviewer 2, comment 5: what fraction of BrainSegVol / TotalGrayVol do the ROIs make up?
 source("analysis/00_data.R")
 d <- data_common
 pct <- function(num, den) sprintf("%.2f%% (range %.2f-%.2f)", 100*median(num/den), 100*min(num/den), 100*max(num/den))

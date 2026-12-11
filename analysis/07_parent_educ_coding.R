@@ -2,7 +2,7 @@
 # 07_parent_educ_coding.R  —  Supplementary check: parental education coding
 # Run from the project root after 01. In every primary specification that
 # includes parental education (288 per region), compares:
-#   three  : <=HS/Vocational (n = 8) / Some college (n = 20) / 4-yr+ (n = 161)
+#   three  : <=HS/Vocational (n = 8) / Some college (n = 20) / 4-yr+ (n = 159)
 #            — the multiverse coding
 #   binary : 4-year degree or higher vs less
 # Same participants (common sample) for both codings.

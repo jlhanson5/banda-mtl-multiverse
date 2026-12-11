@@ -1,8 +1,7 @@
 # =============================================================================
-# 21_fork_variance_figure.R  —  Main-text figure: how much each analytic fork
-# moves the stress-volume estimate. Run from the project root after 01-02.
-# Jamie, 2026-12-02: "for the main manuscript ... a graphic showing how much
-# variance is seen with different analytic forks".
+# 21_fork_variance_figure.R  —  Development version of the fork-variance figure
+# (main-text Figure 3 is drawn by 23_fork_variance_small_multiples.R).
+# Run from the project root after 01-02.
 #   A. Share of between-specification variance in partial r explained by each
 #      fork (variance decomposition from 02; balanced grid, so shares sum to
 #      100 with the interaction residual).

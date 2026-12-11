@@ -1,4 +1,4 @@
-# For R1.1: does "partial out head size first" (residual method) lower
+# Reviewer 1, comment 1: does "partial out head size first" (residual method) lower
 # significance compared with entering head size as a covariate?
 # Compares, for the SAME head-size measure (eTIV, BrainSegVol, TotalGrayVol):
 #   covariate : z(vol) ~ z(stress) + covs + headsize
@@ -48,10 +48,10 @@ summ <- function(x) x %>% summarise(n = n(), median_beta = median(beta),
                                      median_partial_r = median(partial_r),
                                      pct_sig = 100 * mean(p < .05), .groups = "drop")
 
-cat("== All 192 ROI x covariate x clinical x transform combinations per region\n")
+cat("== All 96 ROI x covariate x clinical x transform combinations per region\n")
 print(as.data.frame(res %>% group_by(region, measure, approach) %>% summ()), digits = 3)
 
-cat("\n== Closest to the submitted paper: raw stress, no diagnostic group (48 per cell)\n")
+cat("\n== Closest to the submitted paper: raw stress, no diagnostic group (24 per cell)\n")
 print(as.data.frame(res %>% filter(transform == "raw", !clinical) %>%
                       group_by(region, measure, approach) %>% summ()), digits = 3)
 

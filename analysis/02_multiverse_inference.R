@@ -44,7 +44,7 @@ pre <- prim_grid %>% split(.$spec_id) %>% map(function(s) {
   stopifnot(nrow(ps$d) == n)
   Z  <- model.matrix(reformulate(ps$rhs), data = ps$d)
   qz <- qr(Z)
-  # x is this spec's z-scored stress (raw or log); rows are in the same order
+  # x is this spec's z-scored stress (raw or winsorized); rows are in the same order
   # in every spec, so one permutation index shuffles all specs identically
   list(spec_id = s$spec_id, region = s$region, qz = qz, x = ps$d$x_z,
        ry = qr.resid(qz, ps$d$y_z), df = n - ncol(Z) - 1)
@@ -133,7 +133,7 @@ vd <- obs %>% group_by(region) %>% group_modify(function(d, k) {
   tibble(node = recode(names(ss), side = "ROI (left/right/total)",
                        head = "Head-size method", cat12 = "CAT12",
                        race = "Race", parent_educ = "Parental education",
-                       puberty = "Puberty", clinical = "Diagnostic group",
+                       clinical = "Diagnostic group",
                        transform = "Stress transform", Residuals = "Interactions"),
          pct_variance = 100 * ss / sum(ss))
 }) %>% ungroup()

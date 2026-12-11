@@ -1,12 +1,11 @@
 # =============================================================================
 # 20_housing_check.R  —  What drives the housing-domain association?
-# Run from the project root. Jamie, 2026-12-02: "Check housing driver".
-# Housing is the only STRAIN domain surviving max-T correction in the
-# hippocampus (19_strain_expanded.R), but only 44% of the sample report any
+# Run from the project root. Housing is the only STRAIN score surviving FDR
+# correction in both regions (19_strain_expanded.R), but only 44% of the sample report any
 # housing stressor, and exposure is far higher in the clinical groups. Checks,
 # for housing count and severity x 6 ROIs (fixed covariates age, sex, puberty,
 # eTIV unless stated):
-#   1. Base model (reproduces 20).
+#   1. Base model (reproduces 19_strain_expanded.R).
 #   2. + diagnostic group; + group, race, parental education (full covariates).
 #   3. + all OTHER STRAIN stress (total severity minus housing): is housing
 #      specific, or a marker of overall stress load?
@@ -122,10 +121,10 @@ fig <- ggplot(pd, aes(housing, vol_resid)) +
               colour = "#257de0", fill = "#257de0", alpha = .15, linewidth = .8) +
   facet_wrap(~ roi) +
   scale_shape_manual(values = c(Control = 1, Anxiety = 2, Depression = 16), name = NULL) +
-  labs(x = "STRAIN housing severity (0 = no housing stressor; 56% of sample)",
+  labs(x = "STRAIN housing severity (0 = no housing stressor)",
        y = "Volume, residualized on age, sex, puberty, eTIV (z)",
        title = "Housing stress and volume",
        subtitle = paste0("Points jittered horizontally. Blue point at 0 = mean of the unexposed (95% CI);\n",
-                         "blue line = linear fit among the exposed only (n = 82).")) +
+                         "blue line = linear fit among the exposed only.")) +
   theme_bw(base_size = 9.5) + theme(legend.position = "top", panel.grid.minor = element_blank())
 ggsave(out_path("housing_check.png"), fig, width = 8, height = 4.2, dpi = 300)

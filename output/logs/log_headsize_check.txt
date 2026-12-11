@@ -1,56 +1,56 @@
-data_all N = 203; data_common N = 189
-r(stress, eTIV) = -0.213 ; r(stress, BrainSegVol) = -0.201 ; r(stress, TotalGrayVol) = -0.224 
+data_all N = 203; data_common N = 187
+r(stress, eTIV) = -0.219 ; r(stress, BrainSegVol) = -0.202 ; r(stress, TotalGrayVol) = -0.228 
 
-== All 192 ROI x covariate x clinical x transform combinations per region
-        region      measure   approach   n median_beta median_partial_r pct_sig
-1     Amygdala  BrainSegVol  covariate 288      -0.136           -0.168   62.50
-2     Amygdala  BrainSegVol   residual 288      -0.191           -0.170   62.85
-3     Amygdala TotalGrayVol  covariate 288      -0.136           -0.165   65.62
-4     Amygdala TotalGrayVol   residual 288      -0.190           -0.164   66.67
-5     Amygdala         eTIV  covariate 288      -0.124           -0.136   45.83
-6     Amygdala         eTIV proportion 288      -0.128           -0.116   18.06
-7     Amygdala         eTIV   residual 288      -0.159           -0.136   43.75
-8     Amygdala         none       none 288      -0.137           -0.137   42.71
-9  Hippocampus  BrainSegVol  covariate 288      -0.136           -0.160   66.67
-10 Hippocampus  BrainSegVol   residual 288      -0.182           -0.160   67.36
-11 Hippocampus TotalGrayVol  covariate 288      -0.134           -0.159   66.67
-12 Hippocampus TotalGrayVol   residual 288      -0.177           -0.160   68.40
-13 Hippocampus         eTIV  covariate 288      -0.127           -0.136   35.76
-14 Hippocampus         eTIV proportion 288      -0.110           -0.100    2.78
-15 Hippocampus         eTIV   residual 288      -0.151           -0.135   33.68
-16 Hippocampus         none       none 288      -0.134           -0.129   33.33
-
-== Closest to the submitted paper: raw stress, no diagnostic group (48 per cell)
+== All 96 ROI x covariate x clinical x transform combinations per region
         region      measure   approach  n median_beta median_partial_r pct_sig
-1     Amygdala  BrainSegVol  covariate 48     -0.1407          -0.1947    66.7
-2     Amygdala  BrainSegVol   residual 48     -0.1993          -0.1923    66.7
-3     Amygdala TotalGrayVol  covariate 48     -0.1319          -0.1793    66.7
-4     Amygdala TotalGrayVol   residual 48     -0.1823          -0.1759    66.7
-5     Amygdala         eTIV  covariate 48     -0.1353          -0.1696    66.7
-6     Amygdala         eTIV proportion 48     -0.1256          -0.1213    16.7
-7     Amygdala         eTIV   residual 48     -0.1660          -0.1612    66.7
-8     Amygdala         none       none 48     -0.1592          -0.1777    68.8
-9  Hippocampus  BrainSegVol  covariate 48     -0.1282          -0.1628    75.0
-10 Hippocampus  BrainSegVol   residual 48     -0.1684          -0.1617    75.0
-11 Hippocampus TotalGrayVol  covariate 48     -0.1186          -0.1521    58.3
-12 Hippocampus TotalGrayVol   residual 48     -0.1581          -0.1521    58.3
-13 Hippocampus         eTIV  covariate 48     -0.1245          -0.1456    54.2
-14 Hippocampus         eTIV proportion 48     -0.0904          -0.0884     0.0
-15 Hippocampus         eTIV   residual 48     -0.1456          -0.1403    37.5
-16 Hippocampus         none       none 48     -0.1456          -0.1557    66.7
+1     Amygdala  BrainSegVol  covariate 96      -0.139          -0.1782    70.8
+2     Amygdala  BrainSegVol   residual 96      -0.198          -0.1781    67.7
+3     Amygdala TotalGrayVol  covariate 96      -0.134          -0.1683    66.7
+4     Amygdala TotalGrayVol   residual 96      -0.191          -0.1674    66.7
+5     Amygdala         eTIV  covariate 96      -0.125          -0.1448    50.0
+6     Amygdala         eTIV proportion 96      -0.138          -0.1186    25.0
+7     Amygdala         eTIV   residual 96      -0.160          -0.1411    50.0
+8     Amygdala         none       none 96      -0.140          -0.1439    43.8
+9  Hippocampus  BrainSegVol  covariate 96      -0.137          -0.1642    72.9
+10 Hippocampus  BrainSegVol   residual 96      -0.180          -0.1641    72.9
+11 Hippocampus TotalGrayVol  covariate 96      -0.130          -0.1584    66.7
+12 Hippocampus TotalGrayVol   residual 96      -0.172          -0.1593    68.8
+13 Hippocampus         eTIV  covariate 96      -0.126          -0.1352    27.1
+14 Hippocampus         eTIV proportion 96      -0.108          -0.0994     0.0
+15 Hippocampus         eTIV   residual 96      -0.153          -0.1350    21.9
+16 Hippocampus         none       none 96      -0.132          -0.1236    36.5
+
+== Closest to the submitted paper: raw stress, no diagnostic group (24 per cell)
+        region      measure   approach  n median_beta median_partial_r pct_sig
+1     Amygdala  BrainSegVol  covariate 24     -0.1414           -0.198    66.7
+2     Amygdala  BrainSegVol   residual 24     -0.2001           -0.195    66.7
+3     Amygdala TotalGrayVol  covariate 24     -0.1313           -0.181    66.7
+4     Amygdala TotalGrayVol   residual 24     -0.1817           -0.178    66.7
+5     Amygdala         eTIV  covariate 24     -0.1344           -0.170    66.7
+6     Amygdala         eTIV proportion 24     -0.1224           -0.119    16.7
+7     Amygdala         eTIV   residual 24     -0.1641           -0.160    66.7
+8     Amygdala         none       none 24     -0.1613           -0.182    66.7
+9  Hippocampus  BrainSegVol  covariate 24     -0.1239           -0.163    66.7
+10 Hippocampus  BrainSegVol   residual 24     -0.1655           -0.161    66.7
+11 Hippocampus TotalGrayVol  covariate 24     -0.1120           -0.150    50.0
+12 Hippocampus TotalGrayVol   residual 24     -0.1532           -0.150    58.3
+13 Hippocampus         eTIV  covariate 24     -0.1174           -0.140    37.5
+14 Hippocampus         eTIV proportion 24     -0.0795           -0.079     0.0
+15 Hippocampus         eTIV   residual 24     -0.1376           -0.134    12.5
+16 Hippocampus         none       none 24     -0.1405           -0.153    62.5
 
 == Residual minus covariate, same spec and measure
        region      measure median_diff_partial_r sig_covariate_only
-1    Amygdala  BrainSegVol              1.14e-05                  1
-2    Amygdala TotalGrayVol              4.18e-05                  0
-3    Amygdala         eTIV              2.88e-03                  6
-4 Hippocampus  BrainSegVol             -1.30e-04                  1
-5 Hippocampus TotalGrayVol             -3.40e-05                  0
-6 Hippocampus         eTIV              1.98e-03                 14
+1    Amygdala  BrainSegVol              2.00e-05                  3
+2    Amygdala TotalGrayVol              4.35e-06                  0
+3    Amygdala         eTIV              3.15e-03                  0
+4 Hippocampus  BrainSegVol             -8.73e-05                  0
+5 Hippocampus TotalGrayVol             -5.43e-05                  0
+6 Hippocampus         eTIV              1.96e-03                  6
   sig_residual_only
-1                 2
-2                 3
+1                 0
+2                 0
 3                 0
-4                 3
-5                 5
-6                 8
+4                 0
+5                 2
+6                 1

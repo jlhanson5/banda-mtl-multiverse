@@ -15,9 +15,8 @@
 #       residual    volume residualized on eTIV (residual method)
 #       BrainSegVol_cov   total brain segmentation volume as a covariate
 #       TotalGrayVol_cov  total gray matter volume as a covariate
-#   * Age + sex are always included (R2.4)
-#   * Age + sex + puberty always included (puberty: R3; puberty-free version
-#     in 09, supplement)
+#   * Age, sex and puberty are always included (puberty-free version in 08,
+#     supplement)
 #   * Optional covariate forks: CAT12, race, parental education (2^3)
 #   * Clinical fork: diagnostic group (Control/Anxiety/Depression) absent or
 #     present as a covariate (R1.8, R2.7). Medication is not in the BANDA release.
@@ -117,7 +116,7 @@ spec_curve <- function(region_name) {
               Race = ifelse(race, "Race", NA),
               `Parent educ.` = ifelse(parent_educ, "Parent educ.", NA),
               Clinical = ifelse(clinical, "Diagnostic group", NA),
-              Stress = recode(transform, raw = NA_character_, log = "log(x + 1)",
+              Stress = recode(transform, raw = NA_character_,
                               winsor95 = "Winsorized 95th")) %>%
     pivot_longer(-rank, names_to = "dimension", values_to = "choice") %>%
     filter(!is.na(choice)) %>%

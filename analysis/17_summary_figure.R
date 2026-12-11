@@ -1,6 +1,7 @@
 # =============================================================================
 # 17_summary_figure.R  —  Preliminary summary figure of the revised results
-# Run from the project root after 01-17. Writes output/summary_figure.png.
+# Run from the project root after 01-16. Writes output/figures/summary_figure.png
+# and summary_top_panel_specifications.png. Not a figure in the final paper.
 #   A. Partial r in every primary specification, by region and ROI, with the
 #      approximate p = .05 threshold and the permutation null for the median.
 #   B. Median partial r under the main robustness and sensitivity checks.
@@ -102,10 +103,8 @@ fig <- free(pA) / pB + plot_layout(heights = c(1, 1.5))
 ggsave(out_path("summary_figure.png"), fig, width = 8.5, height = 10, dpi = 300, bg = "white")
 message("Wrote ", out_path("summary_figure.png"))
 
-# --- Figure 1: panel A alone ----------------------------------------------------------
-# Jamie, 2026-12-03: "I think 02_summary_figure.png will be the first figure, but only the top panel"
+# --- Panel A alone (not a numbered figure in the final paper) ---------------------------
 fig1 <- pA + labs(title = "Stress and volume across 576 specifications per region") +
   scale_x_continuous(breaks = seq(-.2, 0, .1), minor_breaks = NULL) +
   theme(panel.spacing.x = unit(2.5, "lines"))
-# Renamed 2026-12-03: no longer Figure 1 (spec curves took Figures 1-2); number open.
 ggsave(out_path("summary_top_panel_specifications.png"), fig1, width = 8.5, height = 4.2, dpi = 300, bg = "white")

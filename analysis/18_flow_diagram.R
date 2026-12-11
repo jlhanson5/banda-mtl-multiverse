@@ -1,7 +1,7 @@
 # =============================================================================
 # 18_flow_diagram.R  —  STROBE-style participant flow diagram (supplement)
 # Run from the project root. Counts are computed from the data, not typed in.
-# Writes output/flow_diagram.png and output/flow_counts.csv.
+# Writes output/figures/flow_diagram.png and output/results/flow_counts.csv.
 # =============================================================================
 
 source("analysis/00_data.R")

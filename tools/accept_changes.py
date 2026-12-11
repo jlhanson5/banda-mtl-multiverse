@@ -1,6 +1,5 @@
 # accept_changes.py — write a clean copy of a tracked-changes docx (all revisions accepted). Run from the repository root.
 # Usage: python3 tools/accept_changes.py IN.docx OUT.docx
-# Written 2026-12-09 because Word's AppleScript "accept all revisions" timed out and crashed Word on the full manuscript.
 # Handles what tools/track_changes.py writes: w:ins / w:del around runs, deleted paragraph marks (whole paragraphs),
 # and inserted / deleted table rows. A deleted mark on a paragraph that still has text is just unmarked (track_changes.py never writes one).
 import re, sys, zipfile, shutil

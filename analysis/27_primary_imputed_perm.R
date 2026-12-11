@@ -1,7 +1,6 @@
 # =============================================================================
 # 27_primary_imputed_perm.R  —  Supplementary: primary multiverse at N = 197
-# Run from the project root. Jamie, 2026-12-03: "do 197 for the models different on
-# covariates" -> ruled "Full imputed multiverse": all 576 specifications per region at
+# Run from the project root. All 576 specifications per region at
 # N = 197 with imputed covariates, spec-curve figures matching main Figures 1-2, and
 # the per-ROI permutation tests.
 #
@@ -9,9 +8,9 @@
 # parental education and puberty imputed for everyone with stress, volumes, age and sex.
 # Each specification is fitted in every imputed dataset (FWL) and pooled by Rubin's
 # rules (Barnard-Rubin df); partial r pooled on the Fisher-z scale. The pooled results
-# must reproduce 10's imputed results.
+# must reproduce 09's imputed results.
 #
-# Permutation (as 02 / 27): B = 2,000; each permutation shuffles stress once and
+# Permutation (as 02 / 24): B = 2,000; each permutation shuffles stress once and
 # applies the shuffle to every specification in every imputed dataset; pooled p per
 # specification; statistics per region and per ROI (median partial r, number of
 # specifications negative with p < .05); one-sided p = (1 + #extreme) / (1 + B).
@@ -22,7 +21,7 @@ source("analysis/helpers/fns.R")
 suppressPackageStartupMessages({ library(mice); library(parallel) })
 source("analysis/helpers/paths.R"); M <- 20; B <- 2000; n_cores <- max(1, detectCores() - 1)
 
-# --- Imputation (identical to 10) -------------------------------------------------------
+# --- Imputation (identical to 09) -------------------------------------------------------
 keep <- complete.cases(data_all[, c("stressth", "eTIV", roi_vars, fixed_covs)])
 d0   <- data_all[keep, ]
 imp_vars <- c("stressth", "Left.Amygdala", "Right.Amygdala", "Left.Hippocampus",
@@ -82,7 +81,7 @@ pool_all <- function(Xs) {                 # pooled t, df, p, partial r for ever
 }
 obs <- pool_all(X2)
 
-# Check against 10's pooled results (lm + Rubin's rules per specification)
+# Check against 09's pooled results (lm + Rubin's rules per specification)
 ref <- read.csv(out_path("imputed_covariates_results.csv")) %>% filter(analysis == "imputed")
 chk <- tibble(spec_id = specs$spec_id, t = obs$t, pr = obs$pr, p = obs$p) %>% inner_join(ref, by = "spec_id")
 stopifnot(nrow(chk) == nrow(specs), max(abs(chk$t.x - chk$t.y)) < 1e-6,
@@ -129,12 +128,12 @@ print(as.data.frame(reg_p), digits = 3); print(as.data.frame(roi_p), digits = 3)
 source("analysis/25_figure_speccurve_perm.R")
 cap_mi <- paste0("N = 197; race, parental education and puberty imputed (m = 20), pooled by Rubin rules.\n",
                  "Permutation: stress shuffled 2,000 times, each shuffle applied to every specification in every imputation; one-sided p for the median.")
-# 95% CI per specification, as in the main figures ("Use the lines version"): Fisher z with
-# SE = 1 / sqrt(df_resid - 1), the complete-data SE (as 32_), so it ignores between-imputation variance.
+# 95% CI per specification, as in the main figures: Fisher z with
+# SE = 1 / sqrt(df_resid - 1), the complete-data SE, so it ignores between-imputation variance.
 res <- res %>% mutate(pr_ci_low = tanh(atanh(partial_r) - qnorm(.975) / sqrt(df_resid - 1)),
                       pr_ci_high = tanh(atanh(partial_r) + qnorm(.975) / sqrt(df_resid - 1)))
-# Jamie, 2026-12-03: "Yes, match them" -> S8-S9 now drawn by 34_supplement_imputed_curves.R in the design of
-# main Figures 1-2 (55); this block is retired so it cannot overwrite the locked supplement figures.
+# Supplementary Figures S13-S14 are drawn by 34_supplement_imputed_curves.R in the design of
+# main Figures 1-2; this block is disabled so it cannot overwrite the locked supplement figures.
 if (FALSE) for (rg in c("Amygdala", "Hippocampus")) {
   f <- speccurve_perm(rg, dat = res, ci = "lines", pfx = "permutation_imputed_by_roi", title_sfx = " (N = 197, imputed covariates)", cap = cap_mi)
   ggsave(out_path(paste0("figure_speccurve_perm_", tolower(rg), "_imputed.png")), f,

@@ -1,5 +1,4 @@
 # 24_permutation_by_roi.R — the whole-multiverse permutation test (02), broken down by ROI.
-# Jamie, 2026-12-03, on the per-ROI spec curve: "how to show permutation info/values?"
 # Same scheme, seed and B as 02: each permutation shuffles stress once and applies the
 # shuffle to all 576 specs per region. Here the statistics are also kept per ROI
 # (Left / Right / Total, 192 specs each), plus each ROI's ranked permuted curve for an

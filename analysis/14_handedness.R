@@ -1,12 +1,12 @@
 # =============================================================================
-# 14_handedness.R  —  Candidate fork: handedness (R1.6, R2.1 laterality)
+# 14_handedness.R  —  Supplementary check: handedness and laterality
 # Run from the project root after 01 and 03.
 #
 # Chapman Handedness Inventory (chaphand01, T1, youth report), 13 scored items
 # (hu003 is empty in the release). Items are coded 0 / 1 / 2 in the NDA file;
 # 2 is read as right, 0 as left, 1 as either hand (2 = 88% for writing, 0 =
 # 10.5%, consistent with population rates). This coding is inferred from the
-# distribution and should be confirmed against the NDA data dictionary.
+# distribution of responses.
 #
 # Laterality index (LI) = (# right - # left) / (# right + # left), range -1
 # (fully left) to +1 (fully right), over answered items. Left-handed = writes

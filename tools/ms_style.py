@@ -1,5 +1,4 @@
 # ms_style.py — give the pandoc-built supplement the main manuscript's formatting.
-# Jamie, 2026-12-10: "Make the supplement's formatting the same, as the main manuscript".
 # Manuscript (read from its docx): Arial 11 pt, black, double-spaced body with a blank line between paragraphs;
 # section headings bold, capitals, centred; subheadings italic and underlined; table titles plain; figure titles and
 # captions italic; tables 9 pt, single-ish spacing (1.15), top and bottom rules only; page number top right,

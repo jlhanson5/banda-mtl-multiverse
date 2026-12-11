@@ -1,15 +1,32 @@
-# Verifies the flipped, standardized pipeline reproduces the original t-values
-# for specifications that exist in both (age+sex included, covariate-type head size,
-# available-case sample). Partial t is symmetric in OLS, so they must match.
-# Race-including specs are excluded: race is now coded with an "Unknown"
-# category (2026-12-02), so those models legitimately differ from the original.
+# 01_verify_core_vs_original.R — Does reversing the model direction change the t statistics?
+# The submitted analysis regressed stress on volume; the revision regresses volume on stress.
+# In OLS, the t statistic for two variables, adjusting for the same covariates, is the same
+# whichever variable is the outcome. This check refits every submitted specification
+# (384 per region, formulas in submitted/) both ways on the current data and compares:
+#   (1) stress ~ volume vs volume ~ stress: t should be identical for all 768 models;
+#   (2) the refitted t vs the submitted t: identical except in models with puberty, because
+#       puberty is now scored from the imaging visit only (it was taken from the first row
+#       of an unordered file in the submitted analysis).
+# Run from the repository root.
 suppressPackageStartupMessages({library(dplyr)})
-new <- read.csv("output/results/core_multiverse_results.csv") %>% filter(sample=="available", !clinical, transform=="raw", !race, head %in% c("none","eTIV_cov","BrainSegVol_cov","TotalGrayVol_cov")) %>%
-  mutate(icv_var = recode(head, none="none", eTIV_cov="EstimatedTotalIntraCranialVol", BrainSegVol_cov="BrainSegVol", TotalGrayVol_cov="TotalGrayVol"))
-chk <- function(file, roicol) {
-  old <- read.csv(file) %>% filter(include_age_sex, !include_race) %>% rename(roi = !!roicol)
-  j <- inner_join(new, old, by = c("roi","icv_var","cat12","race"="include_race","parent_educ"="include_parent_educ","puberty"="include_puberty"))
-  cat(file, ": matched", nrow(j), "specs; max |t_new - t_old| =", signif(max(abs(j$t - j$statistic)),3), "; sig agreement", mean(j$significant.x==j$significant.y), "\n")
+source("analysis/00_data.R")
+tval <- function(f, term, d) { m <- lm(f, data = d); summary(m)$coefficients[term, "t value"] }
+for (r in c("amygdala", "hippocampus")) {
+  old <- read.csv(sprintf("submitted/BANDA_%s_stress_multiverse_results.csv", r))
+  roi <- old[[paste0(r, "_var")]]
+  res <- bind_rows(lapply(seq_len(nrow(old)), function(i) {
+    f <- as.formula(old$formula_used[i]); v <- all.vars(f)
+    d <- data_all[complete.cases(data_all[, v]), ]
+    flipped <- reformulate(c("stressth", v[-(1:2)]), response = roi[i])
+    data.frame(t_submitted = old$statistic[i], t_stress_outcome = tval(f, roi[i], d),
+               t_volume_outcome = tval(flipped, "stressth", d), puberty = old$include_puberty[i])
+  }))
+  cat(sprintf("%s: %d specifications\n", r, nrow(res)))
+  cat(sprintf("  (1) max |t(stress ~ volume) - t(volume ~ stress)| = %.1e\n",
+              max(abs(res$t_stress_outcome - res$t_volume_outcome))))
+  for (p in c(FALSE, TRUE)) {
+    x <- res[res$puberty == p, ]
+    cat(sprintf("  (2) %s puberty (%d specs): max |t refitted - t submitted| = %.3g\n",
+                if (p) "with" else "without", nrow(x), max(abs(x$t_stress_outcome - x$t_submitted))))
+  }
 }
-chk("submitted/BANDA_amygdala_stress_multiverse_results.csv", "amygdala_var")
-chk("submitted/BANDA_hippocampus_stress_multiverse_results.csv", "hippocampus_var")

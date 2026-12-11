@@ -1,6 +1,5 @@
 # 31_figure_187_vs_197.R — primary multiverse at N = 187 (complete case) against N = 197 (covariates
 # imputed, m = 20, Rubin's rules), specification by specification, one panel per ROI.
-# Jamie, 2026-12-03: "do the 187 v. 197 comparisons for each ROI, as a new figure".
 # Drawn from saved CSVs (no refitting, no permutations). Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(ggplot2) })
 source("analysis/helpers/paths.R"); rd <- function(f) read.csv(out_path(f))
@@ -60,4 +59,4 @@ g <- ggplot(d, aes(r187, r197)) +
   guides(colour = guide_legend(nrow = 1, override.aes = list(size = 2.2, alpha = 1)))
 ggsave(out_path("figure_187_vs_197_by_roi.png"), g, width = 10, height = 7.6, dpi = 300, bg = "white")
 print(as.data.frame(select(lab, region, side, flip, maxd, starts_with("median"), starts_with("n_sig"))), digits = 3)
-cat("40 done\n")
+cat("31 done\n")

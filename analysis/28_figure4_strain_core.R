@@ -1,8 +1,6 @@
 # 28_figure4_strain_core.R — main-text Figure 4: core STRAIN scores (Total, Acute, Chronic; count
 # and severity) against each ROI, partial r with 95% CI. Needs 19_strain_expanded.R outputs.
-# Jamie, 2026-12-03: "split this one into core (for the main manuscript). and then whole things for
-# the supplement"; picked the forest plot ("#3 of 5"), then "v1 stacked" (35 v1). "let's not worry
-# about max T": the ring marks FDR q < .05 (across all 108 expanded models per region) only.
+# The ring marks FDR q < .05 (across all 108 expanded models per region).
 # Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(ggplot2) })
 source("analysis/helpers/paths.R")

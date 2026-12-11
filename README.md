@@ -2,7 +2,19 @@
 
 Code, model-level results and figures for the revised manuscript (BANDA data, N = 187).
 
-The analysis fits every defensible combination of analytic choices (stress measure, volume metric, head-size correction, covariate set, sample) and tests the whole set of estimates against permutation nulls, rather than reporting one model.
+The analysis fits every combination of five defensible analytic choices (region of interest, head-size adjustment, optional covariates, adjustment for diagnostic group, and stress scaling), giving 576 models per region, and tests the whole set of estimates against a permutation null rather than reporting one model. Age, sex and puberty are in every model.
+
+## Main figures
+
+Participant flow (Supplementary Figure S1):
+
+![Participant flow](figures/supplement/S01_flow_diagram.png)
+
+Specification curves for the amygdala (Figure 1) and the hippocampus (Figure 2): each specification's partial correlation between stress and volume, next to what 2,000 random shuffles of stress produce.
+
+![Figure 1: amygdala specification curves](figures/main/Figure1_speccurve_amygdala.png)
+
+![Figure 2: hippocampal specification curves](figures/main/Figure2_speccurve_hippocampus.png)
 
 ## What is here
 
@@ -22,13 +34,13 @@ Each row gives the estimate, standard error, partial r with its 95% CI, p, N and
 | `tools/` | Python builders for the table and supplement Word files. |
 | `output/results/` | Model-level results (CSV) written by `analysis/`. |
 | `output/figures/` | Figure PNGs as drawn, before copying to `figures/`. |
-| `output/tables/` | Tables 1 and 2 (CSV, Markdown and Word). |
+| `output/tables/` | Table 1, and the clinical-status table that became Supplementary Table S1 (built as `table2`). |
 | `output/logs/` | Run logs and R session information. |
 | `figures/` | Final main and supplementary figures. `figures/INDEX.csv` maps each figure to the script that draws it, with a SHA-256 checksum. |
-| `supplement/` | The Supplementary Material (`Supplementary_Material.docx`). Tables and figures are numbered in order of first citation; `tools/renumber_supp.py` holds the mapping from the build order. |
+| `supplement/` | The Supplementary Material (`Supplementary_Material.docx`). Tables and figures are numbered in order of first citation. The scripts and source files use earlier, provisional numbers; `tools/renumber_supp.py` converts them when the supplement is built, and `supplement/tables/supplement_tables_map.csv` and `supplement/build/LOCKED_figures.csv` list both. |
 | `supplement/tables/` | The supplementary tables in Markdown and Word, and `supplement_tables_map.csv`, which maps the final table numbers to their working names. |
 | `supplement/build/` | Sources for the supplement: the Supplementary Results text, figure captions, the figure PNGs and `LOCKED_figures.csv` (their checksums). |
-| `submitted/` | Model-level results from the originally submitted analysis (384 specifications per region, stress as the outcome, sample size varying by model). They are kept for comparison and read by `checks/01_verify_core_vs_original.R` and `checks/02_decompose_sig_drop.R`. |
+| `submitted/` | Model-level results from the first submission of this paper, kept for comparison. That analysis had a different design: 384 specifications per region, stress as the outcome and volume as the predictor, and a sample size that varied from model to model. These files are read by `checks/01_verify_core_vs_original.R` and `checks/02_decompose_sig_drop.R`. |
 
 No participant-level data are included. Two columns that named the single most influential participant and their stress score were removed from `output/results/influence_cooks.csv` and `output/results/tail_leave_one_out.csv`, and from the scripts that write them (`04_influence.R`, `05_tail_alternatives.R`), to comply with NDA data use terms.
 
@@ -56,7 +68,7 @@ Run every script from the repository root, in numeric order:
 source("analysis/01_core_multiverse.R")
 ```
 
-Each script sources `analysis/00_data.R` and the helpers it needs itself. The permutation scripts take several hours on one core.
+Scripts that fit models source `analysis/00_data.R` themselves; figure and table scripts read the saved results in `output/results/`. Comments that cite reviewer comments use the form R1.4 (Reviewer 1, comment 4). The permutation scripts take several hours on one core.
 
 To build the Word files after the R scripts:
 

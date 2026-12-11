@@ -1,17 +1,15 @@
 # build_supplement.py — builds the revised Supplementary Material docx. Run from the repository root, after 38_tables.R.
-# Jamie's rulings, 2026-12-09: format "Clean new docx (Recommended)"; numbering "Keep topic order (Recommended)";
-# contents "Contents list (Recommended)" + "Note on full results (Recommended)".
 # Inputs: supplement/tables/supplement_tables_revised.md (Tables S1-S18, 38_tables.R); figure captions from the
 # "## Supplementary figures" section of supplement/build/figure_captions.md; locked PNGs checked against supplement/build/LOCKED_figures.csv.
-# Output: supplement/Supplementary_Material.docx (portrait front matter and figures, landscape tables).
-# 2026-12-10 (Jamie: "New section, append S19 (Recommended)"): Supplementary Results text from supplement/build/supplementary_results.md
-# (the long Results paragraphs cut from the main text) and old main-text Table 2 (output/tables/table2.md) appended as Table S19.
+# Outputs: supplement/build/supplement_final.md (intermediate) and supplement/Supplementary_Material.docx (portrait front
+# matter and figures, landscape tables). Supplementary Results text from supplement/build/supplementary_results.md
+# (the long Results paragraphs cut from the main text) and old main-text Table 2 (output/tables/table2.md) appended as provisional Table S19 (final Table S1 after renumbering).
 # Final numbers: tools/renumber_supp.py renumbers every table and figure in order of first citation.
 import csv, hashlib, re, subprocess, sys, zipfile, shutil, struct
 sys.path.insert(0, "tools")
 from build_table_docs import fit_table
 from renumber_supp import renum
-import ms_style   # 2026-12-10: "Make the supplement's formatting the same, as the main manuscript"   # 2026-12-10: "Renumber by first citation (Recommended)"
+import ms_style   # manuscript formatting
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "supplement/Supplementary_Material.docx"
 MD = "supplement/build/supplement_final.md"
@@ -23,7 +21,7 @@ tl = open("supplement/tables/supplement_tables_revised.md", encoding="utf-8").re
 tl = tl[next(i for i, l in enumerate(tl) if l.startswith("## Table S")):]
 t2 = open("output/tables/table2.md", encoding="utf-8").read().strip().split("\n")
 assert t2[0] == "Table 2. Stress-volume associations and clinical status", t2[0]
-tl += ["", "## Table S19. Stress-volume associations and clinical status (Table 2 in the submitted manuscript)"] + t2[1:]
+tl += ["", "## Table S19. Stress-volume associations and clinical status"] + t2[1:]
 tables = [re.match(r"## (Table S\d+)\. (.*)", l).groups() for l in tl if l.startswith("## Table S")]
 assert [t[0] for t in tables] == [f"Table S{i}" for i in range(1, 20)], tables
 results = [renum(l) for l in open("supplement/build/supplementary_results.md", encoding="utf-8").read().strip().split("\n")]

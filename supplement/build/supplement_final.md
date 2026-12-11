@@ -12,7 +12,7 @@ Per-specification results for every model in the primary multiverse (576 specifi
 
 **Supplementary Tables**
 
-Table S1. Stress-volume associations and clinical status (Table 2 in the submitted manuscript)  
+Table S1. Stress-volume associations and clinical status  
 Table S2. STRAIN lifetime scores: descriptives and intercorrelations  
 Table S3. Sex as a moderator of the stress-volume association (exploratory)  
 Table S4. Primary multiverse: summary and permutation test  
@@ -58,7 +58,7 @@ These are the full results summarized in the main-text Results. Table and figure
 
 For the amygdala, the region of interest explained most of the variance in partial r across specifications (64.6%; main-text Figure 3; Supplementary Table S5), followed by diagnostic group (14.7%) and head-size method (11.5%). The left amygdala showed the strongest association (median r = −.193; 92% of specifications significant), then the total (−.156; 58%) and the right amygdala (−.083; 3%) (Supplementary Table S6). With the hippocampus, the pattern differed. Head-size method explained the most variance (47.7%), then region of interest (24.8%). The right (−.153; 59%) and total hippocampus (−.144; 46%) showed stronger associations than the left (−.116; 7%).
 
-*Head-size adjustment.* For both regions, most of the head-size effect came from which family of measure was used (74% of the head-size variance for the amygdala, 63% for the hippocampus). Adjusting for brain tissue (BrainSegVol or TotalGrayVol in Freesurfer) gave stronger associations (amygdala median r = −.170, 69% significant; hippocampus −.163, 70%) than no adjustment or intracranial adjustment (amygdala −.131, 42%; hippocampus −.126, 21%) (Supplementary Table S6; Supplementary Figure S7). Volume as a proportion of eTIV gave the weakest associations (amygdala −.119, hippocampus −.099). For any given measure, residualizing volume or entering the measure as a covariate gave nearly identical results (median difference in partial r ≤ .004; Supplementary Table S7).
+*Head-size adjustment.* For both regions, most of the head-size effect came from which family of measure was used (74% of the head-size variance for the amygdala, 63% for the hippocampus). Adjusting for brain tissue (BrainSegVol or TotalGrayVol in FreeSurfer) gave stronger associations (amygdala median r = −.170, 69% significant; hippocampus −.163, 70%) than no adjustment or intracranial adjustment (amygdala −.131, 42%; hippocampus −.126, 21%) (Supplementary Table S6; Supplementary Figure S7). Volume as a proportion of eTIV gave the weakest associations (amygdala −.119, hippocampus −.099). For any given measure, residualizing volume or entering the measure as a covariate gave nearly identical results (median difference in partial r ≤ .004; Supplementary Table S7).
 
 *Diagnostic group.* Adjusting for diagnostic group attenuated the amygdala association (median r = −.168 without, −.125 with). It had little effect on the hippocampus (−.144 vs. −.133).
 
@@ -88,7 +88,7 @@ SECTION-PORTRAIT
 
 # Supplementary Tables
 
-## Table S1. Stress-volume associations and clinical status (Table 2 in the submitted manuscript)
+## Table S1. Stress-volume associations and clinical status
 
 |Region of interest | No clinical adjustment (N = 186)| Diagnostic group (N = 186)| CBCL internalizing (N = 186)| Stress × group, F(2, 172) (p)|
 |:------------------|--------------------------------:|--------------------------:|----------------------------:|-----------------------------:|
@@ -442,7 +442,7 @@ Count and severity scores for the core summary (total, acute, chronic), 10 life 
 |Hippocampus |Housing              |Severity |Right              |−.234 [−.366, −.092] |.001   |.035  |
 |Hippocampus |Housing              |Count    |Total              |−.231 [−.364, −.089] |.002   |.035  |
 
-Benjamini-Hochberg FDR (q < .05) across the 108 models per region (36 scores × left, right, total); covariates age, sex, puberty and eTIV; N = 187. 27 amygdala and 5 hippocampal models. Figure 4 and Figure S6 show all models.
+Benjamini-Hochberg FDR (q < .05) across the 108 models per region (36 scores × left, right, total); covariates age, sex, puberty and eTIV; N = 187. 27 amygdala and 5 hippocampal models. Figure S6 shows all models; main-text Figure 4 shows the core scores.
 
 
 

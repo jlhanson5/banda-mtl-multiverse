@@ -3,8 +3,9 @@
 # Run all analysis scripts from the repository root.
 # Produces two objects:
 #   data_all    : every participant with usable structural MRI (N = 203)
-#   data_common : complete cases on stress, all ROIs, all head-size measures,
-#                 and every covariate used in any fork (N = 182)
+#   data_common : complete cases on stress, all ROIs and head-size measures,
+#                 age, sex, puberty, CAT12, race, parental education and
+#                 diagnostic group (N = 187); the analytic sample
 # =============================================================================
 
 suppressPackageStartupMessages({
@@ -31,7 +32,7 @@ demo <- read_tsv(paste0(D, "demographics02_edited.txt"), show_col_types = FALSE)
       race == "White" ~ 0L,
       race %in% c("Asian", "Black or African American", "More than one race") ~ 1L,
       TRUE ~ NA_integer_),
-    # Race as used in the multiverse (Jamie, 2026-12-02): "Unknown or not
+    # Race as used in the multiverse: "Unknown or not
     # reported" kept as its own category so those participants are retained.
     # Only participants with no demographics record are missing.
     race_cat = factor(case_when(
@@ -40,7 +41,7 @@ demo <- read_tsv(paste0(D, "demographics02_edited.txt"), show_col_types = FALSE)
       race == "Unknown or not reported" ~ "Unknown/not reported",
       TRUE ~ NA_character_),
       levels = c("White", "Non-White", "Unknown/not reported")),
-    # Detailed categories, used only in the race-coding check (07)
+    # Detailed categories, used in the race-coding check (06) and Table 1 (13)
     race_detail = factor(ifelse(race == "Unknown or not reported",
                                 "Unknown/not reported", race),
                          levels = c("White", "More than one race",
@@ -57,8 +58,8 @@ demo <- read_tsv(paste0(D, "demographics02_edited.txt"), show_col_types = FALSE)
   )
 
 # --- Puberty: T1 (imaging visit), mean of the four stage items --------------
-# Fixed 2026-12-02 (Jamie): the file is not ordered by visit, and the earlier
-# slice(1) took a T2 row (6-12 months after the scan) for 126 of 189 people.
+# The file is not ordered by visit, so the T1 row is selected explicitly (the
+# submitted analysis took the first row, which was often a later visit).
 # tsf3 ("how fast has your body changed in the past six months") is a rate,
 # not a stage, and is dropped (alpha .58 with it, .72 without).
 tanner <- read.csv(paste0(D, "tanner_sms01_edited.txt"), sep = "\t") %>%
@@ -99,6 +100,7 @@ roi_vars    <- c("Left.Amygdala", "Right.Amygdala", "Total.Amygdala",
                  "Left.Hippocampus", "Right.Hippocampus", "Total.Hippocampus")
 headsize    <- c("eTIV", "BrainSegVol", "TotalGrayVol")
 fixed_covs  <- c("interview_age", "sex")
+# Covariates required for the common sample (puberty is in every model, not a fork)
 fork_covs   <- c("CAT12_Grade", "race_cat", "parent_educ_3level", "puberty_mean",
                  "phenotype")
 strain_vars <- c("stressth", "stressct", "evntct", "diffct", "evntth", "diffth")

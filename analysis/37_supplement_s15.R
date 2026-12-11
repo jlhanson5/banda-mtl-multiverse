@@ -1,9 +1,8 @@
 # 37_supplement_s15.R — owner of supplement S15 (figure_187_vs_197_curves.png): complete case (N = 187) vs covariates
-# imputed (N = 197). Jamie, 2026-12-04: "I think S15_figure_187_vs_197_curves needs to be revised. Why do the permutations
-# gray extend up so far? Can you remake this kind of matching [the] other figures?" -> picked "AA_s15_04" (design variants 62):
+# imputed (N = 197):
 # observed curves on top, permutation p for each ROI's median r in a separate panel below; no null band over the curves.
-# Replaces the writer in design variants 48 (retired). Writes output/, copies to supplement/ and figures/, refreshes both
-# lock records (supplement/LOCKED_figures.csv, figures/INDEX.csv). Run from the project root.
+# Writes output/figures/, copies to supplement/build/ and figures/, refreshes both lock records
+# (supplement/build/LOCKED_figures.csv, figures/INDEX.csv). Run from the project root.
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2); library(patchwork) })
 source("analysis/helpers/paths.R"); sup <- SUP_BUILD; figs_dir <- "figures"; rd <- function(f) read.csv(out_path(f))
 fn <- "figure_187_vs_197_curves.png"

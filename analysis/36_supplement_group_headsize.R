@@ -1,9 +1,8 @@
-# 36_supplement_group_headsize.R — owner of supplement S3 and S9 (renumbered twice on Jamie's reorders, 2026-12-03; first locked as S14-S15). Jamie, 2026-12-03, picking from design variants 60:
-# "Let's do: Z_group_01, Z_head_03".
-#   S9 group_within_between.png   (Z_group_01)  R1.8, R2.7, R3: does the stress-volume association hold within diagnostic groups?
-#   S3 headsize_pct_sig.png       (Z_head_03)   R2.4, R2.5: share of specifications with p < .05 for each head-size option
-# Also writes output/group_within_between.csv (stress x group test, within-group partial r) and
-# output/headsize_by_roi_summary.csv. Copies figures to supplement/ and locks them. Run from the project root.
+# 36_supplement_group_headsize.R — two supplementary figures (final number; provisional number in the lock file):
+#   S12 (prov. S9) group_within_between.png  does the stress-volume association hold within diagnostic groups?
+#   S7  (prov. S3) headsize_pct_sig.png      share of specifications with p < .05 for each head-size option
+# Also writes output/results/group_within_between.csv (stress x group test, within-group partial r) and
+# output/results/headsize_by_roi_summary.csv. Copies figures to supplement/build/ and locks them. Run from the project root.
 suppressMessages(source("analysis/00_data.R"))
 suppressPackageStartupMessages({ library(ggplot2); library(purrr) })
 source("analysis/helpers/paths.R"); sup <- SUP_BUILD
@@ -19,8 +18,8 @@ roil <- setNames(paste(sub("\\..*", "", roi_vars), tolower(sub(".*\\.", "", roi_
 roif <- function(x) factor(roil[x], roil)
 figs <- list()
 
-# ---------------------------------------------------------------- S9 diagnostic group
-# Reference specification (as S7): eTIV covariate + age, sex, puberty, CAT12, race, parental education; raw stress.
+# ---------------------------------------------------------------- S12 diagnostic group
+# Reference specification (as in 04_influence.R and Figure S9): eTIV covariate + age, sex, puberty, CAT12, race, parental education; raw stress.
 d <- data_common %>% mutate(s_z = as.numeric(scale(stressth))); stopifnot(nrow(d) == 187)
 covs <- c("interview_age", "sex", "puberty_mean", "CAT12_Grade", "race_cat", "parent_educ_3level", "eTIV")
 pr_of <- function(fit) { tt <- summary(fit)$coefficients["s_z", ]; dfr <- fit$df.residual
@@ -55,7 +54,7 @@ figs$group_within_between.png <- list(w = 11, h = 7.5, g =
        caption = cw("Volume adjusted for age, sex, puberty, CAT12 quality, race, parental education and eTIV (not for stress or group). Stress × group: 2 df F test in the reference specification. Control n = 59, Anxiety n = 69, Depression n = 59; N = 187.")) +
   th + theme(legend.position = "top"))
 
-# ---------------------------------------------------------------- S3 head-size options: % p < .05
+# ---------------------------------------------------------------- S7 head-size options: % p < .05
 core <- read.csv(out_path("core_multiverse_results.csv")) %>% filter(sample == "common", primary)
 stopifnot(nrow(core) == 1152)
 hl <- c(none = "No adjustment", eTIV_cov = "eTIV (covariate)", proportion = "Proportion of eTIV", residual = "Residual on eTIV",

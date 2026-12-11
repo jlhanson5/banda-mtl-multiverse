@@ -17,12 +17,12 @@ grid <- expand_grid(
   cat12       = c(FALSE, TRUE),
   race        = c(FALSE, TRUE),
   parent_educ = c(FALSE, TRUE),
-  # Puberty always adjusted (Jamie, 2026-12-02; R3); puberty-free results
+  # Puberty always adjusted; puberty-free results
   # are a supplementary sensitivity analysis (08_puberty_sensitivity.R)
   puberty     = TRUE,
   clinical    = c(FALSE, TRUE),         # diagnostic group (R1.8, R2.7)
-  # Stress as-is or winsorized at the 95th percentile (Jamie, 2026-12-02:
-  # "raw and winsorized. no log"); log(x + 1) is in the 05 supplement
+  # Stress as-is or winsorized at the 95th percentile; log(x + 1) is in
+  # 05_tail_alternatives.R (Supplementary Table S12)
   transform   = c("raw", "winsor95")  # stress as-is, or
                                               # capped at the 95th pct (R1.7)
 ) %>%
@@ -30,7 +30,7 @@ grid <- expand_grid(
     region  = ifelse(grepl("Amygdala", roi), "Amygdala", "Hippocampus"),
     side    = sub("\\..*", "", roi),
     primary = head %in% head_primary,
-    # Head-size family (Jamie, 2026-12-02): volume relative to intracranial
+    # Head-size family: volume relative to intracranial
     # size (or unadjusted) vs relative to brain tissue
     head_family = ifelse(head %in% c("BrainSegVol_cov", "TotalGrayVol_cov"),
                          "Brain tissue", "None / intracranial (eTIV)"),
@@ -54,8 +54,8 @@ adjust_volume <- function(y, etiv, head) switch(head,
   residual   = resid(lm(y ~ etiv)),
   y)
 
-# Stress transformations. "raw" and "log" are the multiverse forks; the rest
-# are tail-handling alternatives used in 05_tail_alternatives.R (all keep N).
+# Stress transformations. "raw" and "winsor95" are the multiverse forks; the
+# rest (including log) are tail-handling alternatives used in 05_tail_alternatives.R (all keep N).
 #   winsor95/90 : cap at the 95th/90th percentile of the model sample
 #   rankit      : rank-based inverse-normal transform
 #   tertile/quintile : ordinal group (1..k) entered as a linear trend
@@ -95,7 +95,7 @@ fit_spec <- function(s, df, stress_var = "stressth", transform = s$transform) {
   dfr <- fit$df.residual
   pr  <- tt$statistic / sqrt(tt$statistic^2 + dfr)
   # Fisher-z 95% CI for a partial correlation: SE = 1 / sqrt(n - k - 3),
-  # where k = number of covariates; n - k - 3 = df_resid - 1
+  # where k = number of covariate columns (dummies counted separately); n - k - 3 = df_resid - 1
   pr_se <- 1 / sqrt(dfr - 1)
   tibble(spec_id = s$spec_id, beta = tt$estimate, se = tt$std.error,
          t = tt$statistic, p = tt$p.value, ci_low = tt$conf.low,

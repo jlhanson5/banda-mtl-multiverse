@@ -1,5 +1,4 @@
 # track_changes.py — write revisions into the manuscript docx as Word tracked changes (w:ins / w:del).
-# Jamie, 2026-12-07 interview: "Tracked changes (Recommended)", author "Jamie Hanson (Recommended)".
 # Used by the authors' manuscript edit scripts (not in this repository). The docx is a Google Docs export:
 # no paragraph styles, headings by direct formatting, blank paragraphs as spacers.
 #

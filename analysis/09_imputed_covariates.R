@@ -1,6 +1,6 @@
 # =============================================================================
 # 09_imputed_covariates.R  —  Supplementary check: multiply imputed covariates
-# Run from the project root. Requested by Jamie, 2026-12-02.
+# Run from the project root.
 #
 # The primary multiverse uses complete cases on every covariate (common sample).
 # Here, everyone with stress, volumes, age and sex is kept, and the missing

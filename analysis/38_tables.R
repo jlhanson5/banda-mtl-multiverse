@@ -1,13 +1,11 @@
-# 38_tables.R — owner of main-text Table 2 and the 18 revised supplementary tables. Run from the project root.
-# Jamie, 2026-12-04, walk-through of every table ("let's walk through each one"), then "Yes, rebuild them".
-# Decisions: the authors' table decision log (not in this repository). Builds everything from output/*.csv; changes no analysis.
-# Writes output/tables/table2.md (+ .docx), supplement/supplement_tables_revised.md (+ .docx) and
-# supplement/supplement_tables_map.csv (old provisional letter -> new number). Table 1 is drawn by 13_table1.R.
-# Supplementary numbers S1-S18 are provisional, in the order agreed on 2026-12-04; final numbers follow first citation.
-# 2026-12-04, Jamie: "Apply all" (full table review) -> Table 2 F and sample sizes; S1 drops % negative; S2 split columns;
-# S3 "< 0.1"; S6 row order; S8/S11/S13 labels; S17 panel B rebuilt at 3 decimals; S18 note.
+# 38_tables.R — builds the clinical-status table (written as "Table 2"; Supplementary Table S1 in the final paper) and
+# supplementary Tables S2-S19 (numbered S1-S18 here). Run from the project root. Builds everything from output/results;
+# changes no analysis. Writes output/tables/table2.md (+ .docx), supplement/tables/supplement_tables_revised.md (+ .docx)
+# and supplement/tables/supplement_tables_map.csv. Table 1 is drawn by 13_table1.R.
+# ALL table and figure numbers in this script (titles and notes) are PROVISIONAL build numbers; tools/build_supplement.py
+# renumbers them to the final order (by first citation) using tools/renumber_supp.py; supplement_tables_map.csv maps them.
 # Landscape pages: run tools/build_table_docs.py after this script (it sets landscape on every table .docx).
-# Table 2 F values are recomputed here from 00_data.R with the model 61 uses (61 owns locked figures, so it is not rerun).
+# Table 2 F values are recomputed here from 00_data.R with the model 36_supplement_group_headsize.R uses (36 owns locked figures, so it is not rerun).
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(knitr) })
 source("analysis/helpers/paths.R"); sup <- SUP_TABLES; man <- "output/tables"
 rd <- function(f) read.csv(out_path(f), check.names = FALSE)
@@ -31,7 +29,7 @@ wide2 <- function(d, key, val) d %>% select(all_of(c(key, "region", val))) %>% p
 # ------------------------------------------------------------------ main-text Table 2 (clinical)
 sq <- rd("symptom_severity_summary.csv") %>% filter(side != "All") %>% mutate(roi = roi_lab(region, side))
 gw <- rd("group_within_between.csv")
-e0 <- new.env(); suppressMessages(sys.source("analysis/00_data.R", envir = e0))   # stress x group F (same model as 61); own env so its objects don't clash
+e0 <- new.env(); suppressMessages(sys.source("analysis/00_data.R", envir = e0))   # stress x group F (same model as 36); own env so its objects don't clash
 roi_vars <- e0$roi_vars
 dg <- e0$data_common %>% mutate(s_z = as.numeric(scale(stressth)))
 cv <- c("interview_age", "sex", "puberty_mean", "CAT12_Grade", "race_cat", "parent_educ_3level", "eTIV")
@@ -44,7 +42,7 @@ stopifnot(nrow(fint) == 6, max(abs(fint$p_chk - fint$p_int)) < 1e-8, length(uniq
 t2 <- sq %>% mutate(v = rs(median_pr, pct_sig)) %>% select(roi, adj, v) %>%
   pivot_wider(names_from = adj, values_from = v) %>%
   left_join(select(fint, roi, F, p_int), by = "roi")
-# Within-group columns dropped 2026-12-09 (low powered; within-group fits are shown in Supplementary Figure S9).
+# Within-group columns dropped (low powered; within-group fits are shown in Supplementary Figure S12, provisional S9).
 stopifnot(nrow(t2) == 6, !anyNA(t2))
 t2 <- t2 %>% transmute(`Region of interest` = roi, `No clinical adjustment (N = 186)` = none, `Diagnostic group (N = 186)` = group,
                        `CBCL internalizing (N = 186)` = cbcl_int,
@@ -233,7 +231,7 @@ s16 <- rd("strain_expanded_results.csv") %>% filter(p_fdr < .05) %>% arrange(reg
             `Partial r [95% CI]` = paste0(fr(partial_r), " [", fr(pr_ci_low), ", ", fr(pr_ci_high), "]"), p = fp(p), `FDR q` = fp(p_fdr))
 add("S16", "Expanded STRAIN analysis: models surviving FDR correction",
     paste0("Benjamini-Hochberg FDR (q < .05) across the 108 models per region (36 scores × left, right, total); covariates age, sex, puberty and eTIV; N = 187. ",
-           sum(s16$Region == "Amygdala"), " amygdala and ", sum(s16$Region == "Hippocampus"), " hippocampal models. Figure 4 and Figure S12 show all models."),
+           sum(s16$Region == "Amygdala"), " amygdala and ", sum(s16$Region == "Hippocampus"), " hippocampal models. Figure S12 shows all models; main-text Figure 4 shows the core scores."),
     s16, "S-Z4")
 
 hdsc <- rd("housing_descriptives.csv") %>% transmute(Group = phenotype, n = as.character(n), `Any housing stressor` = pc(pct_any_housing),

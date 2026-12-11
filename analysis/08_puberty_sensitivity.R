@@ -1,7 +1,7 @@
 # =============================================================================
 # 08_puberty_sensitivity.R  —  Supplementary check: dropping puberty
 # Run from the project root. The primary multiverse always adjusts for
-# puberty (Jamie, 2026-12-02; R3). This refits every primary specification
+# puberty. This refits every primary specification
 # (576 per region) without puberty, on the same participants (common sample),
 # and compares the two.
 # =============================================================================

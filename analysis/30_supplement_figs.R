@@ -1,9 +1,10 @@
-# 30_supplement_figs.R — redraws three supplementary figures in the main-text colours
-# (amygdala #c0392b, hippocampus #f47230). Jamie, 2026-12-03, for the supplement "let's use these to start":
-#   08 influence/shape  "but it needs some stats or something?"  -> per-panel stats box
-#   09 tail alternatives "but match the red and orange colors"
-#   14 STRAIN curve      "But how to mark the different STRAIN domains?" -> score tiles under each curve
-# 08 refits only the 6 reference specifications (seconds); 09 and 14 are drawn from saved CSVs.
+# 30_supplement_figs.R — draws four figures in the main-text colours (amygdala #c0392b,
+# hippocampus #f47230):
+#   influence_shape.png        Supplementary Figure S9 (per-panel stats box)
+#   tail_alternatives.png      Supplementary Figure S10
+#   strain_expanded_curve.png  expanded STRAIN curve with score tiles (not in the final supplement)
+#   laterality_differences.png Supplementary Figure S4
+# Influence/shape refits only the 6 reference specifications (seconds); the rest are drawn from saved CSVs.
 # Run from the project root.
 source("analysis/00_data.R")
 source("analysis/helpers/fns.R")
@@ -17,7 +18,7 @@ th <- theme_minimal(base_size = 10) + theme(panel.grid.minor = element_blank(),
   plot.title = element_text(face = "bold", size = 11.5), plot.subtitle = element_text(size = 9, colour = "grey30"),
   strip.text = element_text(face = "bold", size = 10))
 
-# ---- 08: influence / shape with stats -------------------------------------------------------
+# ---- S9: influence / shape with stats -------------------------------------------------------
 ref <- grid %>% filter(head == "eTIV_cov", cat12, race, parent_educ, puberty, !clinical, transform == "raw")
 n <- nrow(data_common); pr <- function(t, df) t / sqrt(t^2 + df)
 sh <- ref %>% split(.$spec_id) %>% map_dfr(function(s) {
@@ -66,8 +67,7 @@ g8 <- ggplot(pts, aes(stress, adj_vol)) +
   th + theme(strip.text.y = element_text(angle = 0), panel.spacing = unit(.8, "lines"))
 ggsave(out_path("influence_shape.png"), g8, width = 10, height = 7, dpi = 300, bg = "white")
 
-# ---- 09: tail alternatives as a % significant profile (Jamie, 2026-12-03: "change to that line graph that I
-# thought we picked (L_tail_08_pct_sig_profile.png)", "make all the colors match (red or orange)") ----------
+# ---- S10: tail alternatives as a % significant profile -----------------------------------------------
 alts <- c("raw", "winsor95", "winsor90", "log", "rankit", "tertile", "quintile", "top20")
 short <- c(raw = "Raw", winsor95 = "Winsorized\n95th", winsor90 = "Winsorized\n90th", log = "log(x + 1)", rankit = "Rank-based\nnormal",
            tertile = "Tertiles\n(trend)", quintile = "Quintiles\n(trend)", top20 = "Top 20%\nvs rest")
@@ -90,7 +90,7 @@ g9 <- ggplot(m9, aes(x, pct, group = side, colour = region)) +
   th + theme(legend.position = "top", strip.text = element_text(face = "bold", size = 10.5))
 ggsave(out_path("tail_alternatives.png"), g9, width = 9, height = 6.2, dpi = 300, bg = "white")
 
-# ---- 14: STRAIN curve with score tiles ------------------------------------------------------
+# ---- expanded STRAIN curve with score tiles ------------------------------------------------------
 res <- rd("strain_expanded_results.csv"); nc <- rd("strain_expanded_null_curve.csv"); po <- rd("strain_expanded_permutation.csv")
 fam_lev <- c("Core", "Life domain", "Characteristic")
 ord <- res %>% distinct(family, label) %>% mutate(family = factor(family, fam_lev)) %>% arrange(family, label)
@@ -135,8 +135,7 @@ g14 <- wrap_plots(pl[c(1, 3, 2, 4)], ncol = 2, heights = c(2, 1.9)) + plot_annot
                     "Grey band = 95% of ranked curves from 2,000 joint permutations. Below: which STRAIN score each model uses (core, then life domains, then characteristics)."),
   theme = th)
 ggsave(out_path("strain_expanded_curve.png"), g14, width = 11, height = 8, dpi = 300, bg = "white")
-# ---- 07: laterality in region colours (was blue/red); non-significant = pale region tint, not grey
-# (Jamie, 2026-12-03: "make all the colors match (red or orange)") ---------------------------------------
+# ---- S4: laterality in region colours; non-significant = pale region tint, not grey ------------------
 lt <- rd("laterality_tests.csv") %>% group_by(region) %>% arrange(diff_beta, .by_group = TRUE) %>%
   mutate(rank = row_number(), key = ifelse(p < .05, region, paste0(region, "_ns"))) %>% ungroup()
 stopifnot(all(count(lt, region)$n == 192))
@@ -151,7 +150,7 @@ g7 <- ggplot(lt, aes(rank, diff_beta)) +
   scale_x_continuous(breaks = c(1, 96, 192)) +
   labs(x = "Specifications ranked by the difference (192 per region)", y = "β left − β right (95% CI)",
        title = "Do left and right differ in their association with stress?",
-       subtitle = "Each point: one head-size × covariate specification; the hemisphere × stress test (left minus right volume regressed on stress). N = 187.\nFull colour = left and right differ at p < .05; pale = p ≥ .05. Negative = stronger association on the left.") +
+       subtitle = "Each point: one head-size × covariate × diagnostic-group × stress-scaling specification; the hemisphere × stress test (left minus right volume regressed on stress). N = 187.\nFull colour = left and right differ at p < .05; pale = p ≥ .05. Negative = stronger association on the left.") +
   th
 ggsave(out_path("laterality_differences.png"), g7, width = 9, height = 5, dpi = 300, bg = "white")
-cat("39 done\n")
+cat("30 done\n")

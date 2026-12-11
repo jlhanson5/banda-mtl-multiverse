@@ -1,8 +1,7 @@
 # =============================================================================
 # 23_fork_variance_small_multiples.R  —  Five variants of the small-multiples
-# fork-variance figure (v1 in 23). Jamie, 2026-12-02: "I like: v1 small
-# multiples. But can you give me 5 variations of that. Let's keep the vertical
-# axis/categories consistent across ROI."
+# fork-variance figure (v1 in 22). sm3 is main-text Figure 3 (copied to
+# figure3_fork_variance.png).
 # Every variant uses ONE fork order for both regions (ordered by mean share
 # across regions; interactions last). Run from the project root after 01-02.
 #   sm1  Bars, shared order.
@@ -15,9 +14,9 @@
 
 suppressPackageStartupMessages({ library(dplyr); library(tidyr); library(ggplot2) })
 source("analysis/helpers/paths.R")
-col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230")   # Jamie, 2026-12-03: match Figures 1-2 (amygdala red, hippocampus orange)
+col <- c(Amygdala = "#c0392b", Hippocampus = "#f47230")   # match Figures 1-2 (amygdala red, hippocampus orange)
 vd  <- read.csv(out_path("variance_decomposition.csv"))
-sft <- read.csv(out_path("fork_variance_r_shift.csv"))          # from 23
+sft <- read.csv(out_path("fork_variance_r_shift.csv"))          # from 22
 core <- read.csv(out_path("core_multiverse_results.csv")) %>% filter(sample == "common", primary)
 sds <- core %>% group_by(region) %>% summarise(sd = sd(partial_r))
 
@@ -119,5 +118,5 @@ p5 <- ggplot(d5, aes(pct_variance, fork, fill = region, alpha = inter)) +
              panel.spacing.y = unit(.6, "lines"))
 save(p5, "fork_variance_sm5_grouped.png", h = 4.4)
 message("Wrote fork_variance_sm1-sm5")
-# Jamie, 2026-12-03: "01_fork_variance_sm3_track.png is the next figure" -> main-text Figure 3
+# sm3 is main-text Figure 3
 file.copy(out_path("fork_variance_sm3_track.png"), out_path("figure3_fork_variance.png"), overwrite = TRUE)

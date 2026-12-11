@@ -1,4 +1,4 @@
-# Supplementary figure captions (source for tools/build_supplement.py)
+# Supplementary figure captions, provisional numbering (source for tools/build_supplement.py, which renumbers them to the final order)
 
 ## Supplementary figures
 
